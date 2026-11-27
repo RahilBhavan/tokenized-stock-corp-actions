@@ -1,14 +1,22 @@
-# Tokenized stock corporate actions: Seven sampled splits applied on their ex-dates
+# Tokenized stock corporate-action audit
 
-![All seven sampled split adjustments occurred on the ex-date in New York. Two Ondo BNB adjustments came after the regular-session open. The lower panel compares two Apple dividend changes with stated-rate scenarios.](docs/summary.png)
+This independent audit asks when sampled 2026 stock splits and dividends changed token multipliers on xStocks, Ondo Global Markets, Coinbase B20 and Robinhood Jersey, and how closely those changes matched the underlying actions.
 
-This audit compares 2026 stock dividends and splits with historical multiplier and oracle state on xStocks, Ondo Global Markets, Coinbase B20 and Robinhood Jersey Stock Tokens. It measures when each deployment changed, how closely the split ratios matched and how sensitive the dividend comparisons are to the reference price.
+**Splits.** All seven sampled adjustments applied on their New York ex-dates at the declared ratios to economic precision. SOXXon was 125 wei below exactly 3×, a relative shortfall of about 4.16 × 10⁻¹⁷. [Split results](docs/RESULTS.md#splits)
 
-## Results
+**Dividends.** The sampled November xStocks, Ondo and Robinhood Jersey updates landed during the ex-date overnight session. Coinbase Apple updated on pay day, four days after ex-date. SPYx’s likely September update arrived 43 days after ex-date. MSFTx and COSTx matched 70% of gross yield at the prior close to eight decimal places in bps. [Dates and timing rules](docs/RESULTS.md#dividends) · [Denominator sensitivity](docs/RESULTS.md#dividend-denominator-sensitivity)
 
-- All seven sampled split deployments changed on their New York ex-dates in November 2026. Six matched the declared ratio exactly. Ondo SOXXon finished 125 wei below exactly 3×. Both Ondo BNB splits applied after the 09:30 ET regular-session open with their oracles flagged paused before application. [Historical result rows](evidence/slice2/historical-results.ndjson) · [Split timing and block pins](docs/RESULTS.md#splits)
-- For Apple’s November 12, 2026 ex-date, the xStocks, Ondo BNB and Robinhood samples changed the evening before. Coinbase B20 changed on the November 16 pay date. The two Apple stated-rate comparisons are sensitive to the close used. [Dividend timings](docs/RESULTS.md#dividends) · [Close sensitivity](docs/RESULTS.md#november-apple-close-sensitivity)
-- The November 26, 2026 19:59 UTC cutoff covered 16 historical deployment observations across seven underlying events. The follow-up queue had six measured November rows, one open MSFTc row and seven pending rows. [Historical rows](evidence/slice2/historical-results.ndjson) · [Cutoff rows](evidence/repair/december-cutoff.ndjson)
+![Report figure showing all seven split times relative to the regular open and Costco’s observed Ondo adjustment between the two denominator scenarios.](docs/summary.png)
+
+## Findings
+
+- Ondo’s BNB oracle pause boundaries span 17h 08m for SOXXon and 15h 44m for SNDKon, both across the 09:30 ET regular-session open. [Pause evidence](docs/RESULTS.md#ondo-bnb-oracle-pauses)
+- Ondo Apple and Microsoft were within 0.13 bps of the 30%-withheld prior-close scenario. Its Costco update was 3.94 bps above that scenario and 1.44 bps below the ex-adjusted scenario. [Scenario table](docs/RESULTS.md#dividend-denominator-sensitivity)
+- The November 26, 2026 cutoff covered 16 historical deployment observations across seven events, plus six November follow-up observations. The follow-up also held one open and seven pending rows. [Report](docs/RESULTS.md) · [Follow-up rows](evidence/repair/december-cutoff.ndjson)
+
+## Prior art
+
+RWA.xyz’s Tokenized Stocks dashboard tracks market size and activity. Chainlink’s Ondo feed docs explain the multiplier pricing formula. xStocks publishes per-asset multiplier history and corporate-action guidance. This audit pairs issuer and exchange dates with block-pinned timing and integer-exact split checks across four product lines. [Named sources and access dates](docs/SOURCES.md#prior-art)
 
 ## How it works
 
@@ -16,47 +24,33 @@ This audit compares 2026 stock dividends and splits with historical multiplier a
 
 ## Run it
 
-Use Python 3.11+ with IANA timezone data. The clean checks use the standard library and require no credentials or package install. Without the cache, the suite reports 17 tests and 9 skips, including skipped subtests and one cache-dependent class. With original captures, all 23 tests pass.
+Use Python 3.11+ with IANA timezone data. The clean checks use the standard library and require no credentials or package install. Tests that need the original captures report skips in a clean checkout.
 
 ```bash
 python3 -m unittest discover -s tests -v
 python3 scripts/verify_results.py
+python3 scripts/dividend_scenarios.py
 mkdir -p data
 python3 scripts/render_summary.py --svg --output data/summary.svg
 ```
 
-The offline verifier checks the published multiplier changes, split exactness and timing. Refetch historical chain evidence for one row with the command below. The provider needs to serve the pinned historical blocks. The command saves fresh matched evidence under ignored `data/fresh/`.
+The offline verifier checks multiplier changes, split exactness and timing. The scenario script regenerates the report’s denominator table using published audit yields. Refetch historical chain evidence for one row with the command below. The provider needs to serve the pinned historical blocks. The command saves fresh matched evidence under ignored `data/fresh/`.
 
 ```bash
 python3 scripts/verify_results.py --live AAPL-2026-11-12-coinbase-base
 ```
 
-Exact historical replay including comparator prices and source checks requires authorized access to [original captures](docs/SOURCES.md#fetch-and-replay). For PNG rendering, install `rsvg-convert` and provide a directory containing `Archivo-VF.ttf` and `IBMPlexSans-Regular.ttf` with `--font-dir`, or use system fonts. Only matching fonts and renderer versions can reproduce the original PNG bytes.
+To check a published gross yield against the exact Nasdaq close when available, run a bounded source refetch.
+
+```bash
+python3 scripts/dividend_scenarios.py --live-close COST-2026-11-24
+```
+
+A clean checkout includes the derived yields and exact request pins. Exact historical replay with all issuer and price inputs requires authorized access to the [original captures](docs/SOURCES.md#fetch-and-replay). For PNGs, use `rsvg-convert` with Fontconfig. The renderer uses the [bundled OFL fonts](assets/fonts/README.md). [PNG reproduction and verification](HANDOFF.md#visuals)
 
 ### December manual rerun
 
-The queue follows COST, MSFT, NVDA and SPY through the relevant ex-date and payment windows. The last scheduled scan ends February 1, 2027 at 00:00 ET, followed by a 32-block confirmation buffer. Fresh captures may be partial. The SPY amount depends on the sponsor workbook. [Deployment queue](evidence/slice2/december-queue.ndjson) · [Window rules](docs/METHOD.md#capture-and-attribution)
-
-```bash
-(
-  set -euo pipefail
-  mkdir -p data
-  run_dir="$(mktemp -d data/december-XXXXXXXX)"
-  capture_status=0
-  replay_status=0
-  python3 scripts/audit.py capture --group december --target SPY-2026-12-18-xstocks-eth \
-    --snapshot "$run_dir/snapshot.json" > "$run_dir/results.ndjson" || capture_status=$?
-  test -s "$run_dir/snapshot.json"
-  python3 scripts/audit.py replay --snapshot "$run_dir/snapshot.json" > "$run_dir/replay.ndjson" ||
-    replay_status=$?
-  cmp "$run_dir/results.ndjson" "$run_dir/replay.ndjson"
-  test "$capture_status" -eq "$replay_status"
-  printf 'Saved %s\n' "$run_dir"
-  exit "$capture_status"
-)
-```
-
-Run after the relevant window. Add repeatable `--target` flags for a bounded batch. Omitting the filter scans the full queue and may take longer. Capture and replay return status 1 if a row is unresolved. Check both exit statuses and inspect the saved results even when they match.
+See the [dated queue and full rerun command](HANDOFF.md#december-manual-rerun). The final scan window ends February 1, 2027 at 00:00 ET, followed by a 32-block confirmation buffer.
 
 ## Repository layout
 
@@ -64,7 +58,7 @@ Run after the relevant window. Add repeatable `--target` flags for a bounded bat
 - `evidence/` contains published results, a capture plan, request pins and original-file hashes.
 - `scripts/` contains the capture, replay, verification and rendering tools.
 - `tests/` contains local behavior checks and original-capture replay tests.
-- `posts/` contains text drafts based on the report.
+- `posts/` contains draft copy, alt text and matching social cards.
 
 ## Documentation
 
@@ -74,7 +68,8 @@ Run after the relevant window. Add repeatable `--target` flags for a bounded bat
 - [Method](docs/METHOD.md) lists contract surfaces and measurement rules.
 - [Sources](docs/SOURCES.md) records provenance, capture hashes and access.
 - [Decisions](docs/DECISIONS.md) records design choices and the independent review history.
-- [Quality review](docs/QUALITY.md) preserves the historical score and open findings.
+- [Quality review](docs/QUALITY.md) records the historical score and findings.
+- [Draft posts and cards](posts/DRAFTS.md) are ready for design review.
 
 ## Sources
 
@@ -89,6 +84,6 @@ Issuer releases, filed offering terms, exchange notices, reference prices and pu
 
 ## License
 
-The [MIT License](LICENSE) covers this project’s code. Third-party filings, data and fonts retain their respective terms.
+The [MIT License](LICENSE) covers this project’s code. The bundled fonts use the SIL Open Font License. Third-party filings and data retain their respective terms.
 
 Part of [Rahil Bhavan's projects](https://github.com/RahilBhavan).

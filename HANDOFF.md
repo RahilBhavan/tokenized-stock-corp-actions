@@ -1,39 +1,70 @@
-# Publication handoff
+# Handoff
 
-Published the sanitized [repository](https://github.com/RahilBhavan/tokenized-stock-corp-actions) on main.
+The round-one repair starts from public main `131dc07` in the [sanitized repository](https://github.com/RahilBhavan/tokenized-stock-corp-actions). Astra owns verification, commit and fast-forward. Opus’s [round-one report](docs/QUALITY.md) and [scorecard](QUALITY.json) record a historical 6/10. Sonnet’s earlier FAIL and the first repair are summarized in [Decisions](docs/DECISIONS.md).
 
-**DONE** · Prepared a single parentless publication root on `main`. It contains original research, a reduced evidence export, chain request pins and source references. The root uses Rahil Bhavan’s public GitHub noreply identity. The original captures are checksum-verified in ignored `data/evidence/`. Rahil approved the MIT License for project code on November 27, 2026. Third-party filings and data retain their own terms. [License](LICENSE)
+## Reproduction
 
-**PARTLY DONE** · A clean checkout verifies 46 exported rows, including 22 unique measured deployment observations. Fresh chain checks matched Coinbase Apple, Ondo SOXXon including its pause boundary, issuer-anchored SPYx and RHJ COST. All 22 request recipes also matched the original captures in offline checks. Public verification does not rerun every historical market-data and issuer-source check. The restricted and volatile inputs block byte-for-byte public replay. Full private replay remains available for someone with authorized access to the originals.
+Run the [public commands](README.md#run-it) in a clean export. The public verifier checks 46 rows, including 22 unique measured rows. The scenario table recomputes from published gross yields and exact onchain values. The optional Nasdaq refetch checks the exact dated source close and the optional RPC verifier checks a single measured deployment. Public endpoints may decline a request.
 
-**NOT DONE** · December follow-up measurements, and later quality fixes. Actual reinvestment prices, deductions, trading availability and fills remain unknown.
+The [source register](docs/SOURCES.md#fetch-and-replay) gives checksum-verified replay commands for authorized original captures. Those inputs are excluded from the public tree because source availability and redistribution rights vary. The sanitized publication root carries original analysis, reduced evidence, pins and hashes. Export only the public ref when working in a clone that still retains prior local objects. The [MIT License](LICENSE) covers project code and the fonts carry [OFL notices](assets/fonts/README.md).
 
-## Historical review provenance
+### Repair checks
 
-These identifiers refer to the pre-publication local history. The root carries their attribution and findings as text. Sonnet’s **FAIL** applies to `863634e0a5343c6f3c50eee8110750629d3d41ed`. Sol implemented one repair at `4ced29e9d2e06d3af75a5c4ee1204c4e79d9f0a1`, which Astra verified. Opus scored the subsequent reviewed head `f06a340b2aef3ca88ccd69881686ad3accf2dde0` **6/10**. See [Decisions](docs/DECISIONS.md), [Quality review](docs/QUALITY.md) and [scorecard](QUALITY.json).
+- `python3 -m unittest discover -s tests -v` reported 22 tests and nine skip entries in the clean export, including skipped subtests and the original-cache test class. All 28 tests passed with authorized originals.
+- `python3 scripts/verify_results.py` checked all 46 public rows. With `--live`, the pinned Coinbase AAPL, Ondo SOXXon, RHJ COST and SPYx reads matched. The first SPYx attempt returned an HTTP error and the retry matched.
+- `python3 scripts/dividend_scenarios.py --live-close KEY` matched both November AAPL closes and the MSFT and COST prior closes. The February, May and August Apple refetches returned no usable close. Their original checks remain available with authorized captures.
+- The 30 original-file hashes matched. The slice 1 replay produced five rows and the four exact audit replays in [Sources](docs/SOURCES.md#fetch-and-replay) matched byte for byte. The public Ondo token registry fetched by commit matched its recorded digest.
+- A cache-free full-queue smoke run with `--as-of 2026-11-01T00:00:00Z` produced 14 pending rows and exact capture-to-replay agreement. The dated follow-up below remains pending.
 
-The old `main` tip was `c7f5300a8b911a397dd66f9430b8e5c0fd739f9a`. Earlier build IDs were `f6f0e0bc64be4f0e483265a877ccf60be4f692c4`, `f9f11afc254630d71e085f5942e6845dc2198892`, `6e8b5d706ef13cd7fac14f1b36a17182a69ab8aa` and `b234b0f99e66b84b3a5679275f2ba724e5c7af54`.
+## Visuals
 
-## Verify the publication tree
-
-From the repository root:
+The report figure is `docs/summary.png`. The four exact PNGs, standalone copy, alt text and report links are in the [draft kit](posts/DRAFTS.md). The renderer uses the bundled fonts through an isolated Fontconfig file. The tracked PNGs were generated with librsvg 2.63.3, Cairo 1.18.6, Pango 1.58.2, HarfBuzz 14.6.0 and Fontconfig 2.18.3 on x86-64 Linux. Other renderer builds can rasterize glyphs differently. The SVG source can be regenerated with Python alone.
 
 ```bash
-git rev-list --count main
-git rev-list --parents main
-git log main --format='%an <%ae>%n%cn <%ce>'
-git ls-tree -r --name-only main
-git check-ignore data/evidence/slice1/rpc.json data/fresh/check.json
-git remote -v
-python3 scripts/verify_results.py
+(
+  set -e
+  python3 scripts/render_summary.py --output data/visual-check/summary.png --cards-dir data/visual-check/cards
+  cmp docs/summary.png data/visual-check/summary.png
+  for card in posts/cards/*.png; do
+    cmp "$card" "data/visual-check/cards/${card##*/}"
+  done
+)
 ```
 
-Expect one commit and no parent IDs. The tree should contain only the public reports, plan, request pins and hash index under `evidence/`. Check that raw source bundles and a `data/` tree are absent. Verify the [MIT License](LICENSE) and its copyright line. Run the [README commands](README.md#run-it) from a fresh export for the clean test count, offline arithmetic and chart SVG. Run the [exact replay commands](docs/SOURCES.md#fetch-and-replay) with the original cache. The original four replays matched byte for byte and the original slice 1 replay produced five rows. The registry fetch matched its recorded upstream SHA-256.
+The clean export reproduced all five PNGs byte for byte. The SVG tests inspect captions, plotted positions, axes, contrast and the word cap. The four rendered cards contain 14–16 visible words under the test’s count.
 
-The baseline audit scanned 34 commits, 48 paths and 87 unique blobs reachable from local refs. It checked author and committer metadata, paths and content for private references, credential signatures and token-bearing URLs, and inspected image metadata. Private metadata was present in the old objects. The parentless publication tree and its commit metadata received a separate scan. Hex values retained in the public tree are evidence identifiers, request calldata or hashes. Legacy local refs and reflogs can still retain private history. Export or push only the explicit `main` ref. Avoid mirroring the repository or transferring its Git directory or ignored caches.
+Rahil’s review of the updated figure and exact cards is pending. Draft status confers no posting authority.
 
-## Removed inputs and publication decision
+## December manual rerun
 
-The [source inventory](docs/SOURCES.md#original-evidence-inventory) maps the 30 original files and superseded variants to their source URLs, dates and SHA-256 values. The [rights review](docs/SOURCES.md#redistribution-review) covers provider payloads and projections, embedded catalog objects, historical price rows, ABI excerpts, and legal documents. Those originals are omitted from the public history. The PNG is the project’s original analysis figure. Font files are upstream dependencies. The tracked chart’s original SHA-256 is `3b5eb1f505f99679fbdca4846792ec1c45fa3f4749937ac9959ad55421af003d`.
+The November 26, 2026 19:59 UTC cutoff leaves seven future rows and the MSFTc payment window open. COST and MSFT already have measured November deployments and can still have later searched windows. Check the December SPY amount in the [State Street workbook](https://www.ssga.com/library-content/products/fund-data/etfs/us/spdr-etf-historical-distributions.xlsx). The conditional December 31 SPY excise distribution remains outside the queue until confirmed.
 
-Astra verified the sanitized root and pushed main. The candidate is for publication as a research report with conditional source replay. The source bundles require clear redistribution rights before inclusion. Public replay of volatile history remains conditional on source access. Product findings and the cutoff charts are historical. The December run remains manual.
+| Event | Ex-date (ET) | Payment date (ET) | Follow-up at the November cutoff |
+| --- | --- | --- | --- |
+| COST special cash dividend | 2026-11-24 | 2026-12-04 | Three measured November rows, search applicable pay windows |
+| MSFT quarterly cash dividend | 2026-11-19 | 2026-12-10 | Three measured November rows, MSFTc payment window open |
+| NVDA quarterly cash dividend | 2026-12-02 | 2026-12-23 | Four pending deployments |
+| SPY quarterly distribution | 2026-12-18 | 2027-01-29 | Three pending deployments and amount pending |
+
+Run the full queue after February 1, 2027 at 00:00 ET plus the 32-block confirmation buffer. For an interim check, add repeatable `--target` flags using the [published keys](evidence/slice2/december-queue.ndjson). Run in a fresh local output directory so each run preserves its evidence.
+
+```bash
+(
+  set -euo pipefail
+  mkdir -p data
+  run_dir="$(mktemp -d data/december-XXXXXXXX)"
+  capture_status=0
+  replay_status=0
+  python3 scripts/audit.py capture --group december \
+    --snapshot "$run_dir/snapshot.json" > "$run_dir/results.ndjson" || capture_status=$?
+  test -s "$run_dir/snapshot.json"
+  python3 scripts/audit.py replay --snapshot "$run_dir/snapshot.json" > "$run_dir/replay.ndjson" ||
+    replay_status=$?
+  cmp "$run_dir/results.ndjson" "$run_dir/replay.ndjson"
+  test "$capture_status" -eq "$replay_status"
+  printf 'Saved %s\n' "$run_dir"
+  exit "$capture_status"
+)
+```
+
+Inspect the saved rows for unresolved reads, open windows and the SPY amount. Capture and replay return status 1 on unresolved rows. After the milestones, update the results and dated visuals from the new evidence. The run is manual.

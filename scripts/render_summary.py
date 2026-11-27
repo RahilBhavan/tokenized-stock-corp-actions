@@ -1,174 +1,233 @@
 #!/usr/bin/env python3
-"""Render the pinned split timing and Apple dividend comparators to a PNG."""
+"""Render the cutoff report figure and draft social cards from published results."""
 
 import argparse
+from datetime import datetime
 from decimal import Decimal
-from html import escape
-import json
 import os
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
+from xml.sax.saxutils import escape
 
-ROOT = Path(__file__).resolve().parents[1]
-ROWS = ROOT / "evidence/slice2/historical-results.ndjson"
+from dividend_scenarios import HISTORICAL, observed_dividends, reference_yields, report_rows, scenario
+from audit import ROOT
+
+FONTS = ROOT / "assets/fonts"
+INK, PAPER, CITRUS = "#142E28", "#F4F5EF", "#DFFF5E"
 DEPLOYMENTS = {
-    ("xstocks", 1): "xStocks · Ethereum",
-    ("coinbase", 8453): "Coinbase · Base",
-    ("robinhood", 4663): "RHJ · Robinhood Chain",
-    ("ondo", 56): "Ondo · BNB Chain",
+    ("coinbase", 8453): "Coinbase Base",
+    ("ondo", 56): "Ondo BNB",
+    ("robinhood", 4663): "Robinhood Chain",
+    ("xstocks", 1): "xStocks Ethereum",
 }
 
 
-def label(x, y, content, size=32, *, anchor="start", style=""):
+def label(x, y, content, size, *, anchor="start", heading=False):
+    font = 'font-family="Archivo" font-weight="900"' if heading else 'font-family="IBM Plex Sans"'
     return (f'<text x="{x}" y="{y}" font-size="{size}" text-anchor="{anchor}"'
-            f' class="{style}">{escape(content)}</text>')
+            f' fill="{INK}" {font}>{escape(content)}</text>')
 
 
-def line(x1, y1, x2, y2, style="axis"):
-    return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" class="{style}"/>'
+def line(x1, y1, x2, y2, *, reference=False):
+    dash = ' stroke-dasharray="6 6"' if reference else ""
+    return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{INK}" stroke-width="1.5"{dash}/>'
 
 
-def mark(x, y, style):
-    return f'<circle cx="{x}" cy="{y}" r="12" class="{style}"/>'
+def mark(x, y, emphasis):
+    return f'<circle cx="{x}" cy="{y}" r="11" fill="{CITRUS if emphasis else PAPER}" stroke="{INK}" stroke-width="3"/>'
 
 
-def signed(value, places):
-    return f"{value:+.{places}f}".replace("-", "−")
+def axis_position(value, low, high, left, right, name):
+    if (isinstance(value, Decimal) and not value.is_finite()) or not low <= value <= high:
+        raise ValueError(f"{name} value {value} outside [{low}, {high}]")
+    return left + (right - left) * float((value - low) / (high - low))
 
 
 def duration(seconds):
-    if seconds == 0:
-        return "At open"
-    sign = "−" if seconds < 0 else "+"
     minutes, seconds = divmod(abs(seconds), 60)
     hours, minutes = divmod(minutes, 60)
     units = ((hours, "h"), (minutes, "m"), (seconds, "s"))
-    return sign + " ".join(f"{value}{unit}" for value, unit in units if value)
+    return " ".join(f"{value}{unit}" for value, unit in units if value)
+
+
+def pause_duration(row):
+    observation = row["selected_observation"]
+    if observation.get("before_paused") is True and observation.get("after_paused") is False:
+        start = datetime.fromisoformat(observation["pause_start_time"])
+        end = datetime.fromisoformat(observation["effective_block_time"])
+        seconds = int((end - start).total_seconds())
+        if seconds <= 0:
+            raise ValueError("Oracle pause boundaries are out of order")
+        return seconds
+    return None
 
 
 def split_panel(rows):
     ordered = sorted(rows, key=lambda row: (row["ex_date_et"], row["timing"]["seconds_from_ex_regular_open"]))
-    x0, x1 = 500, 905
-    axis_y = 773
+    x0, x1, axis_y = 510, 935, 756
 
     def position(seconds):
-        return x0 + (x1 - x0) * (seconds / 3600 + 10) / 14
+        return axis_position(seconds, -36000, 14400, x0, x1, "Split timing")
 
     at_open = position(0)
-    parts = [label(64, 282, "Change time relative to the 09:30 ET regular-session open", 37),
-             line(at_open, 320, at_open, axis_y, "reference")]
+    parts = [label(64, 275, "First changed block relative to the 09:30 ET regular open", 36),
+             line(at_open, 300, at_open, axis_y, reference=True)]
+    residuals = []
+    pauses = []
     for index, row in enumerate(ordered):
-        y = 362 + 62 * index
+        y = 351 + 60 * index
         seconds = row["timing"]["seconds_from_ex_regular_open"]
         deployment = DEPLOYMENTS[row["product"], row["chain_id"]]
-        exact_mark = "" if row["exact_split_ratio"] else "*"
-        style = "observed" if seconds > 0 else "scenario"
-        parts.extend([label(64, y, f'{row["symbol"]} · {deployment}{exact_mark}', 34),
-                      mark(position(seconds), y - 10, style),
-                      label(1136, y, duration(seconds), 34, anchor="end")])
+        residual = row["split_cross_product_residual"]
+        if residual:
+            new, old = row["ratio_new_to_old"]
+            sign = "below" if residual < 0 else "above"
+            residuals.append(f'*{row["symbol"]} {deployment}: {Decimal(abs(residual)) / old:g} wei {sign} {new}:{old}.')
+        pause = pause_duration(row)
+        if pause is not None and 0 <= seconds < pause:
+            pauses.append(f'{row["symbol"]} {duration(pause)}')
+        sign = "−" if seconds < 0 else "+"
+        parts.extend([label(64, y, f'{row["symbol"]} · {deployment}{"*" if residual else ""}', 34),
+                      mark(position(seconds), y - 10, seconds > 0),
+                      label(1136, y, sign + duration(seconds) if seconds else "At open", 34, anchor="end")])
 
     parts.append(line(x0, axis_y, x1, axis_y))
     for hour, caption in ((-10, "−10h"), (-5, "−5h"), (0, "0h"), (4, "+4h")):
         x = position(hour * 3600)
-        parts.extend([line(x, axis_y, x, axis_y + 12),
-                      label(x, axis_y + 47, caption, 34, anchor="middle")])
-    parts.extend([label(64, 879, "The Ondo oracle flagged both assets paused before applying the splits.", 34),
-                  label(64, 924, "*SOXXon was 125 wei short of exactly 3×.", 34)])
+        parts.extend([line(x, axis_y, x, axis_y + 12), label(x, axis_y + 45, caption, 34, anchor="middle")])
+    if pauses:
+        parts.append(label(64, 855, "Oracle paused across the open " + " · ".join(pauses), 32))
+    if len(residuals) > 1:
+        raise ValueError("Chart caption has space for one split residual")
+    for residual in residuals:
+        parts.append(label(64, 902, residual, 32))
     return parts
 
 
-def dividend_panel(rows):
-    ordered = sorted(rows, key=lambda row: Decimal(row["error_bps"]))
-    left, right = 550, 950
-    bound = Decimal("0.04")
+def cost_panel(dividends):
+    row = next(row for row in dividends if row["target"] == "COST-2026-11-24-ondo-bnb")
+    cum, ex = scenario(row, reference_yields(dividends))["net"]
+    observed = Decimal(row["observed_bps"])
+    left, right, axis_y = 510, 935, 1286
 
-    def position(bps):
-        return float(left + (bps + bound) * (right - left) / (2 * bound))
+    def position(value):
+        return axis_position(value, Decimal(190), Decimal(198), left, right, "Costco scenario")
 
-    zero = position(Decimal(0))
-    axis_y = 1235
-    parts = [label(64, 1030, "November Apple dividend", 47, style="heading"),
-             label(64, 1073, "Changes were about 5 bps. Dots show the gap to each net scenario.", 34),
-             line(zero, 1100, zero, axis_y, "reference")]
-    for index, row in enumerate(ordered):
-        y = 1148 + 56 * index
-        error = Decimal(row["error_bps"])
-        parts.extend([label(64, y, DEPLOYMENTS[row["product"], row["chain_id"]], 34),
-                      mark(position(error), y - 10, "scenario"),
-                      label(1136, y, signed(error, 5), 34, anchor="end")])
-
+    parts = [label(64, 1010, "Costco cash dividend on Ondo BNB", 46, heading=True),
+             label(64, 1054, "Observed change and two 30%-withheld scenarios (bps)", 34)]
+    for name, value, y in (("Prior close", cum, 1116), ("Observed", observed, 1173), ("Ex-adjusted reference", ex, 1230)):
+        parts.extend([label(64, y, name, 34), mark(position(value), y - 10, name == "Observed"),
+                      label(1136, y, f"{value:.2f}", 34, anchor="end")])
     parts.append(line(left, axis_y, right, axis_y))
-    for bps, caption in (("-0.04", "−0.04"), ("0", "0"), ("0.04", "+0.04")):
-        x = position(Decimal(bps))
-        parts.extend([line(x, axis_y, x, axis_y + 12),
-                      label(x, axis_y + 47, caption, 34, anchor="middle")])
-    parts.extend([label(64, 1340, "Gap (bps) depends on the closing price and stated deductions.", 34),
-                  label(64, 1385, "Actual reinvestment prices and deductions are unknown.", 34)])
+    for tick in (190, 194, 198):
+        x = position(Decimal(tick))
+        parts.extend([line(x, axis_y, x, axis_y + 12), label(x, axis_y + 43, str(tick), 34, anchor="middle")])
+    parts.extend([label(64, 1381, "Ex-adjusted subtracts gross cash from the prior close.", 32),
+                  label(64, 1421, "The actual reinvestment price and deductions are unknown.", 32)])
     return parts
 
 
-def figure(rows):
-    splits = [row for row in rows if row["kind"] == "split"]
-    dividends = [row for row in rows if row["kind"] == "dividend" and row["error_bps"] is not None]
-    exact = sum(row["exact_split_ratio"] is True for row in splits)
-    if not splits or not dividends or any(row["symbol"] != "AAPL" for row in dividends):
-        raise ValueError("The pinned split and Apple comparator rows are required")
+def svg(height, title, description, content):
     return "\n".join([
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1530" viewBox="0 0 1200 1530"'
-        ' role="img" aria-labelledby="chart-title">',
-        '<title id="chart-title">Split activation times and Apple dividend scenario differences</title>',
-        '<style>'
-        'text {fill:#142E28;font-family:"IBM Plex Sans";font-variant-numeric:tabular-nums}'
-        '.heading {font-family:Archivo;font-weight:900}'
-        '.paper {fill:#F4F5EF}'
-        '.axis,.reference {stroke:#142E28;stroke-width:1.5}'
-        '.reference {stroke-dasharray:6 6}'
-        '.observed {fill:#DFFF5E;stroke:#142E28;stroke-width:3}'
-        '.scenario {fill:#F4F5EF;stroke:#142E28;stroke-width:3}'
-        '</style>',
-        '<rect width="1200" height="1530" class="paper"/>',
-        label(64, 100, "Tokenized stocks", 39),
-        label(64, 178, f"{exact} of {len(splits)} split ratios matched exactly", 60, style="heading"),
-        *split_panel(splits),
-        line(64, 965, 1136, 965),
-        *dividend_panel(dividends),
-        line(64, 1428, 1136, 1428),
-        label(64, 1481, "Issuer notices · Nasdaq closes · Public RPC · Nov 26, 2026", 35),
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="{height}" viewBox="0 0 1200 {height}"'
+        ' role="img" aria-labelledby="title description">',
+        f'<title id="title">{escape(title)}</title>',
+        f'<desc id="description">{escape(description)}</desc>',
+        f'<rect width="1200" height="{height}" fill="{PAPER}"/>',
+        *content,
         "</svg>",
+    ]) + "\n"
+
+
+def split_headline(rows):
+    if len(rows) != 7 or any(row["timing"]["ex_calendar_day_delta_et"] != 0 for row in rows):
+        raise ValueError("Figure and split card require the seven ex-date split observations")
+    return f"All {len(rows)} sampled splits applied on ex-date"
+
+
+def figure(rows, dividends):
+    title = split_headline(rows)
+    return svg(1560, title, "Split activation times and Costco dividend denominator sensitivity.", [
+        label(64, 104, "Tokenized stocks", 39),
+        label(64, 183, title, 54, heading=True),
+        *split_panel(rows),
+        line(64, 940, 1136, 940),
+        *cost_panel(dividends),
+        line(64, 1463, 1136, 1463),
+        label(64, 1517, "Issuer notices · Nasdaq closes · Public RPC · Nov 26, 2026", 34),
     ])
+
+
+def card(kicker, headline, detail, description):
+    return svg(675, " ".join(headline), description, [
+        label(64, 104, kicker, 43),
+        '<rect x="64" y="158" width="112" height="12" fill="#DFFF5E"/>',
+        *[label(64, 322 + 117 * index, text, 108, heading=True) for index, text in enumerate(headline)],
+        label(64, 572, detail, 48),
+    ])
+
+
+def cards(splits, dividends):
+    split_headline(splits)
+    by_key = {row["target"]: row for row in dividends}
+    coinbase = by_key["AAPL-2026-11-12-coinbase-base"]["timing"]
+    spyx = by_key["SPY-2026-09-18-xstocks-eth"]["timing"]
+    if coinbase["pay_calendar_day_delta_et"] != 0:
+        raise ValueError("Coinbase Apple card requires a pay-date update")
+    # Compare with the pinned Ondo scenario at its original eight-place precision.
+    for event in ("MSFT-2026-11-19", "COST-2026-11-24"):
+        row = by_key[event + "-xstocks-eth"]
+        if row["observed_bps"] != by_key[event + "-ondo-bnb"]["expected_bps"]:
+            raise ValueError("xStocks card requires a match at eight decimal places")
+    return {
+        "split-day": card("Tokenized stocks · Nov 2026", (f"All {len(splits)} sampled", "splits applied"),
+                          "On their stock-market ex-dates", "All seven sampled tokenized-stock splits applied on their November 2026 ex-dates."),
+        "coinbase-apple": card("Coinbase’s Apple token · Nov 2026", ("Dividend update", "on pay day"),
+                               f'{coinbase["ex_calendar_day_delta_et"]} days after Apple’s ex-date',
+                               "Coinbase’s Apple token updated on November 16, four calendar days after the ex-date."),
+        "spyx-september": card("SPYx · September 2026 distribution",
+                               (f'{spyx["ex_calendar_day_delta_et"]} days after', "SPY’s ex-date"),
+                               "Likely SPYx dividend update",
+                               "The likely update for SPY’s September distribution arrived 43 calendar days after its ex-date."),
+        "xstocks-dividends": card("xStocks · Microsoft and Costco", ("Dividend updates", "matched 70%"),
+                                  "Of gross yield at the prior close",
+                                  "Microsoft and Costco xStocks dividend adjustments matched 70% of gross yield using the prior close."),
+    }
+
+
+def png(chart, output):
+    with TemporaryDirectory(prefix="audit-chart-", dir=output.parent) as directory:
+        fontconfig = Path(directory) / "fonts.conf"
+        fontconfig.write_text(
+            '<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">'
+            f'<fontconfig><dir>{escape(str(FONTS))}</dir><cachedir>{escape(directory)}</cachedir></fontconfig>',
+            encoding="utf-8",
+        )
+        subprocess.run(["rsvg-convert", "--output", str(output)], input=chart.encode(), check=True,
+                       env={**os.environ, "FONTCONFIG_FILE": str(fontconfig), "LC_ALL": "C"})
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--font-dir", type=Path, help="directory containing Archivo and IBM Plex Sans font files")
-    parser.add_argument("--svg", action="store_true", help="write the vector input for inspection")
+    parser.add_argument("--cards-dir", type=Path, help="also render the four social cards to this directory")
+    parser.add_argument("--svg", action="store_true", help="write SVG instead of PNG")
     args = parser.parse_args()
-    chart = figure([json.loads(line) for line in ROWS.read_text().splitlines()])
-    if args.svg:
-        if not args.output:
-            parser.error("--svg requires --output")
-        args.output.write_text(chart + "\n")
-        return
-
-    required = ("Archivo-VF.ttf", "IBMPlexSans-Regular.ttf")
-    if args.font_dir is not None and not all((args.font_dir / font).is_file() for font in required):
-        parser.error("--font-dir must contain " + " and ".join(required))
-    output = args.output or ROOT / "data/summary.png"
-    output.parent.mkdir(parents=True, exist_ok=True)
-    if args.font_dir is None:
-        subprocess.run(["rsvg-convert", "--output", str(output)], input=chart.encode(), check=True)
-        return
-    with TemporaryDirectory(prefix="audit-chart-", dir=output.parent) as directory:
-        fontconfig = Path(directory) / "fonts.conf"
-        fontconfig.write_text(
-            '<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">'
-            f'<fontconfig><dir>{escape(str(args.font_dir.resolve()))}</dir>'
-            f'<cachedir>{escape(directory)}</cachedir></fontconfig>'
-        )
-        subprocess.run(["rsvg-convert", "--output", str(output)], input=chart.encode(),
-                       env={**os.environ, "FONTCONFIG_FILE": str(fontconfig)}, check=True)
+    if args.svg and args.output is None:
+        parser.error("--svg requires --output")
+    splits = [row for row in report_rows(HISTORICAL) if row["kind"] == "split"]
+    dividends = observed_dividends()
+    charts = [(args.output or ROOT / "data/summary.png", figure(splits, dividends))]
+    if args.cards_dir is not None:
+        ext = "svg" if args.svg else "png"
+        charts.extend((args.cards_dir / f"{name}.{ext}", image) for name, image in cards(splits, dividends).items())
+    for output, chart in charts:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        if args.svg:
+            output.write_text(chart, encoding="utf-8")
+        else:
+            png(chart, output)
 
 
 if __name__ == "__main__":

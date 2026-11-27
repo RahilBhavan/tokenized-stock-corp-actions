@@ -1,10 +1,10 @@
-# Sources and evidence inventory
+# Sources
 
 Primary sources, original capture checksums and public reproduction limits.
 
-## Slice 1 sources
+## Initial source capture
 
-Access date for all entries 2026-11-26. The source column identifies the author of the evidence. Explorer-hosted deployed source and public node results are primary technical evidence. Offering terms and product docs represent issuer statements. See the [original evidence inventory](#original-evidence-inventory) for saved file hashes.
+Access date for the following initial entries 2026-11-26. The source column identifies the author of the evidence. Explorer-hosted deployed source and public node results are primary technical evidence. Offering terms and product docs represent issuer statements. See the [original evidence inventory](#original-evidence-inventory) for saved file hashes.
 
 ## Underlying securities
 
@@ -54,6 +54,38 @@ Access date for all entries 2026-11-26. The source column identifies the author 
 | [RHJ Apple Final Terms, Series 14](https://cdn.robinhood.com/assets/robinhood/legal/rhj_final_terms_for_tokenised_debt_securities_linked_to_apple.pdf) | Primary issuer terms | ISIN JE00BX9H9M76, canonical securities ledger address (page 2), net dividend benefit clause and §871(m) withholding terms (pages 7–8). SHA-256 `be329df5175bb749d06b2ae623489921c0fe919a8fe6c08a65a1f8cd2d245a02`. |
 | [October 2026 Form 10-Q](https://investors.robinhood.com/static-files/466e36e8-49f5-42be-ba40-e32c0e3fff7c), [Classic handling](https://robinhood.com/eu/en/support/articles/corporate-actions-for-stock-tokens/), [RHEU customer terms](https://cdn.robinhood.com/assets/robinhood/legal/eu-crypto-user-agreement.pdf), [RHEU instrument and risks disclosure](https://cdn.robinhood.com/assets/robinhood/legal/description_of_services_financial_instruments_and_risks_eu.pdf) | Primary filing, issuer support and contractual disclosures | Separates RHJ and Classic. Classic terms describe customer position adjustments, token burns on closing and split rebases. Classic cash dividend reporting is account-based. |
 
+## Dividend terms and timing
+
+Source passages rechecked November 27, 2026 UTC. The references describe published terms and product operation. The dated case records and block pins establish the observed timing in the report.
+
+| Product | Timing and amount reference |
+| --- | --- |
+| xStocks | [Multiplier Updates](https://docs.xstocks.fi/developers/multipliers.md) gives 00:30 UTC the day after ex-date. [Dividend guide](https://docs.xstocks.fi/docs/dividends-and-stock-splits.md) describes applicable withholding. The specific issuer and contract schedules are compared with the current generic clock in [Results](RESULTS.md#dividends). |
+| Ondo | [Corporate Actions](https://docs.ondo.finance/ondo-stocks/corporate-actions.md) describes a possible 19:50–20:10 ET halt and ETF exceptions. [Fees and taxes](https://docs.ondo.finance/ondo-stocks/fees-and-taxes.md) describes 30% withholding on U.S. company dividends. |
+| Coinbase | [Apple CB Certificates prospectus](https://www.adgm.com/globalassets/market-disclosure/content/prospectus/coinbase-onchain-spv-ltd---apple-cb-certificates---prospectus-20260804_08_04_2026_16-16-31.pdf), Conditions 4.1 and 6.1(i), gives the issuer discretion over effective dates and describes reinvesting received cash where practicable. See the withholding and distribution fee terms above. [B20 multiplier specification](https://raw.githubusercontent.com/base/base-std/b97145b22f7152505c2bdc448fff69d710528d9a/changelog/02_Cobalt_B20Asset_multiplier.md) describes scheduled and immediate activation. |
+| RHJ | Final Terms for [Apple, Series 14](https://cdn.robinhood.com/assets/robinhood/legal/rhj_final_terms_for_tokenised_debt_securities_linked_to_apple.pdf), [Microsoft, Series 7](https://cdn.robinhood.com/assets/robinhood/legal/rhj_final_terms_for_tokenised_debt_securities_linked_to_microsoft.pdf) and [Costco](https://cdn.robinhood.com/assets/robinhood/legal/rhj_final_terms_for_tokenised_debt_securities_linked_to_costco.pdf) describe the dividend benefit net of issuer costs and general 30% withholding. The [Base Prospectus](https://cdn.robinhood.com/assets/robinhood/legal/rhj_base_prospectus.pdf) and [November 9 supplement, §8.4](https://cdn.robinhood.com/assets/robinhood/legal/rhj_base_prospectus_supplement_09_november_2026.pdf) give payout or discretionary prefunding as the timing in Condition 10.1. The supplement states that its amendments extend to outstanding products. [API schema](https://docs.robinhood.com/chain/stock-token-apis/#corporate-actions) defines cash `processDate` separately from onchain activation. |
+
+Microsoft and Costco Final Terms SHA-256 values were respectively `b369a87f0985c0db6b05b7a069fe9b92996d17bbc7c50f492a31ced372201a90` and `7719aa6235095d24f3b3f745720b7b774e9103b51fa20aef1e203b4e2d5dae94`.
+
+The RHJ Base Prospectus and November 9 supplement SHA-256 values were respectively `e3b4697a4831723867f71caaf567af7cdd882bafcd1e1b39d7d5fd338916db46` and `978eea67a47d5bb63f184a1efa419118166301ee94806e94f91f3fec710d29b9`.
+
+## Dividend reference prices
+
+For all cash amounts and ex-dates use the [dated issuer and exchange references](#slice-2-sources). Use the following exact **regular-session** close dates for the reported benchmark. The source files remain in authorized local storage.
+
+| Underlying | Price date(s) | Source |
+| --- | --- | --- |
+| AAPL | February 6, May 8, August 7 and November 11, 2026 (cum-close). November 16 (pay close). | [Nasdaq historical prices](https://api.nasdaq.com/api/quote/AAPL/historical?assetclass=stocks&fromdate=2026-02-01&todate=2026-11-16&limit=250) |
+| MSFT | November 18, 2026 (cum-close) | [Nasdaq historical prices](https://api.nasdaq.com/api/quote/MSFT/historical?assetclass=stocks&fromdate=2026-11-12&todate=2026-11-18&limit=10) |
+| COST | November 23, 2026 (cum-close) | [Nasdaq historical prices](https://api.nasdaq.com/api/quote/COST/historical?assetclass=stocks&fromdate=2026-11-17&todate=2026-11-23&limit=10) |
+| SPY | September 2026 prior close unavailable. | [Nasdaq ETF close probe](https://api.nasdaq.com/api/quote/SPY/historical?assetclass=etf&fromdate=2026-09-11&todate=2026-09-17&limit=10) and separate [pinned stale quote example](RESULTS.md#ondo-total-return-price-path) |
+
+The ex-adjusted denominator subtracts the full cash distribution from the cum-close. This is a mechanical sensitivity calculation. Conditional cash numerators follow the [product terms](#dividend-terms-and-timing). The public verifier uses already published gross yields to recompute both columns.
+
+## Prior art
+
+Accessed November 27, 2026 UTC. [RWA.xyz Tokenized Stocks](https://app.rwa-xyz.com/stocks) measures market size, flows and activity. [Chainlink’s Ondo equity-feed methodology](https://docs.chain.link/data-feeds/tokenized-equity-feeds/ondo) documents applied multipliers and pricing. The [xStocks guide and history](https://docs.xstocks.fi/developers/multipliers.md) expose its own corporate-action mechanics and per-asset activation records. This audit adds dated underlying event reconciliation, first changed blocks, exact split residuals and comparable dividend scenarios across the four sampled product lines.
+
 ## Read endpoints and failures
 
 The [public request pins](../evidence/rpc-requests.json) identify the providers and height-tagged calls for the measured rows. Provider limitations are observations as of the capture.
@@ -96,7 +128,7 @@ Accessed November 26, 2026. See the [November RHJ results](RESULTS.md#november-r
 | --- | --- | --- |
 | [Robinhood mainnet RPC](https://rpc.mainnet.chain.robinhood.com) and [Pinax archive RPC](https://robinhood.rpc.pinax.network) | Primary deployed chain data via RPC providers | Scoped MSFT and COST logs, successful receipts, linked block headers and adjacent timestamped multiplier calls. Pinned request/response pairs. |
 | [Robinhood corporate actions](https://api.robinhood.com/rhj/corporate-actions) and the Costco, Microsoft and Nasdaq dividend sources above | Primary issuer and exchange data | November ex-dates and December payment/process dates. RHJ records show in-progress cash actions with matching gross rates and deployment addresses. Pinned action rows. |
-| [Nasdaq MSFT trading rows](https://api.nasdaq.com/api/quote/MSFT/historical?assetclass=stocks&fromdate=2026-11-12&todate=2026-11-18&limit=10) and [Nasdaq COST trading rows](https://api.nasdaq.com/api/quote/COST/historical?assetclass=stocks&fromdate=2026-11-17&todate=2026-11-23&limit=10) | Primary exchange data | November 18 MSFT and November 23 COST closes in USD per underlying share. Basis for gross scenarios only. |
+| [Nasdaq MSFT trading rows](https://api.nasdaq.com/api/quote/MSFT/historical?assetclass=stocks&fromdate=2026-11-12&todate=2026-11-18&limit=10) and [Nasdaq COST trading rows](https://api.nasdaq.com/api/quote/COST/historical?assetclass=stocks&fromdate=2026-11-17&todate=2026-11-23&limit=10) | Primary exchange data | November 18 MSFT and November 23 COST closes in USD per underlying share. Basis for gross and conditional net scenarios. |
 
 ## Repair sources
 
@@ -199,7 +231,7 @@ These digests identify additional versions present in the prior local Git object
 
 ## Fetch and replay
 
-A clean checkout ships a capture plan, independently checkable calculations and exact RPC requests for the 22 measured deployment rows. Run `python3 scripts/verify_results.py` to check multiplier arithmetic, split exactness and timing from those outputs. Use `--live TARGET` to re-read that row's historical calls and headers, and its receipt or pause boundary where available. It saves a matched fresh response under ignored `data/fresh/`. This live check covers the chain evidence only. Dated issuer evidence and comparator prices must be checked separately with the cited sources. Exact historical state may be unavailable on public endpoints.
+A clean checkout ships a capture plan, independently checkable calculations and exact RPC requests for the 22 measured deployment rows. Run `python3 scripts/verify_results.py` to check multiplier arithmetic, split exactness and timing from those outputs. Use `--live TARGET` to re-read that row's historical calls and headers, and its receipt or pause boundary where available. It saves a matched fresh response under ignored `data/fresh/`. This live check covers the chain evidence only. Run `python3 scripts/dividend_scenarios.py` to regenerate the derived sensitivity table. Add `--live-close COST-2026-11-24` to refetch an exact close and compare its derived gross yield. Other valid keys are listed by `--help`. Check issuer evidence separately against the dated citations. Exact historical state may be unavailable on public endpoints.
 
 Where provider terms allow direct downloading, fetch one cited source into ignored storage. For example, the pinned Ondo registry can be requested by commit and compared with its recorded digest:
 

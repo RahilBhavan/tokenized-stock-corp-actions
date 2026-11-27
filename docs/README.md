@@ -4,4 +4,4 @@
 - [Method](METHOD.md) describes the sample, contracts and measurement rules.
 - [Sources](SOURCES.md) documents provenance, original file hashes and reproduction paths.
 - [Decisions](DECISIONS.md) records scope changes and the original independent review.
-- [Quality](QUALITY.md) preserves the later scorecard and open findings.
+- [Quality](QUALITY.md) records the historical round-one review. Current verification and pending decisions are in [Handoff](../HANDOFF.md).

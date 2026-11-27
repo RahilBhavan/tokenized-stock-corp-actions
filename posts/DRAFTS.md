@@ -1,27 +1,35 @@
 # X drafts
 
-Text only. The summary PNG accompanies the audit report. The corrected copy and chart await publication review.
+Each draft has one card and matching alt text. The summary figure is for the report. Draft copy and visuals await Rahil’s review.
 
-## 1. When split ratios changed
+## 1. Seven sampled splits
 
-> Six of seven tokenized-stock split observations matched the declared ratios exactly. Two Ondo BNB adjustments arrived after the 09:30 ET regular-session open, with both assets flagged paused before application. SOXXon finished 125 wei short of exactly 3×.
+> All seven tokenized-stock splits in the November sample adjusted on the same dates their underlying stocks began trading at split-adjusted prices.
 
-[Evidence and block pins](https://github.com/RahilBhavan/tokenized-stock-corp-actions/blob/main/docs/RESULTS.md#splits)
+![All seven sampled tokenized-stock splits applied on their November 2026 ex-dates.](cards/split-day.png)
 
-## 2. Which close changes the comparison?
+[Split timings and evidence](https://github.com/RahilBhavan/tokenized-stock-corp-actions/blob/main/docs/RESULTS.md#splits)
 
-> For Apple’s November dividend, Ondo BNB was 0.010 bps below a stated-rate scenario using the pre-ex-date close. Coinbase Base was 0.029 bps above its pay-date-close scenario. Switching the closes widens both gaps. The actual reinvestment prices are unknown.
+## 2. Coinbase’s Apple update
 
-[Close sensitivity](https://github.com/RahilBhavan/tokenized-stock-corp-actions/blob/main/docs/RESULTS.md#november-apple-close-sensitivity)
+> Coinbase’s Apple token applied the November dividend on pay day, four days after Apple shares went ex-dividend.
 
-## 3. Ex-date and pay date
+![Coinbase’s Apple token updated on the November 16 pay date, four calendar days after the ex-date.](cards/coinbase-apple.png)
 
-> Apple’s November dividend had different onchain clocks. The xStocks, Ondo and Robinhood samples changed the evening before the Nov 12 ex-date. Coinbase’s Base token changed on the Nov 16 pay date.
+[Apple pay-date finding and evidence](https://github.com/RahilBhavan/tokenized-stock-corp-actions/blob/main/docs/RESULTS.md#dividends)
 
-[Date and deployment evidence](https://github.com/RahilBhavan/tokenized-stock-corp-actions/blob/main/docs/RESULTS.md#dividends)
+## 3. September SPYx
 
-## 4. The input and the quoted price
+> The likely SPYx update for SPY’s September distribution arrived 43 days after the fund’s ex-date.
 
-> When Ethereum SPYon’s share multiplier rose 17.39 bps, two published price rounds held through a 30-minute check. A third feed returned empty data. Chainlink’s current settings list a 24-hour heartbeat and a 50 bps deviation threshold for those proxies.
+![The likely SPYx update for SPY’s September distribution arrived 43 calendar days after the fund’s ex-date.](cards/spyx-september.png)
 
-[Round evidence and feed settings](https://github.com/RahilBhavan/tokenized-stock-corp-actions/blob/main/docs/RESULTS.md#ondo-total-return-price-path)
+[SPYx timing and attribution](https://github.com/RahilBhavan/tokenized-stock-corp-actions/blob/main/docs/RESULTS.md#dividends)
+
+## 4. Microsoft and Costco on xStocks
+
+> The Microsoft and Costco xStocks dividend adjustments matched 70% of gross dividend yield when measured against the last stock-market close before each ex-date.
+
+![The Microsoft and Costco xStocks dividend adjustments matched 70% of gross yield using the prior close.](cards/xstocks-dividends.png)
+
+[The two prior-close comparisons](https://github.com/RahilBhavan/tokenized-stock-corp-actions/blob/main/docs/RESULTS.md#november-rhj-ex-date-checks)
