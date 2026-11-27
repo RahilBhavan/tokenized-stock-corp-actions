@@ -1,0 +1,88 @@
+{
+  "rubric_version": 1,
+  "round": 1,
+  "reviewer": "claude-opus-5-5",
+  "reviewed_head": "f06a340b2aef3ca88ccd69881686ad3accf2dde0",
+  "reviewed_at": "2026-11-27T03:33:40Z",
+  "scores": {
+    "answer": 6,
+    "evidence": 8,
+    "reproducibility": 9,
+    "usefulness": 7,
+    "completeness": 8,
+    "documentation": 8,
+    "post_kit": 6,
+    "code": 8
+  },
+  "overall": 6,
+  "gaps": [
+    {
+      "dimension": "answer",
+      "issue": "The README one-liner leads with '6 of 7 splits matched exactly', which reads as one failed split. The seventh is SOXXon at 125 wei below 3x, a relative error of about 4e-17: rounding, not a wrong ratio. The dividend half of the answer is vague ('Dividend timing varied by deployment', 'sensitive to which day supplied the close'). The headline omits the strongest dividend findings the evidence supports: xStocks MSFT and COST equal 70% of gross over the prior close to 8 decimals; xStocks, Ondo and RHJ applied at the opening of the ex-date overnight session (the evening before the ex-date); Coinbase AAPLc applied on the pay date, 4 days after the ex-date; SPYx applied the September distribution 43 days after the ex-date.",
+      "fix": "Rewrite the README answer as two lines. Splits: all 7 applied the declared ratio on the ex-date (SOXXon 125 wei rounding). Dividends: per-product timing (evening before ex-date / pay date / +43 days) and amount (xStocks = 30%-withheld net on prior close; Ondo within 0.13 bps on AAPL and MSFT, +3.9 bps on COST). Mirror this in RESULTS' lead paragraph and the chart title.",
+      "owner": "agent"
+    },
+    {
+      "dimension": "answer",
+      "issue": "The question asks whether tokens adjusted 'on the right day', but no per-product verdict compares the observed day with each issuer's own promised day. The Coinbase row's reference is 'Pay day, issuer action and applied block agree', which shows internal consistency, not compliance with terms. The Apple CB Certificates prospectus timing provision is not cited, so readers cannot tell whether pay-date application is the documented rule or late. xStocks is 23h earlier than its current guide, and the docs leave that unresolved.",
+      "fix": "For each product, cite the issuer's stated adjustment timing (Coinbase prospectus or B20 spec section, xStocks guide, Ondo corporate-actions page, RHJ Final Terms) and add an on-promise / early / late / no-stated-rule verdict column to the dividend table. State the economic consequence for a token priced as underlying x multiplier between ex-date and application.",
+      "owner": "agent"
+    },
+    {
+      "dimension": "evidence",
+      "issue": "The net-scenario comparator divides net cash by the cum-dividend prior close. For COST's $30 special dividend, the reference price dominates the result: 21/1097.91 = 191.27 bps, but 21/(1097.91-30) = 196.65 bps. Ondo BNB's observed 195.21 bps lies between the two, so the '+3.93793 error' label reports a residual that depends on the price convention as if it were an error. Reinvesting at an ex-date overnight price would be the natural reading for an adjustment applied at 20:00 ET on the ex-date session.",
+      "fix": "Add an ex-adjusted reference scenario (prior close minus gross dividend, or the first ex-session print if a keyless source exists) beside the cum-close scenario for every dividend row. Relabel the column 'residual vs cum-close scenario'. Add one sentence to RESULTS stating that Ondo COST falls between the two conventions.",
+      "owner": "agent"
+    },
+    {
+      "dimension": "evidence",
+      "issue": "RHJ MSFT and COST show 'Conditional net bps: unknown', yet the RHJ Final Terms cited for AAPL state generally 30% withholding under 871(m), and RESULTS already gives a 30%-only RHJ AAPL scenario (5.31451 bps). By the same arithmetic, RHJ COST is +1.61 bps over and RHJ MSFT is -0.26 bps under the 30% cum-close scenario. The two pages treat RHJ inconsistently.",
+      "fix": "Either compute the 30%-only RHJ scenario for MSFT and COST, labelled 'before possible issuer costs' as for AAPL, or remove the AAPL RHJ scenario and state why the rate is not applied.",
+      "owner": "agent"
+    },
+    {
+      "dimension": "usefulness",
+      "issue": "No prior art is named anywhere in README, METHOD, RESULTS or DECISIONS. Candidates include issuer dashboards, rwa.xyz, Dune dashboards, Chainlink tokenized-equity feed docs and any public analyses of xStocks or Ondo dividend handling. The rubric requires showing what goes beyond prior art. The most decision-relevant findings for an RWA team are absent from the README: Ondo BNB oracle pauses of about 17h08m (SOXXon) and 15h44m (SNDKon) that run through the regular-session open, Coinbase's 4-day ex-to-application lag, and SPYx's 43-day lag.",
+      "fix": "Add a 'Prior art' paragraph to README and SOURCES naming what exists (with URLs and access dates) and what this audit adds (block-pinned per-deployment timing and integer-exact amount checks across four issuers). Surface the pause durations and lags as explicit findings with RESULTS anchors.",
+      "owner": "agent"
+    },
+    {
+      "dimension": "completeness",
+      "issue": "December ex-date and payment captures (MSFT Dec 10 pay, NVDA Dec 2/23, SPY Dec 18 / Jan 29, COST Dec 4 pay) have not happened yet, and the SPY December amount is unpublished. The capture code and command are ready and tested.",
+      "fix": "After Feb 1, 2027 00:00 ET plus 32 blocks (or after each milestone), run the README 'December manual rerun' block, confirm the SPY amount in the State Street workbook, then update RESULTS, chart and drafts.",
+      "owner": "time"
+    },
+    {
+      "dimension": "documentation",
+      "issue": "The docs agree with each other and with the evidence, but they are hard to read. RESULTS packs several qualifications into most sentences, for example 'Use 20:00 as a calendar subtraction'. 'Prior Friday, -3' for May/Aug AAPLx omits that the next trading session after a Friday 22:30 EDT application was the ex-date session, so readers may take it as 3 days early. SOURCES is titled 'Sources for slice 1' but covers all slices. DECISIONS included a private review link. HANDOFF's 'independent re-review not done' is superseded by this review.",
+      "fix": "Add a five-line plain-English findings summary at the top of RESULTS. Annotate the 'Prior Friday' rows with 'next session = ex-date'. Retitle SOURCES 'Sources'. Summarise the Sonnet FAIL items in DECISIONS without relying on the private link. Update HANDOFF/STATE to reference this QUALITY round.",
+      "owner": "agent"
+    },
+    {
+      "dimension": "post_kit",
+      "issue": "The drafts are text-only with no card image. The only visual, docs/summary.png, carries about 150 words, so attaching it to a post (the natural use) breaks the 20-word card rule. Drafts 2 and 4 need specialist context and a footnote to be understood ('stated-rate scenario using the pre-ex-date close', 'heartbeat and deviation threshold'). Draft 1 packs three claims and repeats the misleading '6 of 7' framing. No draft uses the clearest findings: Coinbase credited on the pay date 4 days after the ex-date, SPYx 43 days late, xStocks exactly 30%-withheld net. No automated chart check (word count, contrast, axis bounds) exists in the repo; the HANDOFF reports only producer-side checks.",
+      "fix": "Rewrite the drafts so each post makes one claim and leads with one of the plain findings above. Add one card per post with at most 20 words, rendered by a script, with an automated word-count and contrast check in tests. Keep summary.png labelled report-only. Design approval stays with Rahil.",
+      "owner": "agent"
+    },
+    {
+      "dimension": "code",
+      "issue": "scripts/render_summary.py has no tests. Its caption text is hardcoded ('125 wei short', 'flagged both assets paused') rather than derived from the rows. The axis bounds are fixed (-10h..+4h and +/-0.04 bps) with no guard. If the data change (for example December rows), the chart could plot points off-axis or keep stale captions without any error. The ±0.04 bps dividend axis would already overflow for MSFT/COST residuals (-0.12, +3.94) if those rows were added.",
+      "fix": "Derive the residual caption and pause statement from row fields (split_cross_product_residual, before_paused/after_paused). Raise if any value falls outside the axis domain, or compute the domain from data. Add a unit test that renders the SVG from the pinned rows and asserts captions and positions.",
+      "owner": "agent"
+    },
+    {
+      "dimension": "post_kit",
+      "issue": "Public use of the chart and drafts needs design and publication approval.",
+      "fix": "Rahil reviews the rewritten cards and drafts and decides whether and when to post.",
+      "owner": "rahil"
+    }
+  ],
+  "rahil_decisions": [
+    "Approve or reject the summary chart design and any rewritten X cards (Proofline identity); decide whether and when to post.",
+    "Choose whether to capture December milestones individually (after Dec 4, Dec 10, Dec 23, Jan 29 payments) or run the manual December command once after Feb 1, 2027 00:00 ET + 32 blocks; installing a timer for it needs Rahil's approval.",
+    "Decide whether to publish the repo (not authorized for agents)."
+  ],
+  "history": [
+    {"round": 1, "overall": 6, "head": "f06a340b2aef3ca88ccd69881686ad3accf2dde0"}
+  ]
+}

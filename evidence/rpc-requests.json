@@ -1,0 +1,1934 @@
+{
+  "AAPL-2026-02-09-xstocks-eth": {
+    "issuer": {
+      "issuer_activation": "2026-02-12T23:55:00Z",
+      "address": "0x9d275685dC284C8eB1C79f6ABA7a63Dc75ec890a"
+    },
+    "requests": {
+      "issuer.before": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x9d275685dC284C8eB1C79f6ABA7a63Dc75ec890a",
+              "data": "0x2b63c300"
+            },
+            "0x174fcd1"
+          ]
+        }
+      },
+      "issuer.after": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x9d275685dC284C8eB1C79f6ABA7a63Dc75ec890a",
+              "data": "0x2b63c300"
+            },
+            "0x174fcd2"
+          ]
+        }
+      },
+      "issuer.previous-block": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x174fcd1",
+            false
+          ]
+        }
+      },
+      "issuer.effective-block": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x174fcd2",
+            false
+          ]
+        }
+      }
+    }
+  },
+  "AAPL-2026-05-11-xstocks-eth": {
+    "issuer": {
+      "issuer_activation": "2026-05-09T02:30:00Z",
+      "address": "0x9d275685dC284C8eB1C79f6ABA7a63Dc75ec890a"
+    },
+    "requests": {
+      "issuer.before": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x9d275685dC284C8eB1C79f6ABA7a63Dc75ec890a",
+              "data": "0x2b63c300"
+            },
+            "0x17e4d4c"
+          ]
+        }
+      },
+      "issuer.after": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x9d275685dC284C8eB1C79f6ABA7a63Dc75ec890a",
+              "data": "0x2b63c300"
+            },
+            "0x17e4d4d"
+          ]
+        }
+      },
+      "issuer.previous-block": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x17e4d4c",
+            false
+          ]
+        }
+      },
+      "issuer.effective-block": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x17e4d4d",
+            false
+          ]
+        }
+      }
+    }
+  },
+  "AAPL-2026-08-10-xstocks-eth": {
+    "issuer": {
+      "issuer_activation": "2026-08-08T00:30:00Z",
+      "address": "0x9d275685dC284C8eB1C79f6ABA7a63Dc75ec890a"
+    },
+    "requests": {
+      "issuer.before": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x9d275685dC284C8eB1C79f6ABA7a63Dc75ec890a",
+              "data": "0x2b63c300"
+            },
+            "0x18840b7"
+          ]
+        }
+      },
+      "issuer.after": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x9d275685dC284C8eB1C79f6ABA7a63Dc75ec890a",
+              "data": "0x2b63c300"
+            },
+            "0x18840b8"
+          ]
+        }
+      },
+      "issuer.previous-block": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x18840b7",
+            false
+          ]
+        }
+      },
+      "issuer.effective-block": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x18840b8",
+            false
+          ]
+        }
+      }
+    }
+  },
+  "SPY-2026-09-18-ondo-eth": {
+    "sample": {
+      "id": "ondo",
+      "shape": "ondo",
+      "event": "ondo.update",
+      "event_topic": "0xacf4cb25f16a3eeea932371aa43e3d44041d4f249c3287ffdb738ad9b7a79d8b",
+      "event_words": [
+        0,
+        1,
+        null
+      ],
+      "word_count": 2,
+      "asset_topic": "0x000000000000000000000000fedc5f4a6c38211c1338aa411018dfaf26612c08",
+      "receipt_log": 0
+    },
+    "requests": {
+      "ondo.before": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x9BC39DB6fbB44B91a48b8D5A6C208B82B1741bE6",
+              "data": "0x0a562827000000000000000000000000fedc5f4a6c38211c1338aa411018dfaf26612c08"
+            },
+            "0x18cbd2c"
+          ]
+        }
+      },
+      "ondo.after": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x9BC39DB6fbB44B91a48b8D5A6C208B82B1741bE6",
+              "data": "0x0a562827000000000000000000000000fedc5f4a6c38211c1338aa411018dfaf26612c08"
+            },
+            "0x18cbd2d"
+          ]
+        }
+      },
+      "ondo.previous-block": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x18cbd2c",
+            false
+          ]
+        }
+      },
+      "ondo.effective-block": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x18cbd2d",
+            false
+          ]
+        }
+      },
+      "ondo.update": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getTransactionReceipt",
+          "params": [
+            "0x3a715f60f4ba767c0a522c77575c541a4b9f30bc7820145c2b687d6db87c8a21"
+          ]
+        }
+      }
+    }
+  },
+  "SPY-2026-09-18-xstocks-eth": {
+    "issuer": {
+      "issuer_activation": "2026-10-31T13:45:00Z",
+      "address": "0x90a2a4c76b5d8c0bc892a69ea28aa775a8f2dd48"
+    },
+    "requests": {
+      "issuer.before": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x90a2a4c76b5d8c0bc892a69ea28aa775a8f2dd48",
+              "data": "0x2b63c300"
+            },
+            "0x19181a6"
+          ]
+        }
+      },
+      "issuer.after": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x90a2a4c76b5d8c0bc892a69ea28aa775a8f2dd48",
+              "data": "0x2b63c300"
+            },
+            "0x19181a7"
+          ]
+        }
+      },
+      "issuer.previous-block": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x19181a6",
+            false
+          ]
+        }
+      },
+      "issuer.effective-block": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x19181a7",
+            false
+          ]
+        }
+      }
+    }
+  },
+  "SOXX-2026-11-05-xstocks-eth": {
+    "sample": {
+      "id": "change0",
+      "shape": "xstocks",
+      "event": "change0.receipt",
+      "event_topic": "0x0fc82f15d800f52869be69bb6dec5615511ff09b246f46c6fe20618c2a845d20",
+      "event_words": [
+        null,
+        0,
+        1
+      ],
+      "word_count": 2,
+      "receipt_log": 0
+    },
+    "requests": {
+      "change0.before": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x7b14968d19a6c051d6613716ea71f2dade46db9c",
+              "data": "0x2b63c300"
+            },
+            "0x1920e21"
+          ]
+        }
+      },
+      "change0.after": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x7b14968d19a6c051d6613716ea71f2dade46db9c",
+              "data": "0x2b63c300"
+            },
+            "0x1920e22"
+          ]
+        }
+      },
+      "change0.previous-block": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x1920e21",
+            false
+          ]
+        }
+      },
+      "change0.effective-block": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x1920e22",
+            false
+          ]
+        }
+      },
+      "change0.receipt": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getTransactionReceipt",
+          "params": [
+            "0x89b32308365aa0dd1194f476b64ce8e18a40636e0c20c24d97d2d2b748fdf310"
+          ]
+        }
+      },
+      "change0.log-block": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x1920d5d",
+            false
+          ]
+        }
+      }
+    }
+  },
+  "SOXX-2026-11-05-rhj-rh": {
+    "sample": {
+      "id": "change2",
+      "shape": "single",
+      "event": "change2.receipt",
+      "event_topic": "0x2205df4534432b2f60654a3fdb48737ffdaf3e9edb1a498bd985bc026b15b055",
+      "event_words": [
+        0,
+        1,
+        2
+      ],
+      "word_count": 3,
+      "receipt_log": 0
+    },
+    "requests": {
+      "change2.before": {
+        "url": "https://robinhood.rpc.pinax.network",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x75742c18BC1f1C5c5f448f4C9D9C6F66dafAAa38",
+              "data": "0xa60bf13d"
+            },
+            "0x65dc476"
+          ]
+        }
+      },
+      "change2.after": {
+        "url": "https://robinhood.rpc.pinax.network",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x75742c18BC1f1C5c5f448f4C9D9C6F66dafAAa38",
+              "data": "0xa60bf13d"
+            },
+            "0x65dc477"
+          ]
+        }
+      },
+      "change2.previous-block": {
+        "url": "https://robinhood.rpc.pinax.network",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x65dc476",
+            false
+          ]
+        }
+      },
+      "change2.effective-block": {
+        "url": "https://robinhood.rpc.pinax.network",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x65dc477",
+            false
+          ]
+        }
+      },
+      "change2.receipt": {
+        "url": "https://robinhood.rpc.pinax.network",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getTransactionReceipt",
+          "params": [
+            "0x098f024e7aabc7674d5823108d3103bc61cdbaad8a25c0613d1ec273a8787b18"
+          ]
+        }
+      },
+      "change2.log-block": {
+        "url": "https://robinhood.rpc.pinax.network",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x65d1ad1",
+            false
+          ]
+        }
+      }
+    }
+  },
+  "SOXX-2026-11-05-ondo-bnb": {
+    "sample": {
+      "id": "change0",
+      "shape": "ondo",
+      "event": "change0.receipt",
+      "event_topic": "0x099d73d6bfcc30d71c018b07224ab40835e5c15e321557a07c4fe2c272e87777",
+      "event_words": [
+        0,
+        1,
+        null
+      ],
+      "word_count": 2,
+      "asset_topic": "0x0000000000000000000000002a3cbf64c8181db4a25d41d4d7a7db9984c59dac",
+      "receipt_log": 7,
+      "pause_start": true
+    },
+    "requests": {
+      "change0.before": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+              "data": "0x0a5628270000000000000000000000002a3cbf64c8181db4a25d41d4d7a7db9984c59dac"
+            },
+            "0x7dc0e47"
+          ]
+        }
+      },
+      "change0.after": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+              "data": "0x0a5628270000000000000000000000002a3cbf64c8181db4a25d41d4d7a7db9984c59dac"
+            },
+            "0x7dc0e48"
+          ]
+        }
+      },
+      "change0.previous-block": {
+        "url": "https://bsc-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x7dc0e47",
+            false
+          ]
+        }
+      },
+      "change0.effective-block": {
+        "url": "https://bsc-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x7dc0e48",
+            false
+          ]
+        }
+      },
+      "change0.receipt": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getTransactionReceipt",
+          "params": [
+            "0x06094df101fde6dd46d9ad28d6461611780219a812a124d91a9d0aec21b945e4"
+          ]
+        }
+      },
+      "change0.pause-before-block": {
+        "url": "https://bsc-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x7d9f6f8",
+            false
+          ]
+        }
+      },
+      "change0.pause-start-block": {
+        "url": "https://bsc-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x7d9f6f9",
+            false
+          ]
+        }
+      },
+      "change0.pause-before": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+              "data": "0x0a5628270000000000000000000000002a3cbf64c8181db4a25d41d4d7a7db9984c59dac"
+            },
+            "0x7d9f6f8"
+          ]
+        }
+      },
+      "change0.pause-start": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+              "data": "0x0a5628270000000000000000000000002a3cbf64c8181db4a25d41d4d7a7db9984c59dac"
+            },
+            "0x7d9f6f9"
+          ]
+        }
+      },
+      "change0.log-block": {
+        "url": "https://bsc-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x7dc0e48",
+            false
+          ]
+        }
+      }
+    }
+  },
+  "AAPL-2026-11-12-xstocks-eth": {
+    "sample": {
+      "id": "xstocks",
+      "shape": "xstocks",
+      "event": "xstocks.schedule",
+      "event_topic": "0x0fc82f15d800f52869be69bb6dec5615511ff09b246f46c6fe20618c2a845d20",
+      "event_words": [
+        null,
+        0,
+        1
+      ],
+      "word_count": 2,
+      "receipt_log": 0
+    },
+    "requests": {
+      "xstocks.before": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x9d275685dC284C8eB1C79f6ABA7a63Dc75ec890a",
+              "data": "0x2b63c300"
+            },
+            "0x192c3bd"
+          ]
+        }
+      },
+      "xstocks.after": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x9d275685dC284C8eB1C79f6ABA7a63Dc75ec890a",
+              "data": "0x2b63c300"
+            },
+            "0x192c3be"
+          ]
+        }
+      },
+      "xstocks.previous-block": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x192c3bd",
+            false
+          ]
+        }
+      },
+      "xstocks.effective-block": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x192c3be",
+            false
+          ]
+        }
+      },
+      "xstocks.schedule": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getTransactionReceipt",
+          "params": [
+            "0x11d0fbf020ebde6b926889becf4222c684e30908f11b85be397c80ea3f47f999"
+          ]
+        }
+      }
+    }
+  },
+  "AAPL-2026-11-12-ondo-bnb": {
+    "sample": {
+      "id": "ondo-bsc",
+      "shape": "ondo",
+      "event": "ondo-bsc.update",
+      "event_topic": "0xacf4cb25f16a3eeea932371aa43e3d44041d4f249c3287ffdb738ad9b7a79d8b",
+      "event_words": [
+        0,
+        1,
+        null
+      ],
+      "word_count": 2,
+      "asset_topic": "0x000000000000000000000000390a684ef9cade28a7ad0dfa61ab1eb3842618c4",
+      "receipt_log": 0
+    },
+    "requests": {
+      "ondo-bsc.before": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+              "data": "0x0a562827000000000000000000000000390a684ef9cade28a7ad0dfa61ab1eb3842618c4"
+            },
+            "0x7ee79f0"
+          ]
+        }
+      },
+      "ondo-bsc.after": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+              "data": "0x0a562827000000000000000000000000390a684ef9cade28a7ad0dfa61ab1eb3842618c4"
+            },
+            "0x7ee79f1"
+          ]
+        }
+      },
+      "ondo-bsc.previous-block": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x7ee79f0",
+            false
+          ]
+        }
+      },
+      "ondo-bsc.effective-block": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x7ee79f1",
+            false
+          ]
+        }
+      },
+      "ondo-bsc.update": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getTransactionReceipt",
+          "params": [
+            "0xf6555b86e5a9cbcd4e53b43aa1d61a76d794a96a4375de4d29559d0d2a0bb9f8"
+          ]
+        }
+      }
+    }
+  },
+  "AAPL-2026-11-12-coinbase-base": {
+    "sample": {
+      "id": "coinbase",
+      "shape": "single",
+      "event": "coinbase.update",
+      "event_topic": "0x2205df4534432b2f60654a3fdb48737ffdaf3e9edb1a498bd985bc026b15b055",
+      "event_words": [
+        0,
+        1,
+        2
+      ],
+      "word_count": 3,
+      "receipt_log": 2
+    },
+    "requests": {
+      "coinbase.before": {
+        "url": "https://base-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xb200000000000000000000C2e324d24d7eEcd1fb",
+              "data": "0xa60bf13d"
+            },
+            "0x3792730"
+          ]
+        }
+      },
+      "coinbase.after": {
+        "url": "https://base-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xb200000000000000000000C2e324d24d7eEcd1fb",
+              "data": "0xa60bf13d"
+            },
+            "0x3792731"
+          ]
+        }
+      },
+      "coinbase.previous-block": {
+        "url": "https://base-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x3792730",
+            false
+          ]
+        }
+      },
+      "coinbase.effective-block": {
+        "url": "https://base-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x3792731",
+            false
+          ]
+        }
+      },
+      "coinbase.update": {
+        "url": "https://base-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getTransactionReceipt",
+          "params": [
+            "0x194cf3f65e657060df3425c76cf9b03c5cc19ca0c2afe647e4f882c18c50de40"
+          ]
+        }
+      }
+    }
+  },
+  "AAPL-2026-11-12-rhj-rh": {
+    "sample": {
+      "id": "robinhood",
+      "shape": "single",
+      "event": "robinhood.schedule",
+      "event_topic": "0x2205df4534432b2f60654a3fdb48737ffdaf3e9edb1a498bd985bc026b15b055",
+      "event_words": [
+        0,
+        1,
+        2
+      ],
+      "word_count": 3,
+      "receipt_log": 0
+    },
+    "requests": {
+      "robinhood.before": {
+        "url": "https://robinhood.rpc.pinax.network",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xaF3D76f1834A1d425780943C99Ea8A608f8a93f9",
+              "data": "0xa60bf13d"
+            },
+            "0x6afb8ba"
+          ]
+        }
+      },
+      "robinhood.after": {
+        "url": "https://robinhood.rpc.pinax.network",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xaF3D76f1834A1d425780943C99Ea8A608f8a93f9",
+              "data": "0xa60bf13d"
+            },
+            "0x6afb8bb"
+          ]
+        }
+      },
+      "robinhood.previous-block": {
+        "url": "https://robinhood.rpc.pinax.network",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x6afb8ba",
+            false
+          ]
+        }
+      },
+      "robinhood.effective-block": {
+        "url": "https://robinhood.rpc.pinax.network",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x6afb8bb",
+            false
+          ]
+        }
+      },
+      "robinhood.schedule": {
+        "url": "https://rpc.mainnet.chain.robinhood.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getTransactionReceipt",
+          "params": [
+            "0x0992a1817b01f5721f2e020e877cb8a9345849aa5c3c1090e273b7dd477cf337"
+          ]
+        }
+      }
+    }
+  },
+  "SNDK-2026-11-20-xstocks-eth": {
+    "sample": {
+      "id": "change0",
+      "shape": "xstocks",
+      "event": "change0.receipt",
+      "event_topic": "0x0fc82f15d800f52869be69bb6dec5615511ff09b246f46c6fe20618c2a845d20",
+      "event_words": [
+        null,
+        0,
+        1
+      ],
+      "word_count": 2,
+      "receipt_log": 0
+    },
+    "requests": {
+      "change0.before": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xb63efbc28860c8097e341de1fcf59456161e9d98",
+              "data": "0x2b63c300"
+            },
+            "0x193ad7c"
+          ]
+        }
+      },
+      "change0.after": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xb63efbc28860c8097e341de1fcf59456161e9d98",
+              "data": "0x2b63c300"
+            },
+            "0x193ad7d"
+          ]
+        }
+      },
+      "change0.previous-block": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x193ad7c",
+            false
+          ]
+        }
+      },
+      "change0.effective-block": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x193ad7d",
+            false
+          ]
+        }
+      },
+      "change0.receipt": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getTransactionReceipt",
+          "params": [
+            "0x8e5473c18c88a2db33a70997bb449545aa0ddfbfaaa229b94023ebcd2b739076"
+          ]
+        }
+      },
+      "change0.log-block": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x193ace4",
+            false
+          ]
+        }
+      }
+    }
+  },
+  "SNDK-2026-11-20-rhj-rh": {
+    "sample": {
+      "id": "change0",
+      "shape": "single",
+      "event": "change0.receipt",
+      "event_topic": "0x2205df4534432b2f60654a3fdb48737ffdaf3e9edb1a498bd985bc026b15b055",
+      "event_words": [
+        0,
+        1,
+        2
+      ],
+      "word_count": 3,
+      "receipt_log": 0
+    },
+    "requests": {
+      "change0.before": {
+        "url": "https://robinhood.rpc.pinax.network",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xB90A19fF0Af67f7779afF50A882A9CfF42446400",
+              "data": "0xa60bf13d"
+            },
+            "0x719a1df"
+          ]
+        }
+      },
+      "change0.after": {
+        "url": "https://robinhood.rpc.pinax.network",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xB90A19fF0Af67f7779afF50A882A9CfF42446400",
+              "data": "0xa60bf13d"
+            },
+            "0x719a1e0"
+          ]
+        }
+      },
+      "change0.previous-block": {
+        "url": "https://robinhood.rpc.pinax.network",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x719a1df",
+            false
+          ]
+        }
+      },
+      "change0.effective-block": {
+        "url": "https://robinhood.rpc.pinax.network",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x719a1e0",
+            false
+          ]
+        }
+      },
+      "change0.receipt": {
+        "url": "https://robinhood.rpc.pinax.network",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getTransactionReceipt",
+          "params": [
+            "0x7c1b0cee7947ebd40e1f6d3d08b166c5420b022b0091dd34b4ca288c9d8d0f8f"
+          ]
+        }
+      },
+      "change0.log-block": {
+        "url": "https://robinhood.rpc.pinax.network",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x71382e4",
+            false
+          ]
+        }
+      }
+    }
+  },
+  "SNDK-2026-11-20-coinbase-base": {
+    "sample": {
+      "id": "change0",
+      "shape": "single",
+      "event": "change0.receipt",
+      "event_topic": "0x2205df4534432b2f60654a3fdb48737ffdaf3e9edb1a498bd985bc026b15b055",
+      "event_words": [
+        0,
+        1,
+        2
+      ],
+      "word_count": 3,
+      "receipt_log": 1
+    },
+    "requests": {
+      "change0.before": {
+        "url": "https://base-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xb200000000000000000000397293Cb8cda9a10c5",
+              "data": "0xa60bf13d"
+            },
+            "0x3908209"
+          ]
+        }
+      },
+      "change0.after": {
+        "url": "https://base-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xb200000000000000000000397293Cb8cda9a10c5",
+              "data": "0xa60bf13d"
+            },
+            "0x390820a"
+          ]
+        }
+      },
+      "change0.previous-block": {
+        "url": "https://base-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x3908209",
+            false
+          ]
+        }
+      },
+      "change0.effective-block": {
+        "url": "https://base-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x390820a",
+            false
+          ]
+        }
+      },
+      "change0.receipt": {
+        "url": "https://base-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getTransactionReceipt",
+          "params": [
+            "0x3f1dbf9658e3fc8f6d38d57793c7d864fe58647c9aae2fbf6c88eb25b67bdf65"
+          ]
+        }
+      },
+      "change0.log-block": {
+        "url": "https://base-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x38e8e26",
+            false
+          ]
+        }
+      }
+    }
+  },
+  "SNDK-2026-11-20-ondo-bnb": {
+    "sample": {
+      "id": "change0",
+      "shape": "ondo",
+      "event": "change0.receipt",
+      "event_topic": "0x099d73d6bfcc30d71c018b07224ab40835e5c15e321557a07c4fe2c272e87777",
+      "event_words": [
+        0,
+        1,
+        null
+      ],
+      "word_count": 2,
+      "asset_topic": "0x0000000000000000000000004fd67cb8cfedc718bac984b5936abe3330d0a2a4",
+      "receipt_log": 1,
+      "pause_start": true
+    },
+    "requests": {
+      "change0.before": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+              "data": "0x0a5628270000000000000000000000004fd67cb8cfedc718bac984b5936abe3330d0a2a4"
+            },
+            "0x807ce8d"
+          ]
+        }
+      },
+      "change0.after": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+              "data": "0x0a5628270000000000000000000000004fd67cb8cfedc718bac984b5936abe3330d0a2a4"
+            },
+            "0x807ce8e"
+          ]
+        }
+      },
+      "change0.previous-block": {
+        "url": "https://bsc-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x807ce8d",
+            false
+          ]
+        }
+      },
+      "change0.effective-block": {
+        "url": "https://bsc-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x807ce8e",
+            false
+          ]
+        }
+      },
+      "change0.receipt": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getTransactionReceipt",
+          "params": [
+            "0xf4035bb84788500839e8d1ade0b07ad384e8ee3a9a839cd9e6c266dacffc6aa0"
+          ]
+        }
+      },
+      "change0.pause-before-block": {
+        "url": "https://bsc-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x805e2e2",
+            false
+          ]
+        }
+      },
+      "change0.pause-start-block": {
+        "url": "https://bsc-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x805e2e3",
+            false
+          ]
+        }
+      },
+      "change0.pause-before": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+              "data": "0x0a5628270000000000000000000000004fd67cb8cfedc718bac984b5936abe3330d0a2a4"
+            },
+            "0x805e2e2"
+          ]
+        }
+      },
+      "change0.pause-start": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+              "data": "0x0a5628270000000000000000000000004fd67cb8cfedc718bac984b5936abe3330d0a2a4"
+            },
+            "0x805e2e3"
+          ]
+        }
+      },
+      "change0.log-block": {
+        "url": "https://bsc-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x807ce8e",
+            false
+          ]
+        }
+      }
+    }
+  },
+  "MSFT-2026-11-19-rhj-rh": {
+    "sample": {
+      "id": "change0",
+      "shape": "single",
+      "event": "change0.receipt",
+      "event_topic": "0x2205df4534432b2f60654a3fdb48737ffdaf3e9edb1a498bd985bc026b15b055",
+      "event_words": [
+        0,
+        1,
+        2
+      ],
+      "word_count": 3,
+      "receipt_log": 0
+    },
+    "requests": {
+      "change0.before": {
+        "url": "https://robinhood.rpc.pinax.network",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xe93237C50D904957Cf27E7B1133b510C669c2e74",
+              "data": "0xa60bf13d"
+            },
+            "0x7061bda"
+          ]
+        }
+      },
+      "change0.after": {
+        "url": "https://robinhood.rpc.pinax.network",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xe93237C50D904957Cf27E7B1133b510C669c2e74",
+              "data": "0xa60bf13d"
+            },
+            "0x7061bdb"
+          ]
+        }
+      },
+      "change0.previous-block": {
+        "url": "https://rpc.mainnet.chain.robinhood.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x7061bda",
+            false
+          ]
+        }
+      },
+      "change0.effective-block": {
+        "url": "https://rpc.mainnet.chain.robinhood.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x7061bdb",
+            false
+          ]
+        }
+      },
+      "change0.receipt": {
+        "url": "https://rpc.mainnet.chain.robinhood.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getTransactionReceipt",
+          "params": [
+            "0x3c7c60a52464e281c119e486319183d6fa8bd8debf8ec6a0c576869a36bee82c"
+          ]
+        }
+      },
+      "change0.log-block": {
+        "url": "https://rpc.mainnet.chain.robinhood.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x7060612",
+            false
+          ]
+        }
+      }
+    }
+  },
+  "MSFT-2026-11-19-xstocks-eth": {
+    "issuer": {
+      "issuer_activation": "2026-11-19T01:30:00Z",
+      "address": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35"
+    },
+    "requests": {
+      "issuer.before": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
+              "data": "0x2b63c300"
+            },
+            "0x1938818"
+          ]
+        }
+      },
+      "issuer.after": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
+              "data": "0x2b63c300"
+            },
+            "0x1938819"
+          ]
+        }
+      },
+      "issuer.previous-block": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x1938818",
+            false
+          ]
+        }
+      },
+      "issuer.effective-block": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x1938819",
+            false
+          ]
+        }
+      }
+    }
+  },
+  "MSFT-2026-11-19-ondo-bnb": {
+    "sample": {
+      "id": "change0",
+      "shape": "ondo",
+      "event": "change0.receipt",
+      "event_topic": "0xacf4cb25f16a3eeea932371aa43e3d44041d4f249c3287ffdb738ad9b7a79d8b",
+      "event_words": [
+        0,
+        1,
+        null
+      ],
+      "word_count": 2,
+      "asset_topic": "0x0000000000000000000000006bfe75d1ad432050ea973c3a3dcd88f02e2444c3",
+      "receipt_log": 1
+    },
+    "requests": {
+      "change0.before": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+              "data": "0x0a5628270000000000000000000000006bfe75d1ad432050ea973c3a3dcd88f02e2444c3"
+            },
+            "0x802f848"
+          ]
+        }
+      },
+      "change0.after": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+              "data": "0x0a5628270000000000000000000000006bfe75d1ad432050ea973c3a3dcd88f02e2444c3"
+            },
+            "0x802f849"
+          ]
+        }
+      },
+      "change0.previous-block": {
+        "url": "https://bsc-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x802f848",
+            false
+          ]
+        }
+      },
+      "change0.effective-block": {
+        "url": "https://bsc-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x802f849",
+            false
+          ]
+        }
+      },
+      "change0.receipt": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getTransactionReceipt",
+          "params": [
+            "0x698afcbf59ad6cca0611bbac0421db1c3d1e4511b606993056338d867a57e070"
+          ]
+        }
+      },
+      "change0.log-block": {
+        "url": "https://bsc-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x802f849",
+            false
+          ]
+        }
+      }
+    }
+  },
+  "COST-2026-11-24-rhj-rh": {
+    "sample": {
+      "id": "change0",
+      "shape": "single",
+      "event": "change0.receipt",
+      "event_topic": "0x2205df4534432b2f60654a3fdb48737ffdaf3e9edb1a498bd985bc026b15b055",
+      "event_words": [
+        0,
+        1,
+        2
+      ],
+      "word_count": 3,
+      "receipt_log": 0
+    },
+    "requests": {
+      "change0.before": {
+        "url": "https://robinhood.rpc.pinax.network",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x4EA005168D7F09a7A0Ba9D1DEf21a479950E44C2",
+              "data": "0xa60bf13d"
+            },
+            "0x74350c0"
+          ]
+        }
+      },
+      "change0.after": {
+        "url": "https://robinhood.rpc.pinax.network",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x4EA005168D7F09a7A0Ba9D1DEf21a479950E44C2",
+              "data": "0xa60bf13d"
+            },
+            "0x74350c1"
+          ]
+        }
+      },
+      "change0.previous-block": {
+        "url": "https://rpc.mainnet.chain.robinhood.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x74350c0",
+            false
+          ]
+        }
+      },
+      "change0.effective-block": {
+        "url": "https://rpc.mainnet.chain.robinhood.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x74350c1",
+            false
+          ]
+        }
+      },
+      "change0.receipt": {
+        "url": "https://rpc.mainnet.chain.robinhood.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getTransactionReceipt",
+          "params": [
+            "0x15f62199d0c07aa875856dfce8c9bf518556f493f2f93aace19c294485cb904c"
+          ]
+        }
+      },
+      "change0.log-block": {
+        "url": "https://rpc.mainnet.chain.robinhood.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x7433ab9",
+            false
+          ]
+        }
+      }
+    }
+  },
+  "COST-2026-11-24-xstocks-eth": {
+    "issuer": {
+      "issuer_activation": "2026-11-24T01:30:00Z",
+      "address": "0x4720b5e6421e6879132aed52040d56bb6e5cfeef"
+    },
+    "requests": {
+      "issuer.before": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x4720b5e6421e6879132aed52040d56bb6e5cfeef",
+              "data": "0x2b63c300"
+            },
+            "0x1941442"
+          ]
+        }
+      },
+      "issuer.after": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x4720b5e6421e6879132aed52040d56bb6e5cfeef",
+              "data": "0x2b63c300"
+            },
+            "0x1941443"
+          ]
+        }
+      },
+      "issuer.previous-block": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x1941442",
+            false
+          ]
+        }
+      },
+      "issuer.effective-block": {
+        "url": "https://eth.drpc.org",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x1941443",
+            false
+          ]
+        }
+      }
+    }
+  },
+  "COST-2026-11-24-ondo-bnb": {
+    "sample": {
+      "id": "change0",
+      "shape": "ondo",
+      "event": "change0.receipt",
+      "event_topic": "0xacf4cb25f16a3eeea932371aa43e3d44041d4f249c3287ffdb738ad9b7a79d8b",
+      "event_words": [
+        0,
+        1,
+        null
+      ],
+      "word_count": 2,
+      "asset_topic": "0x00000000000000000000000034375f826fd3dd4e15f883d4f4786bb45eb705ac",
+      "receipt_log": 2
+    },
+    "requests": {
+      "change0.before": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+              "data": "0x0a56282700000000000000000000000034375f826fd3dd4e15f883d4f4786bb45eb705ac"
+            },
+            "0x8119cb7"
+          ]
+        }
+      },
+      "change0.after": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+              "data": "0x0a56282700000000000000000000000034375f826fd3dd4e15f883d4f4786bb45eb705ac"
+            },
+            "0x8119cb8"
+          ]
+        }
+      },
+      "change0.previous-block": {
+        "url": "https://bsc-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x8119cb7",
+            false
+          ]
+        }
+      },
+      "change0.effective-block": {
+        "url": "https://bsc-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x8119cb8",
+            false
+          ]
+        }
+      },
+      "change0.receipt": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getTransactionReceipt",
+          "params": [
+            "0x90ca11d0bbb3d46cb85b0e89d741e72cbc2a94b1a64a6261780b0768ab95004c"
+          ]
+        }
+      },
+      "change0.log-block": {
+        "url": "https://bsc-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x8119cb8",
+            false
+          ]
+        }
+      }
+    }
+  }
+}

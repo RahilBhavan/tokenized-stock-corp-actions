@@ -1,0 +1,692 @@
+{
+  "as_of_date": "2026-11-26",
+  "events": [
+    {
+      "id": "AAPL-2026-02-09",
+      "symbol": "AAPL",
+      "kind": "dividend",
+      "ex_date": "2026-02-09",
+      "pay_date": "2026-02-12",
+      "issuer": "https://www.apple.com/newsroom/2026/01/apple-reports-first-quarter-results/",
+      "exchange": "https://api.nasdaq.com/api/quote/AAPL/dividends?assetclass=stocks",
+      "gross_usd": "0.26",
+      "ratio": null,
+      "groups": [
+        "historical"
+      ],
+      "targets": {
+        "AAPL-2026-02-09-xstocks-eth": {
+          "product": "xstocks",
+          "chain": 1,
+          "address": "0x9d275685dC284C8eB1C79f6ABA7a63Dc75ec890a",
+          "promise": {
+            "utc": "2026-02-12T23:55:00Z",
+            "kind": "issuer-recorded case-specific activation",
+            "source": "https://api.xstocks.fi/api/v2/public/assets/AAPLx/multiplier/history?page=0&pageSize=10&network=Ethereum"
+          },
+          "scan_utc": [
+            [
+              "2026-02-11T00:00:00Z",
+              "2026-02-13T01:00:00Z"
+            ]
+          ],
+          "attribution": "xStocks issuer multiplier history 3bb6f852-ee78-43db-885b-cb4719f60ad3",
+          "issuer_activation": "2026-02-12T23:55:00Z"
+        }
+      },
+      "record_date": "2026-02-09"
+    },
+    {
+      "id": "AAPL-2026-05-11",
+      "symbol": "AAPL",
+      "kind": "dividend",
+      "ex_date": "2026-05-11",
+      "pay_date": "2026-05-14",
+      "issuer": "https://www.apple.com/newsroom/2026/04/apple-reports-second-quarter-results/",
+      "exchange": "https://api.nasdaq.com/api/quote/AAPL/dividends?assetclass=stocks",
+      "gross_usd": "0.27",
+      "ratio": null,
+      "groups": [
+        "historical"
+      ],
+      "targets": {
+        "AAPL-2026-05-11-xstocks-eth": {
+          "product": "xstocks",
+          "chain": 1,
+          "address": "0x9d275685dC284C8eB1C79f6ABA7a63Dc75ec890a",
+          "promise": {
+            "utc": "2026-05-09T02:30:00Z",
+            "kind": "issuer-recorded case-specific activation",
+            "source": "https://api.xstocks.fi/api/v2/public/assets/AAPLx/multiplier/history?page=0&pageSize=10&network=Ethereum"
+          },
+          "scan_utc": [
+            [
+              "2026-05-07T20:00:00Z",
+              "2026-05-09T06:00:00Z"
+            ]
+          ],
+          "attribution": "xStocks issuer multiplier history 416d9bcb-1e83-4dc1-89c9-37641e122d69",
+          "issuer_activation": "2026-05-09T02:30:00Z"
+        }
+      },
+      "record_date": "2026-05-11"
+    },
+    {
+      "id": "AAPL-2026-08-10",
+      "symbol": "AAPL",
+      "kind": "dividend",
+      "ex_date": "2026-08-10",
+      "pay_date": "2026-08-13",
+      "issuer": "https://www.apple.com/newsroom/2026/07/apple-reports-third-quarter-results/",
+      "exchange": "https://api.nasdaq.com/api/quote/AAPL/dividends?assetclass=stocks",
+      "gross_usd": "0.27",
+      "ratio": null,
+      "groups": [
+        "historical"
+      ],
+      "targets": {
+        "AAPL-2026-08-10-xstocks-eth": {
+          "product": "xstocks",
+          "chain": 1,
+          "address": "0x9d275685dC284C8eB1C79f6ABA7a63Dc75ec890a",
+          "promise": {
+            "utc": "2026-08-08T00:30:00Z",
+            "kind": "issuer-recorded case-specific activation",
+            "source": "https://api.xstocks.fi/api/v2/public/assets/AAPLx/multiplier/history?page=0&pageSize=10&network=Ethereum"
+          },
+          "scan_utc": [
+            [
+              "2026-08-06T20:00:00Z",
+              "2026-08-08T06:00:00Z"
+            ]
+          ],
+          "attribution": "xStocks issuer multiplier history 222b3ab5-acec-4fa8-85a0-65c2e489a620",
+          "issuer_activation": "2026-08-08T00:30:00Z"
+        }
+      },
+      "record_date": "2026-08-10"
+    },
+    {
+      "id": "SPY-2026-09-18",
+      "symbol": "SPY",
+      "kind": "dividend",
+      "ex_date": "2026-09-18",
+      "pay_date": "2026-10-30",
+      "issuer": "https://www.ssga.com/us/en/individual/resources/documents/etf-dividend-distributions",
+      "exchange": null,
+      "gross_usd": "1.888834",
+      "ratio": null,
+      "groups": [
+        "historical"
+      ],
+      "targets": {
+        "SPY-2026-09-18-ondo-eth": {
+          "product": "ondo",
+          "spec": "ondo",
+          "chain": 1,
+          "address": "0xFeDC5f4a6c38211c1338aa411018DFAf26612c08",
+          "oracle": "0x9BC39DB6fbB44B91a48b8D5A6C208B82B1741bE6",
+          "slice1": "ondo",
+          "promise": {
+            "rule": "ondo_dividend_window",
+            "kind": "documented possible halt through 20:10 ET; timing reference, conditional for ETFs",
+            "source": "https://docs.ondo.finance/ondo-stocks/corporate-actions.md"
+          },
+          "feeds": {
+            "source": "https://reference-data-directory.vercel.app/feeds-mainnet.json",
+            "addresses": {
+              "market_24_7": "0xA229D4C2d8D1f2E7A6E66471E9b0B2506D13aaa7",
+              "calculated": "0xd16cC387E87d37350f57421DaDF811968441C1a5",
+              "issuer_api": "0x6EcC1b902dB35eAFE95332443802774Fd1D72576",
+              "underlying": "0x25efbA0d9b115D233cfA849F16BA743E8FFba2a1"
+            }
+          }
+        },
+        "SPY-2026-09-18-xstocks-eth": {
+          "product": "xstocks",
+          "chain": 1,
+          "address": "0x90a2a4c76b5d8c0bc892a69ea28aa775a8f2dd48",
+          "attribution": "xStocks issuer Dividend history af22b456-8076-4a0c-bc9e-8f684d324fc2; September linkage inferred from size and pay date",
+          "issuer_activation": "2026-10-31T13:45:00Z",
+          "promise": {
+            "kind": "retrospective issuer-recorded activation",
+            "utc": "2026-10-31T13:45:00Z",
+            "source": "https://api.xstocks.fi/api/v2/public/assets/SPYx/multiplier/history?page=0&pageSize=10&network=Ethereum"
+          },
+          "scan_utc": [
+            [
+              "2026-10-30T22:00:00Z",
+              "2026-10-31T15:00:00Z"
+            ]
+          ]
+        }
+      },
+      "record_date": "2026-09-18",
+      "asset_class": "etf"
+    },
+    {
+      "id": "SOXX-2026-11-05",
+      "symbol": "SOXX",
+      "kind": "split",
+      "ex_date": "2026-11-05",
+      "pay_date": "2026-11-04",
+      "issuer": "https://www.ishares.com/us/literature/sai/sai-ishares-trust-3-31.pdf",
+      "exchange": "https://www.miaxglobal.com/alert/2026/11/04/miax-exchange-group-options-markets-corporate-action-alert-ishares-etf-1",
+      "gross_usd": null,
+      "ratio": [
+        3,
+        1
+      ],
+      "groups": [
+        "historical"
+      ],
+      "targets": {
+        "SOXX-2026-11-05-xstocks-eth": {
+          "product": "xstocks",
+          "chain": 1,
+          "address": "0x7b14968d19a6c051d6613716ea71f2dade46db9c",
+          "promise": {
+            "utc": "2026-11-05T14:00:00Z",
+            "kind": "issuer-recorded case-specific activation",
+            "source": "https://api.xstocks.fi/api/v2/public/assets/SOXXx/multiplier/history?page=0&pageSize=10&network=Ethereum"
+          },
+          "scan_utc": [
+            [
+              "2026-11-04T00:00:00Z",
+              "2026-11-05T15:00:00Z"
+            ]
+          ],
+          "attribution": "xStocks issuer multiplier history c409eb07-3f7a-49fa-8927-dd1e76968856",
+          "issuer_activation": "2026-11-05T14:00:00Z"
+        },
+        "SOXX-2026-11-05-rhj-rh": {
+          "product": "robinhood",
+          "chain": 4663,
+          "address": "0x75742c18BC1f1C5c5f448f4C9D9C6F66dafAAa38",
+          "scan_utc": [
+            [
+              "2026-11-04T19:00:00Z",
+              "2026-11-05T17:00:00Z"
+            ]
+          ],
+          "attribution": "RHJ completed SOXX 3-for-1 action",
+          "promise": {
+            "kind": "RHJ effective calendar date; no published time",
+            "date_et": "2026-11-05",
+            "source": "https://api.robinhood.com/rhj/corporate-actions"
+          }
+        },
+        "SOXX-2026-11-05-ondo-bnb": {
+          "product": "ondo",
+          "spec": "ondo-bsc",
+          "chain": 56,
+          "address": "0x2A3cbF64C8181DB4a25D41D4d7a7Db9984C59DAC",
+          "oracle": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+          "attribution": "Issuer and exchange split notice with indexed CorporateActionApplied and adjacent state",
+          "scan_utc": [
+            [
+              "2026-11-05T18:00:00Z",
+              "2026-11-05T18:15:00Z"
+            ]
+          ],
+          "pause_start_block": 131725049
+        }
+      },
+      "record_date": "2026-11-03"
+    },
+    {
+      "id": "AAPL-2026-11-12",
+      "symbol": "AAPL",
+      "kind": "dividend",
+      "ex_date": "2026-11-12",
+      "pay_date": "2026-11-16",
+      "issuer": "https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/",
+      "exchange": "https://api.nasdaq.com/api/quote/AAPL/dividends?assetclass=stocks",
+      "gross_usd": "0.27",
+      "ratio": null,
+      "groups": [
+        "historical"
+      ],
+      "targets": {
+        "AAPL-2026-11-12-xstocks-eth": {
+          "product": "xstocks",
+          "chain": 1,
+          "address": "0x9d275685dC284C8eB1C79f6ABA7a63Dc75ec890a",
+          "slice1": "xstocks",
+          "promise": {
+            "rule": "xstocks_guide",
+            "kind": "current generic guide, historical applicability unverified",
+            "source": "https://docs.xstocks.fi/developers/multipliers"
+          }
+        },
+        "AAPL-2026-11-12-ondo-bnb": {
+          "product": "ondo",
+          "spec": "ondo-bsc",
+          "chain": 56,
+          "address": "0x390a684EF9cADE28A7AD0DFa61AB1Eb3842618c4",
+          "oracle": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+          "slice1": "ondo-bsc",
+          "promise": {
+            "rule": "ondo_dividend_window",
+            "kind": "documented possible halt through 20:10 ET; timing reference, conditional for ETFs",
+            "source": "https://docs.ondo.finance/ondo-stocks/corporate-actions.md"
+          },
+          "deductions": {
+            "withholding": "0.30"
+          },
+          "terms": "https://docs.ondo.finance/ondo-stocks/fees-and-taxes.md"
+        },
+        "AAPL-2026-11-12-coinbase-base": {
+          "product": "coinbase",
+          "chain": 8453,
+          "address": "0xb200000000000000000000C2e324d24d7eEcd1fb",
+          "slice1": "coinbase",
+          "deductions": {
+            "withholding": "0.30",
+            "distribution_fee": "0.05"
+          },
+          "terms": "https://api.coinbase.com/v1/tokenized-stocks/prospectus/AAPLc.pdf"
+        },
+        "AAPL-2026-11-12-rhj-rh": {
+          "product": "robinhood",
+          "chain": 4663,
+          "address": "0xaF3D76f1834A1d425780943C99Ea8A608f8a93f9",
+          "slice1": "robinhood",
+          "known_withholding": "0.30",
+          "unknown_deductions": "possible issuer costs",
+          "terms": "https://cdn.robinhood.com/assets/robinhood/legal/rhj_final_terms_for_tokenised_debt_securities_linked_to_apple.pdf",
+          "promise": {
+            "kind": "RHJ cash process date; scheduling reference only",
+            "process_date_et": "2026-11-16",
+            "source": "https://api.robinhood.com/rhj/corporate-actions"
+          }
+        }
+      },
+      "record_date": "2026-11-12"
+    },
+    {
+      "id": "MSFT-2026-11-19",
+      "symbol": "MSFT",
+      "kind": "dividend",
+      "ex_date": "2026-11-19",
+      "pay_date": "2026-12-10",
+      "record_date": "2026-11-19",
+      "issuer": "https://www.prnewswire.com/news-releases/microsoft-announces-quarterly-dividend-increase-302879757.html",
+      "exchange": "https://api.nasdaq.com/api/quote/MSFT/dividends?assetclass=stocks",
+      "gross_usd": "0.98",
+      "ratio": null,
+      "groups": [
+        "december"
+      ],
+      "targets": {
+        "MSFT-2026-11-19-rhj-rh": {
+          "product": "robinhood",
+          "chain": 4663,
+          "address": "0xe93237C50D904957Cf27E7B1133b510C669c2e74",
+          "fetch_close": "prior_close",
+          "attribution": "RHJ issuer action with matching rate and December 10 process date; observed prior-evening transition, other payment-window logs are unassigned",
+          "promise": {
+            "kind": "RHJ cash process date; scheduling reference only",
+            "process_date_et": "2026-12-10",
+            "source": "https://api.robinhood.com/rhj/corporate-actions"
+          },
+          "attribution_window_utc": [
+            "2026-11-19T01:00:00Z",
+            "2026-11-19T01:40:00Z"
+          ]
+        },
+        "MSFT-2026-11-19-xstocks-eth": {
+          "product": "xstocks",
+          "chain": 1,
+          "address": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
+          "attribution": "xStocks issuer Dividend history 3381feaf-7c07-4367-86e7-896325f39c6c; matching underlying dividend window",
+          "issuer_activation": "2026-11-19T01:30:00Z",
+          "promise": {
+            "kind": "retrospective issuer-recorded activation",
+            "utc": "2026-11-19T01:30:00Z",
+            "source": "https://api.xstocks.fi/api/v2/public/assets/MSFTx/multiplier/history?page=0&pageSize=10&network=Ethereum"
+          },
+          "fetch_close": "prior_close",
+          "scan_utc": [
+            [
+              "2026-11-19T00:00:00Z",
+              "2026-11-19T02:00:00Z"
+            ]
+          ],
+          "append_pay_window": true
+        },
+        "MSFT-2026-11-19-ondo-bnb": {
+          "product": "ondo",
+          "spec": "ondo-bsc",
+          "chain": 56,
+          "address": "0x6Bfe75D1ad432050eA973C3A3DcD88F02e2444C3",
+          "oracle": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+          "promise": {
+            "rule": "ondo_dividend_window",
+            "kind": "documented possible halt through 20:10 ET; timing reference",
+            "source": "https://docs.ondo.finance/ondo-stocks/corporate-actions.md"
+          },
+          "deductions": {
+            "withholding": "0.30"
+          },
+          "terms": "https://docs.ondo.finance/ondo-stocks/fees-and-taxes.md",
+          "fetch_close": "prior_close",
+          "scan_utc": [
+            [
+              "2026-11-19T00:55:00Z",
+              "2026-11-19T01:17:00Z"
+            ]
+          ],
+          "attribution": "Inferred from Microsoft dividend notice, size and documented Ondo overnight window; no dividend ID onchain"
+        },
+        "MSFT-2026-11-19-coinbase-base": {
+          "product": "coinbase",
+          "chain": 8453,
+          "address": "0xB200000000000000000000Ab99cFa739E253872B",
+          "fetch_close": "pay_date",
+          "deductions": {
+            "withholding": "0.30",
+            "distribution_fee": "0.05"
+          },
+          "terms": "https://api.coinbase.com/v1/tokenized-stocks/prospectus/MSFTc.pdf"
+        }
+      }
+    },
+    {
+      "id": "SNDK-2026-11-20",
+      "symbol": "SNDK",
+      "kind": "split",
+      "ex_date": "2026-11-20",
+      "pay_date": "2026-11-19",
+      "issuer": "https://investor.sandisk.com/static-files/91c17135-5e20-4671-820e-736c80b4765c",
+      "exchange": "https://www.miaxglobal.com/alert/2026/11/19/miax-exchange-group-options-markets-corporate-action-alert-sandisk-0",
+      "gross_usd": null,
+      "ratio": [
+        8,
+        1
+      ],
+      "groups": [
+        "historical"
+      ],
+      "targets": {
+        "SNDK-2026-11-20-xstocks-eth": {
+          "product": "xstocks",
+          "chain": 1,
+          "address": "0xb63efbc28860c8097e341de1fcf59456161e9d98",
+          "promise": {
+            "utc": "2026-11-20T09:30:00Z",
+            "kind": "issuer-recorded case-specific activation",
+            "source": "https://api.xstocks.fi/api/v2/public/assets/SNDKx/multiplier/history?page=0&pageSize=10&network=Ethereum"
+          },
+          "scan_utc": [
+            [
+              "2026-11-19T00:00:00Z",
+              "2026-11-20T12:00:00Z"
+            ]
+          ],
+          "attribution": "xStocks issuer multiplier history 579d3fff-2c76-42c7-957d-126ffd7a9619",
+          "issuer_activation": "2026-11-20T09:30:00Z"
+        },
+        "SNDK-2026-11-20-rhj-rh": {
+          "product": "robinhood",
+          "chain": 4663,
+          "address": "0xB90A19fF0Af67f7779afF50A882A9CfF42446400",
+          "scan_utc": [
+            [
+              "2026-11-19T19:00:00Z",
+              "2026-11-20T17:00:00Z"
+            ]
+          ],
+          "attribution": "RHJ completed SNDK 8-for-1 action",
+          "promise": {
+            "kind": "RHJ effective calendar date; no published time",
+            "date_et": "2026-11-20",
+            "source": "https://api.robinhood.com/rhj/corporate-actions"
+          }
+        },
+        "SNDK-2026-11-20-coinbase-base": {
+          "product": "coinbase",
+          "chain": 8453,
+          "address": "0xb200000000000000000000397293Cb8cda9a10c5",
+          "scan_utc": [
+            [
+              "2026-11-19T19:00:00Z",
+              "2026-11-22T05:00:00Z"
+            ]
+          ],
+          "attribution": "Coinbase issuer split record matches the onchain announcement, action ID 4d449eba-9206-4c35-8c1e-921c20e864d5",
+          "promise": {
+            "kind": "issuer-recorded applied timestamp",
+            "utc": "2026-11-20T05:00:00Z",
+            "source": "https://api.coinbase.com/v1/tokenized-stocks/corporate-actions/4d449eba-9206-4c35-8c1e-921c20e864d5"
+          }
+        },
+        "SNDK-2026-11-20-ondo-bnb": {
+          "product": "ondo",
+          "spec": "ondo-bsc",
+          "chain": 56,
+          "address": "0x4Fd67CB8CFEdc718BAc984b5936abE3330d0a2A4",
+          "oracle": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+          "attribution": "Issuer and exchange split notice with indexed CorporateActionApplied and adjacent state",
+          "scan_utc": [
+            [
+              "2026-11-20T16:40:00Z",
+              "2026-11-20T16:50:00Z"
+            ]
+          ],
+          "pause_start_block": 134603491
+        }
+      },
+      "record_date": "2026-11-09"
+    },
+    {
+      "id": "COST-2026-11-24",
+      "symbol": "COST",
+      "kind": "dividend",
+      "ex_date": "2026-11-24",
+      "pay_date": "2026-12-04",
+      "issuer": "https://investor.costco.com/news/news-details/2026/Costco-Wholesale-Corporation-Declares-30-Special-Cash-Dividend-and-Reauthorizes-Stock-Repurchase-Program/default.aspx",
+      "exchange": "https://api.nasdaq.com/api/quote/COST/dividends?assetclass=stocks",
+      "gross_usd": "30.00",
+      "ratio": null,
+      "groups": [
+        "december"
+      ],
+      "targets": {
+        "COST-2026-11-24-rhj-rh": {
+          "product": "robinhood",
+          "chain": 4663,
+          "address": "0x4EA005168D7F09a7A0Ba9D1DEf21a479950E44C2",
+          "attribution": "RHJ action with matching rate and December 4 process date; observed prior-evening transition, other payment-window logs are unassigned",
+          "fetch_close": "prior_close",
+          "promise": {
+            "kind": "RHJ cash process date; scheduling reference only",
+            "process_date_et": "2026-12-04",
+            "source": "https://api.robinhood.com/rhj/corporate-actions"
+          },
+          "attribution_window_utc": [
+            "2026-11-24T01:00:00Z",
+            "2026-11-24T01:40:00Z"
+          ]
+        },
+        "COST-2026-11-24-xstocks-eth": {
+          "product": "xstocks",
+          "chain": 1,
+          "address": "0x4720b5e6421e6879132aed52040d56bb6e5cfeef",
+          "attribution": "xStocks issuer Dividend history b91d2fbd-d716-485d-93db-94c565bfa33f; matching underlying dividend window",
+          "issuer_activation": "2026-11-24T01:30:00Z",
+          "promise": {
+            "kind": "retrospective issuer-recorded activation",
+            "utc": "2026-11-24T01:30:00Z",
+            "source": "https://api.xstocks.fi/api/v2/public/assets/COSTx/multiplier/history?page=0&pageSize=10&network=Ethereum"
+          },
+          "fetch_close": "prior_close",
+          "scan_utc": [
+            [
+              "2026-11-24T00:00:00Z",
+              "2026-11-24T02:00:00Z"
+            ]
+          ],
+          "append_pay_window": true
+        },
+        "COST-2026-11-24-ondo-bnb": {
+          "product": "ondo",
+          "spec": "ondo-bsc",
+          "chain": 56,
+          "address": "0x34375f826fD3dD4E15F883d4F4786bB45eb705ac",
+          "oracle": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+          "promise": {
+            "rule": "ondo_dividend_window",
+            "kind": "documented possible halt through 20:10 ET; timing reference",
+            "source": "https://docs.ondo.finance/ondo-stocks/corporate-actions.md"
+          },
+          "deductions": {
+            "withholding": "0.30"
+          },
+          "terms": "https://docs.ondo.finance/ondo-stocks/fees-and-taxes.md",
+          "fetch_close": "prior_close",
+          "attribution": "Inferred from special-dividend notice, size and documented Ondo overnight window; no dividend ID onchain",
+          "scan_utc": [
+            [
+              "2026-11-24T00:55:00Z",
+              "2026-11-24T01:17:00Z"
+            ]
+          ]
+        }
+      },
+      "record_date": "2026-11-24"
+    },
+    {
+      "id": "NVDA-2026-12-02",
+      "symbol": "NVDA",
+      "kind": "dividend",
+      "ex_date": "2026-12-02",
+      "pay_date": "2026-12-23",
+      "issuer": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027/",
+      "exchange": "https://api.nasdaq.com/api/quote/NVDA/dividends?assetclass=stocks",
+      "gross_usd": "0.25",
+      "ratio": null,
+      "groups": [
+        "december"
+      ],
+      "targets": {
+        "NVDA-2026-12-02-xstocks-eth": {
+          "product": "xstocks",
+          "chain": 1,
+          "address": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+          "promise": {
+            "rule": "xstocks_guide",
+            "kind": "current generic guide, historical applicability unverified",
+            "source": "https://docs.xstocks.fi/developers/multipliers"
+          },
+          "fetch_close": "prior_close"
+        },
+        "NVDA-2026-12-02-ondo-bnb": {
+          "product": "ondo",
+          "spec": "ondo-bsc",
+          "chain": 56,
+          "address": "0xA9eE28C80f960B889dFbd1902055218cBa016F75",
+          "oracle": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+          "promise": {
+            "rule": "ondo_dividend_window",
+            "kind": "documented possible halt through 20:10 ET; timing reference, conditional for ETFs",
+            "source": "https://docs.ondo.finance/ondo-stocks/corporate-actions.md"
+          },
+          "deductions": {
+            "withholding": "0.30"
+          },
+          "fetch_close": "prior_close",
+          "terms": "https://docs.ondo.finance/ondo-stocks/fees-and-taxes.md",
+          "scan_utc": [
+            [
+              "2026-12-02T00:00:00Z",
+              "2026-12-03T02:00:00Z"
+            ]
+          ]
+        },
+        "NVDA-2026-12-02-rhj-rh": {
+          "product": "robinhood",
+          "chain": 4663,
+          "address": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+          "attribution": "RHJ issuer action with matching rate and December 23 process date",
+          "fetch_close": "prior_close",
+          "promise": {
+            "kind": "RHJ cash process date; scheduling reference only",
+            "process_date_et": "2026-12-23",
+            "source": "https://api.robinhood.com/rhj/corporate-actions"
+          }
+        },
+        "NVDA-2026-12-02-coinbase-base": {
+          "product": "coinbase",
+          "chain": 8453,
+          "address": "0xb20000000000000000000078ee7ce2fE4908108C",
+          "fetch_close": "pay_date",
+          "deductions": {
+            "withholding": "0.30",
+            "distribution_fee": "0.05"
+          },
+          "terms": "https://api.coinbase.com/v1/tokenized-stocks/prospectus/NVDAc.pdf"
+        }
+      },
+      "record_date": "2026-12-02"
+    },
+    {
+      "id": "SPY-2026-12-18",
+      "symbol": "SPY",
+      "kind": "dividend",
+      "ex_date": "2026-12-18",
+      "pay_date": "2027-01-29",
+      "issuer": "https://www.ssga.com/library-content/products/fund-data/etfs/us/distribution/SPDR_Dividend_Distribution_Schedule.pdf",
+      "exchange": null,
+      "gross_usd": null,
+      "ratio": null,
+      "groups": [
+        "december"
+      ],
+      "targets": {
+        "SPY-2026-12-18-xstocks-eth": {
+          "product": "xstocks",
+          "chain": 1,
+          "address": "0x90a2a4c76b5d8c0bc892a69ea28aa775a8f2dd48",
+          "promise": {
+            "rule": "xstocks_guide",
+            "kind": "current generic guide, historical applicability unverified",
+            "source": "https://docs.xstocks.fi/developers/multipliers"
+          },
+          "fetch_close": "prior_close"
+        },
+        "SPY-2026-12-18-ondo-eth": {
+          "product": "ondo",
+          "spec": "ondo",
+          "chain": 1,
+          "address": "0xFeDC5f4a6c38211c1338aa411018DFAf26612c08",
+          "oracle": "0x9BC39DB6fbB44B91a48b8D5A6C208B82B1741bE6",
+          "promise": {
+            "rule": "ondo_dividend_window",
+            "kind": "documented possible halt through 20:10 ET; timing reference, conditional for ETFs",
+            "source": "https://docs.ondo.finance/ondo-stocks/corporate-actions.md"
+          },
+          "feeds": {
+            "source": "https://reference-data-directory.vercel.app/feeds-mainnet.json",
+            "addresses": {
+              "market_24_7": "0xA229D4C2d8D1f2E7A6E66471E9b0B2506D13aaa7",
+              "calculated": "0xd16cC387E87d37350f57421DaDF811968441C1a5",
+              "issuer_api": "0x6EcC1b902dB35eAFE95332443802774Fd1D72576",
+              "underlying": "0x25efbA0d9b115D233cfA849F16BA743E8FFba2a1"
+            }
+          },
+          "fetch_close": "prior_close"
+        },
+        "SPY-2026-12-18-rhj-rh": {
+          "product": "robinhood",
+          "chain": 4663,
+          "address": "0x117cc2133c37B721F49dE2A7a74833232B3B4C0C",
+          "fetch_close": "prior_close"
+        }
+      },
+      "record_date": "2026-12-18",
+      "schedule_only": true,
+      "asset_class": "etf"
+    }
+  ]
+}
