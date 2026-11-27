@@ -1,5 +1,7 @@
 # Handoff
 
+Round four is awaiting Claude Opus 5.5 capacity. Two review attempts returned “Claude API rate limit reached” before scoring published research commit `9b303bd`. Resume with a fresh independent review of that commit when capacity returns. The latest completed score is 8/10 on `c114924`.
+
 The last independent score was **8/10** for [published commit c114924](https://github.com/RahilBhavan/tokenized-stock-corp-actions/commit/c1149241b61626f003f964bd2e5d6a1b417d1fe5). The 6 → 8 → 8 history and round-three findings apply to their reviewed commits. The reopened loop addresses the agent-owned findings here. [Scorecard](QUALITY.json) · [Independent findings](docs/QUALITY.md)
 
 Two underlying stock splits produced seven deployment observations. The earlier Apple follow-up adds three Ondo BNB replayed transitions and one RHJ replayed transition with likely dividend attribution. The results give exact November clock bounds and identify the scope of the oracle pause flags. The source register credits the October 8 ledger's published 0.7× step and documents the additional archive evidence. [Results](docs/RESULTS.md) · [Ledger overlap](docs/SOURCES.md#prior-art)
