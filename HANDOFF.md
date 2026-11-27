@@ -1,10 +1,12 @@
 # Publication handoff
 
+Published the sanitized [repository](https://github.com/RahilBhavan/tokenized-stock-corp-actions) on main.
+
 **DONE** · Prepared a single parentless publication root on `main`. It contains original research, a reduced evidence export, chain request pins and source references. The root uses Rahil Bhavan’s public GitHub noreply identity. The original captures are checksum-verified in ignored `data/evidence/`. Rahil approved the MIT License for project code on November 27, 2026. Third-party filings and data retain their own terms. [License](LICENSE)
 
 **PARTLY DONE** · A clean checkout verifies 46 exported rows, including 22 unique measured deployment observations. Fresh chain checks matched Coinbase Apple, Ondo SOXXon including its pause boundary, issuer-anchored SPYx and RHJ COST. All 22 request recipes also matched the original captures in offline checks. Public verification does not rerun every historical market-data and issuer-source check. The restricted and volatile inputs block byte-for-byte public replay. Full private replay remains available for someone with authorized access to the originals.
 
-**NOT DONE** · Publication, December follow-up measurements, and later quality fixes. Actual reinvestment prices, deductions, trading availability and fills remain unknown.
+**NOT DONE** · December follow-up measurements, and later quality fixes. Actual reinvestment prices, deductions, trading availability and fills remain unknown.
 
 ## Historical review provenance
 
@@ -34,4 +36,4 @@ The baseline audit scanned 34 commits, 48 paths and 87 unique blobs reachable fr
 
 The [source inventory](docs/SOURCES.md#original-evidence-inventory) maps the 30 original files and superseded variants to their source URLs, dates and SHA-256 values. The [rights review](docs/SOURCES.md#redistribution-review) covers provider payloads and projections, embedded catalog objects, historical price rows, ABI excerpts, and legal documents. Those originals are omitted from the public history. The PNG is the project’s original analysis figure. Font files are upstream dependencies. The tracked chart’s original SHA-256 is `3b5eb1f505f99679fbdca4846792ec1c45fa3f4749937ac9959ad55421af003d`.
 
-Astra should publish only the sanitized tree after independently checking its reachability, privacy and rights scope. The candidate is for publication as a research report with conditional source replay. The source bundles require clear redistribution rights before inclusion. Public replay of volatile history remains conditional on source access. Product findings and the cutoff charts are historical. The December run remains manual.
+Astra verified the sanitized root and pushed main. The candidate is for publication as a research report with conditional source replay. The source bundles require clear redistribution rights before inclusion. Public replay of volatile history remains conditional on source access. Product findings and the cutoff charts are historical. The December run remains manual.

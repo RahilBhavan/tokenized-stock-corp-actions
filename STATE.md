@@ -1,4 +1,6 @@
-Next for Astra is to verify the sanitized `main` from a clean export, then publish only that branch when cleared. See [handoff](HANDOFF.md).
+Next action: Sol repairs the agent-owned gaps from round 1 (6/10), followed by a fresh independent review.
+
+The [public repository](https://github.com/RahilBhavan/tokenized-stock-corp-actions) is live.
 
 The historical cutoff still has 16 measured deployment rows, including seven splits, and a separate follow-up of six measured November rows, one open row and seven pending December rows. Sonnet’s FAIL on the pre-repair head and Opus’s later **6/10** score remain the historical review verdicts. See [Decisions](docs/DECISIONS.md) and [Quality](docs/QUALITY.md).
 

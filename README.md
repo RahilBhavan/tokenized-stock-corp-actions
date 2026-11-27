@@ -68,6 +68,8 @@ Run after the relevant window. Add repeatable `--target` flags for a bounded bat
 
 ## Documentation
 
+[Public repository](https://github.com/RahilBhavan/tokenized-stock-corp-actions)
+
 - [Results](docs/RESULTS.md) gives measurements, scenario comparisons and uncertainty.
 - [Method](docs/METHOD.md) lists contract surfaces and measurement rules.
 - [Sources](docs/SOURCES.md) records provenance, capture hashes and access.
