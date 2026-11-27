@@ -1,20 +1,23 @@
 # Handoff
 
-The round-one repair starts from public main `131dc07` in the [sanitized repository](https://github.com/RahilBhavan/tokenized-stock-corp-actions). Astra owns verification, commit and fast-forward. Opus’s [round-one report](docs/QUALITY.md) and [scorecard](QUALITY.json) record a historical 6/10. Sonnet’s earlier FAIL and the first repair are summarized in [Decisions](docs/DECISIONS.md).
+The round-one repair was published at `50f79577ba98766acdada456038e5959365362fd`. Claude Opus 5.5 independently scored that head **8/10** on November 27, 2026 UTC. Commit `12c7755` records the [round-two review](docs/QUALITY.md) and [scorecard](QUALITY.json) on public main. Round one scored 6/10 on `f06a340`. [Review history](docs/DECISIONS.md)
+
+This implementation addresses the round-two agent findings on uneven xStocks scenario coverage and overnight wording, the figure’s pause claim, the prior-art search, older Apple price reproduction, stale handoff text, and card copy, links, alt text and product binding. Astra owns verification and the Git update. Round three and Rahil’s design and posting decisions are pending.
 
 ## Reproduction
 
-Run the [public commands](README.md#run-it) in a clean export. The public verifier checks 46 rows, including 22 unique measured rows. The scenario table recomputes from published gross yields and exact onchain values. The optional Nasdaq refetch checks the exact dated source close and the optional RPC verifier checks a single measured deployment. Public endpoints may decline a request.
+Run the [public commands](README.md#run-it) in a clean export. The public verifier checks 46 rows, including 22 unique measured rows. The scenario tables recompute from published gross yields and exact onchain values. The reader-supplied close check independently reproduces the older Apple yields from [dated filings](docs/SOURCES.md#apple-close-corroboration). The optional Nasdaq refetch checks the exact dated source close and the optional RPC verifier checks a single measured deployment. Public endpoints may decline a request.
 
 The [source register](docs/SOURCES.md#fetch-and-replay) gives checksum-verified replay commands for authorized original captures. Those inputs are excluded from the public tree because source availability and redistribution rights vary. The sanitized publication root carries original analysis, reduced evidence, pins and hashes. Export only the public ref when working in a clone that still retains prior local objects. The [MIT License](LICENSE) covers project code and the fonts carry [OFL notices](assets/fonts/README.md).
 
-### Repair checks
+### Round-two implementation verification
 
-- `python3 -m unittest discover -s tests -v` reported 22 tests and nine skip entries in the clean export, including skipped subtests and the original-cache test class. All 28 tests passed with authorized originals.
-- `python3 scripts/verify_results.py` checked all 46 public rows. With `--live`, the pinned Coinbase AAPL, Ondo SOXXon, RHJ COST and SPYx reads matched. The first SPYx attempt returned an HTTP error and the retry matched.
-- `python3 scripts/dividend_scenarios.py --live-close KEY` matched both November AAPL closes and the MSFT and COST prior closes. The February, May and August Apple refetches returned no usable close. Their original checks remain available with authorized captures.
-- The 30 original-file hashes matched. The slice 1 replay produced five rows and the four exact audit replays in [Sources](docs/SOURCES.md#fetch-and-replay) matched byte for byte. The public Ondo token registry fetched by commit matched its recorded digest.
-- A cache-free full-queue smoke run with `--as-of 2026-11-01T00:00:00Z` produced 14 pending rows and exact capture-to-replay agreement. The dated follow-up below remains pending.
+- Ran `python3 -m unittest discover -s tests -v` on Python 3.14.8. The clean export reported 26 tests and nine original-capture skip entries, including skipped subtests and a test class. With authorized originals all 32 tests passed. `python3 scripts/verify_results.py` checked 46 public rows, and `python3 scripts/dividend_scenarios.py` and `python3 scripts/dividend_scenarios.py --xstocks` reproduced both Results tables.
+- Ran `python3 scripts/verify_results.py --live TARGET` for `AAPL-2026-02-09-xstocks-eth`, `AAPL-2026-05-11-xstocks-eth`, `AAPL-2026-08-10-xstocks-eth`, `AAPL-2026-11-12-xstocks-eth`, `MSFT-2026-11-19-xstocks-eth` and `COST-2026-11-24-xstocks-eth`. All six matched the pinned historical calls and headers.
+- Also matched the pinned live evidence for `SOXX-2026-11-05-ondo-bnb`, `SNDK-2026-11-20-ondo-bnb`, `SPY-2026-09-18-xstocks-eth` and `AAPL-2026-11-12-coinbase-base`. The Ondo checks cover the four sampled boundary blocks per asset.
+- Used `python3 scripts/dividend_scenarios.py --check-close KEY USD` with the three cited EDGAR inputs. The gross yields match at eight decimal places. Independent fraction arithmetic on all six before/after multipliers and the unrounded close inputs confirmed the 4-of-6 result. The February pay-date close widens the February residual under the 30% assumption.
+- Ran `python3 scripts/dividend_scenarios.py --live-close KEY` for all seven keys. Both November Apple inputs and the Microsoft and Costco prior closes matched. The three older Apple requests returned no usable close and exited 1. EDGAR corroborates the closes without establishing the original Nasdaq response bytes. Replay with authorized originals covers those bytes as saved.
+- The [original-input commands](docs/SOURCES.md#fetch-and-replay) validated all 30 capture files, reproduced five observability rows and matched all four audit exports byte for byte. The December capture and replay command below also matched byte for byte with `--as-of 2026-11-01T00:00:00Z` added to capture, producing 14 pending rows in a clean export.
 
 ## Visuals
 
@@ -31,9 +34,19 @@ The report figure is `docs/summary.png`. The four exact PNGs, standalone copy, a
 )
 ```
 
-The clean export reproduced all five PNGs byte for byte. The SVG tests inspect captions, plotted positions, axes, contrast and the word cap. The four rendered cards contain 14–16 visible words under the test’s count.
+All five PNGs matched the clean rerender byte for byte. The SVG tests inspect boundary captions, plotted positions, axes, contrast, data-derived alt text, product isolation and the 20-word cap. The cards contain 15–17 visible words and each draft link resolves to its specific Results heading. The exports use the Proofline 1.0.0 palette and were inspected at their native dimensions and at 342 px feed width.
 
-Rahil’s review of the updated figure and exact cards is pending. Draft status confers no posting authority.
+Exact PNG SHA-256 digests
+
+| File | SHA-256 |
+| --- | --- |
+| `docs/summary.png` | `6b660b790f182a36a2ca03dc6887ee323f04af24ef2a5b99923a7f55ea01cfc2` |
+| `posts/cards/split-day.png` | `2317e1b30b870fe0ca39249ece4c93520f80a4b451aca4cdf2f3b638de67c81e` |
+| `posts/cards/coinbase-apple.png` | `d3c026229c64203893e8ec4063b00a99e1600a9161904e52a81b4841adc57053` |
+| `posts/cards/spyx-september.png` | `1dd0742f3dad0012fed3eaef8dd44f7161c3808fc0113884b2a1551c59c80152` |
+| `posts/cards/xstocks-dividends.png` | `d5ea282b29eb38a967c5788badb430e55b8aab9cc7bfa20fb70096c5f6e3d0c4` |
+
+Rahil’s visual review and posting decisions remain pending.
 
 ## December manual rerun
 
@@ -46,7 +59,7 @@ The November 26, 2026 19:59 UTC cutoff leaves seven future rows and the MSFTc pa
 | NVDA quarterly cash dividend | 2026-12-02 | 2026-12-23 | Four pending deployments |
 | SPY quarterly distribution | 2026-12-18 | 2027-01-29 | Three pending deployments and amount pending |
 
-Run the full queue after February 1, 2027 at 00:00 ET plus the 32-block confirmation buffer. For an interim check, add repeatable `--target` flags using the [published keys](evidence/slice2/december-queue.ndjson). Run in a fresh local output directory so each run preserves its evidence.
+Run the full queue after February 1, 2027 at 00:00 ET plus the 32-block confirmation buffer. Use a clean checkout for the public capture plan. The command creates a fresh output directory for each run. For an interim check after a milestone, add repeatable `--target` flags to the capture command. [Published target keys](evidence/slice2/december-queue.ndjson)
 
 ```bash
 (

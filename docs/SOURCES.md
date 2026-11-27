@@ -80,11 +80,51 @@ For all cash amounts and ex-dates use the [dated issuer and exchange references]
 | COST | November 23, 2026 (cum-close) | [Nasdaq historical prices](https://api.nasdaq.com/api/quote/COST/historical?assetclass=stocks&fromdate=2026-11-17&todate=2026-11-23&limit=10) |
 | SPY | September 2026 prior close unavailable. | [Nasdaq ETF close probe](https://api.nasdaq.com/api/quote/SPY/historical?assetclass=etf&fromdate=2026-09-11&todate=2026-09-17&limit=10) and separate [pinned stale quote example](RESULTS.md#ondo-total-return-price-path) |
 
-The ex-adjusted denominator subtracts the full cash distribution from the cum-close. This is a mechanical sensitivity calculation. Conditional cash numerators follow the [product terms](#dividend-terms-and-timing). The public verifier uses already published gross yields to recompute both columns.
+The ex-adjusted denominator subtracts the full cash distribution from the cum-close. This is a mechanical sensitivity calculation. Conditional cash numerators follow the [product terms](#dividend-terms-and-timing). The public scenario script uses the published gross yields to recompute both columns.
+
+### Apple close corroboration
+
+The original benchmark uses Nasdaq regular-session data. Its dated refetch returned no usable close for the three older Apple events during round two. Dated SEC EDGAR filings corroborate those benchmark inputs without relying on Nasdaq's current historical window. Checked November 27, 2026 UTC.
+
+| Event key | Underlying close (ET date) | Public filing and location | Recomputed gross yield (bps) |
+| --- | --- | --- | ---: |
+| `AAPL-2026-02-09` | 2026-02-06 | [Citi 424B2](https://www.sec.gov/Archives/edgar/data/200245/000191870426003581/form424b2.htm), Apple Inc., Historical Information, PS-10 | 9.34848267 |
+| `AAPL-2026-05-11` | 2026-05-08 | [Barclays Bank PLC 424B2](https://www.sec.gov/Archives/edgar/data/312070/000095010326007097/dp246569_424b2-8826ms.htm), Apple Inc. common stock overview, p. 19 | 9.20496386 |
+| `AAPL-2026-08-10` | 2026-08-07 | [Citi 424B2](https://www.sec.gov/Archives/edgar/data/200245/000095010326012183/dp251652_424b2-us26p1850d.htm), Apple Inc., Historical Information, PS-10 | 8.61711295 |
+
+Read each filing's **dated AAPL closing value** in the indicated section. In a clean checkout, enter the value in USD without currency or grouping symbols at each prompt. The command compares `10,000 × declared cash / entered close` to the published yield at eight decimals. For a reverse check from the published yields, use `P = 10,000 × declared cash / published gross yield` to reconstruct the comparator to cents for these three events. That reverse calculation uses a rounded input and by itself only checks internal consistency.
+
+```bash
+(
+  set -e
+  for entry in 'AAPL-2026-02-09 2026-02-06' 'AAPL-2026-05-11 2026-05-08' 'AAPL-2026-08-10 2026-08-07'; do
+    read -r key close_date <<< "$entry"
+    read -r -p "AAPL USD close on $close_date from EDGAR: " close
+    python3 scripts/dividend_scenarios.py --check-close "$key" "$close"
+  done
+)
+```
+
+The filings are contemporaneous disclosures by the note issuers and corroborate the numerical benchmarks at cent precision. Citi and Morgan Stanley cite Bloomberg for their closing histories. These documents do not establish exchange response bytes or prices used by xStocks. The [SEC's EDGAR access policy](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data) permits public reading and downloading. This check uses reader-supplied input and publishes derived yields without copying any filings, price rows or histories.
+
+For the February pay-date sensitivity, use the February 12 AAPL Initial Value in the [TD pricing supplement on EDGAR](https://www.sec.gov/Archives/edgar/data/947263/000114036126005424/ef20065717_424b2.htm). Its terms designate the Nasdaq official close for this reference asset. For November pay-date sensitivity, use the November 16 Nasdaq close above or rerun `python3 scripts/dividend_scenarios.py --live-close AAPL-2026-11-12-pay`. In both cases divide 70% of the Apple dividend by that day's close and multiply by 10,000. These are secondary comparisons using the same illustrative cash assumption.
 
 ## Prior art
 
-Accessed November 27, 2026 UTC. [RWA.xyz Tokenized Stocks](https://app.rwa-xyz.com/stocks) measures market size, flows and activity. [Chainlink’s Ondo equity-feed methodology](https://docs.chain.link/data-feeds/tokenized-equity-feeds/ondo) documents applied multipliers and pricing. The [xStocks guide and history](https://docs.xstocks.fi/developers/multipliers.md) expose its own corporate-action mechanics and per-asset activation records. This audit adds dated underlying event reconciliation, first changed blocks, exact split residuals and comparable dividend scenarios across the four sampled product lines.
+Search and source checks ran November 27, 2026 UTC. The search sampled public web results for `tokenized equity corporate actions empirical block timestamps split dividend audit token multiplier xStocks Ondo Coinbase Robinhood`, `Chainlink Handling Stock Splits Data Streams staleness`, `DeGate xStocks Ondo dividends rebasing Kraken` and `Ondo stock corporate actions halt status`. It also followed named sources from the round-two review and checked Robinhood-specific action indexes. The comparison is bounded to accessible material reviewed on that date.
+
+| Source | Coverage |
+| --- | --- |
+| [RWA.xyz, Robinhood’s Tokenized Stocks](https://app.rwa-xyz.com/blog/robinhoods-tokenized-stocks-the-good-the-bad-and-the-fix) and [Tokenized Stocks dashboard](https://app.rwa-xyz.com/stocks) | A mechanism taxonomy and interoperability critique, plus separate market sizing and activity metrics. |
+| [Chainlink Data Streams, Handling Stock Splits](https://docs.chain.link/data-streams/tokenized-asset-streams/handling-stock-splits), [Tokenized Equity Feeds](https://docs.chain.link/data-feeds/tokenized-equity-feeds) and [Ondo feed methodology](https://docs.chain.link/data-feeds/tokenized-equity-feeds/ondo) | Integrator guidance for activation, pauses and reopening. The feed guidance covers freezes and staleness checks, and the Ondo methodology explains how the multiplier enters the price. |
+| [DeGate Playbook, tokenized stock dividends](https://degate.com/playbook/tokenized-stock-dividends-mechanisms/) | Editorial comparison of xStocks rebasing, Ondo total-return pricing and Dinari stablecoin payments. |
+| [Kraken xStocks support](https://support.kraken.com/gb/articles/corporate-actions-xstocks-kraken-app) and [xStocks multiplier guide](https://docs.xstocks.fi/developers/multipliers.md) | Customer-facing balance treatment and issuer-supplied mechanics and activation history. |
+| [Ondo Stocks Status](https://status.ondo.finance/market) and [Ondo Stocks](https://ondo.finance/ondo-stocks) | Issuer status and upcoming actions, including issuer-disclosed mint and redemption halts. The live status page is a point-in-time source. |
+| [Stork, corporate actions and backing](https://www.stork.network/research/tokenized-stocks-corporate-actions-dividends-splits) and [ClearTrace, effective multipliers](https://cleartracedata.com/research/tokenized-equity-multiplier) | Multiplier examples and cross-platform effects on holdings, plus an empirical Solana check of stale versus effective multiplier fields. |
+| [US Tech Automations, stock actions ledger](https://ustechautomations.com/feeds/actions-ledger) | The public example compares issuer or chain changes with the underlying ex-date open and gross yield. Only the public example was inspected. |
+| [Robinhood Stock Token API](https://docs.robinhood.com/chain/stock-token-apis/#corporate-actions), [QuickNode corporate action index](https://www.quicknode.com/docs/robinhood/stock-token-api/qn_getCorporateActions) and [robin.bot actions](https://robin.bot/actions) | RHJ action records, applied and scheduled multipliers, and, in QuickNode's schema, event block numbers and transactions. An emitted schedule can precede the first changed state. |
+
+The reviewed materials overlap on mechanisms, block references or timing comparisons. In the reviewed public material, this study's combination is distinct: issuer and exchange dates joined to the first effective block and preceding state across four product lines, integer cross-product residuals against declared split ratios, and signed dividend residuals under two price conventions. The approach shows when an alert can distinguish delayed application from a difference caused by the assumed price denominator.
 
 ## Read endpoints and failures
 
@@ -152,7 +192,7 @@ Primary terms checked November 27, 2026 UTC. Scope varies by product and endpoin
 
 | Source family | Basis and disposition |
 | --- | --- |
-| Nasdaq historical prices and dividends | Sections 6 and 11 of the [Nasdaq terms](https://www.nasdaq.com/legal) give limited use rights and restrict copying and distribution. No price tables, dividend responses or bound/source rows are included. Published bps are calculations in the study. |
+| Nasdaq historical prices and dividends | Sections 6 and 11 of the [Nasdaq terms](https://www.nasdaq.com/legal) give limited use rights and restrict copying and distribution. Original Nasdaq price and dividend response rows remain in authorized storage. The report publishes calculated yields, residuals and implied scenario prices. The older AAPL close check links to dated EDGAR disclosures and accepts a reader-supplied close. |
 | State Street/SPDR | The [U.S. site terms](https://www.ssga.com/us/en/footer/terms-and-conditions) limit copying and dissemination. The workbook, its selected cells and the schedule extract remain local. The study cites the event date and declared distribution. |
 | Backed/xStocks | Section 6 of the [xStocks terms](https://xstocks.fi/documents/xstocks-terms-of-service.pdf) reserves rights in content. The [developer guide](https://docs.xstocks.fi/developers) describes public endpoint access. No republication grant was verified for embedded catalog objects or API history. |
 | Ondo | The [Ondo terms](https://docs.ondo.finance/legal/terms-of-service) and [pinned token-list repository](https://github.com/ondoprotocol/ondo-global-markets-token-list/tree/c2741088e2a3b323ee8c42bcbf6f010cd7476f86) establish no verified redistribution grant for the captured registry or API payload. The pinned repository tree lists a README and the token list with no license file. Deployment identifiers are cited for the specific experiments. |
@@ -231,7 +271,7 @@ These digests identify additional versions present in the prior local Git object
 
 ## Fetch and replay
 
-A clean checkout ships a capture plan, independently checkable calculations and exact RPC requests for the 22 measured deployment rows. Run `python3 scripts/verify_results.py` to check multiplier arithmetic, split exactness and timing from those outputs. Use `--live TARGET` to re-read that row's historical calls and headers, and its receipt or pause boundary where available. It saves a matched fresh response under ignored `data/fresh/`. This live check covers the chain evidence only. Run `python3 scripts/dividend_scenarios.py` to regenerate the derived sensitivity table. Add `--live-close COST-2026-11-24` to refetch an exact close and compare its derived gross yield. Other valid keys are listed by `--help`. Check issuer evidence separately against the dated citations. Exact historical state may be unavailable on public endpoints.
+A clean checkout ships a capture plan, independently checkable calculations and exact RPC requests for the 22 measured deployment rows. Run `python3 scripts/verify_results.py` to check multiplier arithmetic, split exactness and timing from those outputs. Use `--live TARGET` to re-read that row's historical calls and headers, and its receipt or pause boundary where available. It saves a matched fresh response under ignored `data/fresh/`. This live check covers the chain evidence only. Run `python3 scripts/dividend_scenarios.py` to regenerate the derived sensitivity table. Add `--live-close COST-2026-11-24` to refetch an exact close and compare its derived gross yield. Other valid keys are listed by `--help`. Use [dated EDGAR corroboration](#apple-close-corroboration) to recheck the three older Apple yields when the live endpoint lacks the target date. Check issuer evidence separately against the dated citations. Exact historical state may be unavailable on public endpoints.
 
 Where provider terms allow direct downloading, fetch one cited source into ignored storage. For example, the pinned Ondo registry can be requested by commit and compared with its recorded digest:
 

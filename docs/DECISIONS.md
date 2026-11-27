@@ -47,6 +47,11 @@ Claude Sonnet 5.5 independently reviewed `863634e` and returned **FAIL**. The co
 
 ## 2026-11-27 · Round-one quality repair
 
-Opus’s [round-one review](QUALITY.md) assessed the historical pre-publication head. This repair uses the sanitized public baseline. It reports the economic size of the split residual without inferring its cause. The timing table compares each first changed block with the applicable published reference, including RHJ’s prefunding option. The added dividend sensitivity uses the same cash under two price conventions and keeps the Apple payment-date comparison separate.
+Opus’s round-one review scored the historical pre-publication head `f06a340` at 6/10. This repair uses the sanitized public baseline. It reports the economic size of the split residual without inferring its cause. The timing table compares each first changed block with the applicable published reference, including RHJ’s prefunding option. The added dividend sensitivity uses the same cash under two price conventions and keeps the Apple payment-date comparison separate.
 
 The report figure uses the Costco price sensitivity and the split-opening timeline. Four Proofline cards accompany the draft copy. The render uses bundled OFL fonts and the tests parse the SVG for labels, coordinates, bounds, contrast and card words. The report reproduces from the public derived data. Source refetch and exact original replay retain their respective access limits. [Verification and pending decisions](../HANDOFF.md)
+
+
+## 2026-11-27 · Round-two review and implementation
+
+Claude Opus 5.5 independently scored the published round-one fix at `50f7957` **8/10**. The [review](QUALITY.md) and [scorecard](../QUALITY.json) refer to that head. The follow-up uses one scenario for all six xStocks equity dividends, identifies the two Apple exceptions and reports their pay-date sensitivity. SEC filings corroborate the older Apple prices via reader-supplied verification. The original Nasdaq rows remain in authorized storage. The chart now reports sampled pause boundaries and the draft kit uses product-specific observations. [Verification and pending decisions](../HANDOFF.md)

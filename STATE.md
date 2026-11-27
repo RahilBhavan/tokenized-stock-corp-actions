@@ -1,7 +1,9 @@
 # State
 
-The [public repository](https://github.com/RahilBhavan/tokenized-stock-corp-actions) carries the sanitized report. The round-one repair is ready for Astra’s verification and commit, then an independent reviewer’s score. Opus’s [6/10 score](docs/QUALITY.md) applies to its historical reviewed head.
+Public main at `12c7755` records Claude Opus 5.5’s round-two **8/10** review of the published round-one repair at `50f7957`. The score applies to that reviewed commit. [Round-two review](docs/QUALITY.md) · [Scorecard](QUALITY.json)
 
-The November cutoff has 16 historical observations and six further November transitions, one open follow-up and seven pending December deployments. The public checkout reproduces arithmetic and the derived sensitivity table, renders the report and cards, and can refetch exact closes or chain state where providers serve them. Full source replay uses authorized original captures. The [handoff](HANDOFF.md) records verification and the dated December run.
+The round-two implementation revises all six xStocks equity comparisons, the sampled oracle pause captions, the prior-art search, older Apple close reproducibility and the draft cards. At the November 27 implementation handoff, Astra owns verification and the Git update before the third and final independent review. [Verification and pending decisions](HANDOFF.md)
 
-The MIT license covers project code. Figure fonts carry their own OFL notices. Rahil’s visual and publication review remains pending for the draft cards and updated report figure.
+The November cutoff covers 16 historical deployment observations and six further November transitions, plus one open and seven pending follow-up rows. [Dated December queue](HANDOFF.md#december-manual-rerun)
+
+The MIT license covers project code. Fonts carry their own OFL notices. Original provider captures remain in authorized storage. Rahil’s design and posting decisions remain pending.

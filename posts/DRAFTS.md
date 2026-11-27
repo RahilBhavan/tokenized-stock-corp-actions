@@ -6,7 +6,7 @@ Each draft has one card and matching alt text. The summary figure is for the rep
 
 > All seven tokenized-stock splits in the November sample adjusted on the same dates their underlying stocks began trading at split-adjusted prices.
 
-![All seven sampled tokenized-stock splits applied on their November 2026 ex-dates.](cards/split-day.png)
+![All 7 sampled tokenized-stock splits applied on their stock-market ex-dates.](cards/split-day.png)
 
 [Split timings and evidence](https://github.com/RahilBhavan/tokenized-stock-corp-actions/blob/main/docs/RESULTS.md#splits)
 
@@ -14,22 +14,22 @@ Each draft has one card and matching alt text. The summary figure is for the rep
 
 > Coinbase’s Apple token applied the November dividend on pay day, four days after Apple shares went ex-dividend.
 
-![Coinbase’s Apple token updated on the November 16 pay date, four calendar days after the ex-date.](cards/coinbase-apple.png)
+![Coinbase’s Apple token updated on the November 16 pay date, 4 days after the ex-date.](cards/coinbase-apple.png)
 
-[Apple pay-date finding and evidence](https://github.com/RahilBhavan/tokenized-stock-corp-actions/blob/main/docs/RESULTS.md#dividends)
+[Apple pay-date finding and evidence](https://github.com/RahilBhavan/tokenized-stock-corp-actions/blob/main/docs/RESULTS.md#coinbase-apple-pay-date-update)
 
 ## 3. September SPYx
 
-> The likely SPYx update for SPY’s September distribution arrived 43 days after the fund’s ex-date.
+> The likely SPYx update for SPY’s September distribution arrived 43 days after its ex-date and one day after the fund paid on October 30.
 
-![The likely SPYx update for SPY’s September distribution arrived 43 calendar days after the fund’s ex-date.](cards/spyx-september.png)
+![The likely SPYx update arrived on October 31, 43 days after SPY’s ex-date and 1 day after SPY paid.](cards/spyx-september.png)
 
-[SPYx timing and attribution](https://github.com/RahilBhavan/tokenized-stock-corp-actions/blob/main/docs/RESULTS.md#dividends)
+[SPYx timing and attribution](https://github.com/RahilBhavan/tokenized-stock-corp-actions/blob/main/docs/RESULTS.md#september-spyx-update)
 
-## 4. Microsoft and Costco on xStocks
+## 4. xStocks equity dividends
 
-> The Microsoft and Costco xStocks dividend adjustments matched 70% of gross dividend yield when measured against the last stock-market close before each ex-date.
+> Four of six xStocks equity dividend updates matched the prior-close yield assuming 30% withholding within 0.00000001 basis points. February and November Apple differed. Actual withholding remains unknown.
 
-![The Microsoft and Costco xStocks dividend adjustments matched 70% of gross yield using the prior close.](cards/xstocks-dividends.png)
+![4 of 6 sampled xStocks equity dividend updates came within 0.00000001 basis points of the prior-close scenario assuming 30% withholding.](cards/xstocks-dividends.png)
 
-[The two prior-close comparisons](https://github.com/RahilBhavan/tokenized-stock-corp-actions/blob/main/docs/RESULTS.md#november-rhj-ex-date-checks)
+[All six xStocks scenario comparisons](https://github.com/RahilBhavan/tokenized-stock-corp-actions/blob/main/docs/RESULTS.md#dividend-denominator-sensitivity)

@@ -2,7 +2,7 @@
 """Render the cutoff report figure and draft social cards from published results."""
 
 import argparse
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 import os
 from pathlib import Path
@@ -10,7 +10,10 @@ import subprocess
 from tempfile import TemporaryDirectory
 from xml.sax.saxutils import escape
 
-from dividend_scenarios import HISTORICAL, observed_dividends, reference_yields, report_rows, scenario
+from dividend_scenarios import (
+    HISTORICAL, XSTOCKS_MATCH_TOLERANCE_BPS, XSTOCKS_RETAINED,
+    observed_dividends, reference_yields, report_rows, scenario, xstocks_equity_dividends,
+)
 from audit import ROOT
 
 FONTS = ROOT / "assets/fonts"
@@ -97,7 +100,7 @@ def split_panel(rows):
         x = position(hour * 3600)
         parts.extend([line(x, axis_y, x, axis_y + 12), label(x, axis_y + 45, caption, 34, anchor="middle")])
     if pauses:
-        parts.append(label(64, 855, "Oracle paused across the open " + " · ".join(pauses), 32))
+        parts.append(label(64, 855, "Sampled pause boundaries · " + " · ".join(pauses), 32))
     if len(residuals) > 1:
         raise ValueError("Chart caption has space for one split residual")
     for residual in residuals:
@@ -168,31 +171,51 @@ def card(kicker, headline, detail, description):
     ])
 
 
+def calendar_offset(days):
+    count = abs(days)
+    return f"{count} {'day' if count == 1 else 'days'} {'after' if days >= 0 else 'before'}"
+
+
+def effective_date(timing):
+    day = datetime.fromisoformat(timing["effective_et"]).date()
+    return f"{day:%B} {day.day}"
+
+
 def cards(splits, dividends):
     split_headline(splits)
     by_key = {row["target"]: row for row in dividends}
     coinbase = by_key["AAPL-2026-11-12-coinbase-base"]["timing"]
-    spyx = by_key["SPY-2026-09-18-xstocks-eth"]["timing"]
+    spyx_row = by_key["SPY-2026-09-18-xstocks-eth"]
+    spyx = spyx_row["timing"]
+    spy_month = date.fromisoformat(spyx_row["ex_date_et"]).strftime("%B %Y")
     if coinbase["pay_calendar_day_delta_et"] != 0:
         raise ValueError("Coinbase Apple card requires a pay-date update")
-    # Compare with the pinned Ondo scenario at its original eight-place precision.
-    for event in ("MSFT-2026-11-19", "COST-2026-11-24"):
-        row = by_key[event + "-xstocks-eth"]
-        if row["observed_bps"] != by_key[event + "-ondo-bnb"]["expected_bps"]:
-            raise ValueError("xStocks card requires a match at eight decimal places")
+    coinbase_ex = calendar_offset(coinbase["ex_calendar_day_delta_et"])
+    spy_ex = calendar_offset(spyx["ex_calendar_day_delta_et"])
+    spy_pay = calendar_offset(spyx["pay_calendar_day_delta_et"])
+    equities = xstocks_equity_dividends(dividends)
+    if not equities:
+        raise ValueError("xStocks card requires equity dividend observations")
+    yields = reference_yields(equities)
+    matches = sum(abs(scenario(row, yields)["residual"][0]) <= XSTOCKS_MATCH_TOLERANCE_BPS for row in equities)
+    withholding = f"{1 - XSTOCKS_RETAINED:.0%}"
     return {
         "split-day": card("Tokenized stocks · Nov 2026", (f"All {len(splits)} sampled", "splits applied"),
-                          "On their stock-market ex-dates", "All seven sampled tokenized-stock splits applied on their November 2026 ex-dates."),
+                          "On their stock-market ex-dates",
+                          f"All {len(splits)} sampled tokenized-stock splits applied on their stock-market ex-dates."),
         "coinbase-apple": card("Coinbase’s Apple token · Nov 2026", ("Dividend update", "on pay day"),
-                               f'{coinbase["ex_calendar_day_delta_et"]} days after Apple’s ex-date',
-                               "Coinbase’s Apple token updated on November 16, four calendar days after the ex-date."),
-        "spyx-september": card("SPYx · September 2026 distribution",
-                               (f'{spyx["ex_calendar_day_delta_et"]} days after', "SPY’s ex-date"),
-                               "Likely SPYx dividend update",
-                               "The likely update for SPY’s September distribution arrived 43 calendar days after its ex-date."),
-        "xstocks-dividends": card("xStocks · Microsoft and Costco", ("Dividend updates", "matched 70%"),
-                                  "Of gross yield at the prior close",
-                                  "Microsoft and Costco xStocks dividend adjustments matched 70% of gross yield using the prior close."),
+                               f"{coinbase_ex} Apple’s ex-date",
+                               f"Coinbase’s Apple token updated on the {effective_date(coinbase)} pay date, "
+                               f"{coinbase_ex} the ex-date."),
+        "spyx-september": card(f"SPYx · {spy_month} distribution", (spy_ex, "SPY’s ex-date"),
+                               f"{spy_pay} SPY paid · likely update",
+                               f"The likely SPYx update arrived on {effective_date(spyx)}, "
+                               f"{spy_ex} SPY’s ex-date and {spy_pay} SPY paid."),
+        "xstocks-dividends": card("xStocks equity dividend updates", (f"{matches} of {len(equities)} matched", "the scenario"),
+                                  f"Prior-close yield assuming {withholding} withholding",
+                                  f"{matches} of {len(equities)} sampled xStocks equity dividend updates came within "
+                                  f"{XSTOCKS_MATCH_TOLERANCE_BPS:f} basis points of the prior-close scenario "
+                                  f"assuming {withholding} withholding."),
     }
 
 

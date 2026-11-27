@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Recompute report scenarios from published yields, with optional Nasdaq close verification."""
+"""Recompute dividend scenarios or check a close against the published gross yield."""
 
 import argparse
 from datetime import date, timedelta
-from decimal import Decimal, localcontext
+from decimal import Decimal, InvalidOperation, localcontext
 import json
 
 import audit
@@ -23,6 +23,8 @@ CLOSE_DATES = {
     APPLE_PAY: "2026-11-16",
 }
 BP = Decimal(10000)
+XSTOCKS_MATCH_TOLERANCE_BPS = Decimal("0.00000001")
+XSTOCKS_RETAINED = Decimal("0.70")
 
 
 def report_rows(path):
@@ -57,27 +59,23 @@ def scenario(row, yields):
     if event == SPY:
         return None
     product = row["product"]
-    retained = {"ondo": Decimal("0.70"), "coinbase": Decimal("0.65"), "robinhood": Decimal("0.70")}.get(product)
-    if product == "xstocks" and row["symbol"] in ("MSFT", "COST"):
-        retained = Decimal("0.70")
+    retained = {"ondo": Decimal("0.70"), "coinbase": Decimal("0.65"), "robinhood": Decimal("0.70"),
+                "xstocks": XSTOCKS_RETAINED}[product]
 
     cum_gross = yields[event]
     # D / (P - D) = (D / P) / (1 - D / P). No source price is redistributed.
     ex_gross = cum_gross / (1 - cum_gross / BP)
-    cum_net = cum_gross * retained if retained is not None else None
-    ex_net = ex_gross * retained if retained is not None else None
-    observation = row["selected_observation"]
-    observed = audit.replay.bps(observation["before_wad"], observation["after_wad"])
+    cum_net = cum_gross * retained
+    ex_net = ex_gross * retained
+    observed = observed_bps(row)
     return {
         "gross": (cum_gross, ex_gross),
         "net": (cum_net, ex_net),
-        "residual": (observed - cum_net, observed - ex_net) if cum_net is not None else (None, None),
+        "residual": (observed - cum_net, observed - ex_net),
     }
 
 
 def fmt(value):
-    if value is None:
-        return "—"
     rounded = value.quantize(Decimal("0.00001"))
     return f"{rounded + Decimal(0):.5f}".replace("-", "−")
 
@@ -93,15 +91,67 @@ def scenario_table(rows):
         name = f'{row["ex_date_et"][5:]} {row["symbol"]} {deployments[row["product"]]}'
         values = scenario(row, yields)
         cells = ["—"] * 3 if values is None else [
-            " / ".join(map(fmt, pair)) if pair[0] is not None else "—" for pair in values.values()
+            " / ".join(map(fmt, pair)) for pair in values.values()
         ]
         lines.append("| " + " | ".join([name, *cells]) + " |")
     return "\n".join(lines)
 
 
-def refetch_close(key, yields):
+def xstocks_equity_dividends(rows):
+    return [row for row in rows if row["product"] == "xstocks" and row["event"] != SPY]
+
+
+def observed_bps(row):
+    observation = row["selected_observation"]
+    return audit.replay.bps(observation["before_wad"], observation["after_wad"])
+
+
+def xstocks_table(rows):
+    rows = xstocks_equity_dividends(rows)
+    yields = reference_yields(rows)
+    gross = {event["id"]: Decimal(event["gross_usd"]) for event in audit.load(audit.PUBLIC_CONFIG)["events"]
+             if event["gross_usd"] is not None}
+    lines = [
+        "| Ex-date | Observed (bps) | Prior-close scenario (bps) | Residual vs prior close (bps) |"
+        " Residual vs ex-adjusted (bps) | Price implied by 70% cash |",
+        "| --- | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for row in rows:
+        values = scenario(row, yields)
+        prior, ex_adjusted = values["residual"]
+        observed = observed_bps(row)
+        implied_price = gross[row["event"]] * XSTOCKS_RETAINED * BP / observed
+        residuals = f"{prior:+.9f} | {ex_adjusted:+.9f}".replace("-", "−")
+        lines.append(
+            f'| {row["ex_date_et"]} {row["symbol"]} | {observed:.8f} | {values["net"][0]:.9f} |'
+            f' {residuals} | ${implied_price:.2f} |'
+        )
+    return "\n".join(lines)
+
+
+def public_event(key):
     event_key = key.removesuffix("-pay")
-    event = next(event for event in audit.load(audit.PUBLIC_CONFIG)["events"] if event["id"] == event_key)
+    return next(event for event in audit.load(audit.PUBLIC_CONFIG)["events"] if event["id"] == event_key)
+
+
+def check_close(key, event, usd, yields):
+    """Check a source-supplied close without persisting the provider data."""
+    try:
+        close = Decimal(usd)
+    except InvalidOperation:
+        raise ValueError(f"{key}: enter a decimal USD close") from None
+    if not close.is_finite() or close <= 0:
+        raise ValueError(f"{key}: USD close must be finite and positive")
+    with localcontext() as ctx:
+        ctx.prec = 45
+        actual = Decimal(event["gross_usd"]) * BP / close
+        if audit.fmt(actual) != audit.fmt(yields[key]):
+            raise ValueError(f"{key}: close does not reproduce the published gross yield")
+    return audit.fmt(actual)
+
+
+def refetch_close(key, yields):
+    event = public_event(key)
     if key == APPLE_PAY:
         end, basis = event["pay_date"], "pay_date"
     else:
@@ -110,25 +160,36 @@ def refetch_close(key, yields):
     if close.get("date_et") != CLOSE_DATES[key]:
         raise ValueError(f"{key}: expected exact Nasdaq close date {CLOSE_DATES[key]}. "
                          f"{close.get('error', 'Provider returned a different date')}")
-    with localcontext() as ctx:
-        ctx.prec = 45
-        actual = Decimal(event["gross_usd"]) * BP / Decimal(close["usd"])
-        if audit.fmt(actual) != audit.fmt(yields[key]):
-            raise ValueError(f"{key}: refreshed close does not reproduce the published gross yield")
+    check_close(key, event, close["usd"], yields)
     return close["source"]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--live-close", choices=CLOSE_DATES, help="refetch one exact Nasdaq close")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--live-close", choices=CLOSE_DATES, help="refetch one exact Nasdaq close")
+    mode.add_argument("--check-close", nargs=2, metavar=("KEY", "USD"),
+                      help="check a cited close supplied by the reader")
+    mode.add_argument("--xstocks", action="store_true", help="show the xStocks equity scenarios at full report precision")
     args = parser.parse_args()
     rows = observed_dividends()
-    if args.live_close:
+    if args.check_close:
+        key, usd = args.check_close
+        if key not in CLOSE_DATES:
+            parser.error(f"unknown close key {key}")
+        try:
+            gross = check_close(key, public_event(key), usd, reference_yields(rows))
+        except ValueError as error:
+            parser.exit(1, f"{error}\n")
+        print(f"{key} ({CLOSE_DATES[key]}): matched gross yield {gross} bps")
+    elif args.live_close:
         try:
             source = refetch_close(args.live_close, reference_yields(rows))
         except ValueError as error:
             parser.exit(1, f"{error}\n")
         print(f"Matched {args.live_close} gross yield from {source}")
+    elif args.xstocks:
+        print(xstocks_table(rows))
     else:
         print(scenario_table(rows))
 

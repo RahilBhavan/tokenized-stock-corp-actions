@@ -33,6 +33,7 @@ class ReportTests(unittest.TestCase):
     def test_report_table_matches_public_calculations(self):
         report = (audit.ROOT / "docs/RESULTS.md").read_text()
         self.assertIn(dividends.scenario_table(self.dividends), report)
+        self.assertIn(dividends.xstocks_table(self.dividends), report)
         rows = {row["target"]: row for row in self.dividends}
         cost = dividends.scenario(rows["COST-2026-11-24-ondo-bnb"], self.yields)
         self.assertLess(cost["net"][0], Decimal("195.21043537"))
@@ -40,6 +41,35 @@ class ReportTests(unittest.TestCase):
         self.assertIsNone(dividends.scenario(rows["SPY-2026-09-18-ondo-eth"], self.yields))
         with self.assertRaisesRegex(ValueError, "outside the scenario domain"):
             dividends.reference_yields([dict(rows["COST-2026-11-24-ondo-bnb"], gross_yield_bps="10000")])
+
+    def test_all_six_xstocks_equity_scenarios(self):
+        rows = dividends.xstocks_equity_dividends(self.dividends)
+        expected = {
+            "AAPL-2026-02-09": ("-0.301911015", "-0.308034328"),
+            "AAPL-2026-05-11": ("-0.000000002", "-0.005936662"),
+            "AAPL-2026-08-10": ("-0.000000005", "-0.005202312"),
+            "AAPL-2026-11-12": ("0.001016387", "-0.003021542"),
+            "MSFT-2026-11-19": ("0.000000007", "-0.026071444"),
+            "COST-2026-11-24": ("0.000000001", "-5.373276081"),
+        }
+        self.assertEqual({row["event"] for row in rows}, set(expected))
+        matches = 0
+        for row in rows:
+            with self.subTest(event=row["event"]):
+                prior, adjusted = dividends.scenario(row, self.yields)["residual"]
+                self.assertEqual((f"{prior:.9f}", f"{adjusted:.9f}"), expected[row["event"]])
+                self.assertGreater(abs(adjusted), abs(prior))
+                matches += abs(prior) <= dividends.XSTOCKS_MATCH_TOLERANCE_BPS
+        self.assertEqual(matches, 4)
+
+    def test_reader_supplied_close_must_reproduce_yield(self):
+        event = {"gross_usd": "0.25"}
+        yields = {"test": Decimal("25")}
+        self.assertEqual(dividends.check_close("test", event, "100.00", yields), "25.00000000")
+        for usd, error in (("101", "does not reproduce"), ("NaN", "finite and positive"),
+                           ("0", "finite and positive"), ("$100", "decimal USD close")):
+            with self.subTest(usd=usd), self.assertRaisesRegex(ValueError, error):
+                dividends.check_close("test", event, usd, yields)
 
     def test_close_refetch_requires_exact_date_and_yield(self):
         mock_yields = {"COST-2026-11-24": Decimal("300")}
@@ -58,7 +88,7 @@ class ReportTests(unittest.TestCase):
         text = [node.text for node in chart.findall("svg:text", NS)]
         self.assertIn("All 7 sampled splits applied on ex-date", text)
         self.assertIn("*SOXX Ondo BNB: 125 wei below 3:1.", text)
-        self.assertIn("Oracle paused across the open SOXX 17h 8m 9s · SNDK 15h 44m 25s", text)
+        self.assertIn("Sampled pause boundaries · SOXX 17h 8m 9s · SNDK 15h 44m 25s", text)
         points = chart.findall("svg:circle", NS)
         self.assertEqual(len(points), 10)
         positions = [float(point.attrib["cx"]) for point in points]
@@ -99,8 +129,33 @@ class ReportTests(unittest.TestCase):
                 self.assertLessEqual(len(words), 20)
                 self.assertEqual(chart.get("role"), "img")
                 self.assertTrue(chart.find("svg:desc", NS).text)
-                self.assertRegex(drafts, r"!\[[^\]]+\]\(cards/" + re.escape(name) + r"\.png\)")
+                self.assertIn(f'![{chart.find("svg:desc", NS).text}](cards/{name}.png)', drafts)
                 self.check_contrast(chart)
+
+    def test_spyx_days_update_both_card_and_alt(self):
+        rows = deepcopy(self.dividends)
+        spyx = next(row for row in rows if row["target"] == "SPY-2026-09-18-xstocks-eth")
+        spyx["timing"].update(ex_calendar_day_delta_et=44, pay_calendar_day_delta_et=2,
+                              effective_et="2026-11-01T09:45:11-05:00")
+        chart = ElementTree.fromstring(render.cards(self.splits, rows)["spyx-september"])
+        self.assertIn("44 days after SPY’s ex-date", chart.find("svg:title", NS).text)
+        self.assertIn("2 days after SPY paid · likely update", [node.text for node in chart.findall("svg:text", NS)])
+        self.assertIn("November 1, 44 days after SPY’s ex-date and 2 days after SPY paid", chart.find("svg:desc", NS).text)
+
+    def test_cards_use_their_own_product_observations(self):
+        rows = deepcopy(self.dividends)
+        by_key = {row["target"]: row for row in rows}
+        coinbase = by_key["AAPL-2026-11-12-coinbase-base"]["timing"]
+        coinbase.update(ex_calendar_day_delta_et=5, effective_et="2026-11-17T10:58:03-05:00")
+        by_key["COST-2026-11-24-ondo-bnb"]["expected_bps"] = None
+        cards = render.cards(self.splits, rows)
+        self.assertIn("4 of 6 matched", cards["xstocks-dividends"])
+        self.assertIn("November 17 pay date, 5 days after the ex-date", cards["coinbase-apple"])
+        by_key["COST-2026-11-24-xstocks-eth"]["selected_observation"]["after_wad"] += 10**14
+        self.assertIn("3 of 6 matched", render.cards(self.splits, rows)["xstocks-dividends"])
+        coinbase["pay_calendar_day_delta_et"] = 1
+        with self.assertRaisesRegex(ValueError, "pay-date update"):
+            render.cards(self.splits, rows)
 
     def check_contrast(self, chart):
         paper = chart.find("svg:rect", NS).get("fill")

@@ -1,8 +1,10 @@
-# Corporate-action observability kill test
+# Corporate-action audit method
 
-Cutoff 2026-11-26. This first slice asks whether a keyless reader can recover the deployed adjustment for a real historical dividend. The sample is Apple's November cash dividend across the four product lines, with one additional Ethereum Ondo sample using State Street's September SPY distribution. [Source register](SOURCES.md)
+## Observability test
 
-## Classification
+Cutoff 2026-11-26. The observability test asks whether a keyless reader can recover the deployed adjustment for a real historical dividend. The sample is Apple's November cash dividend across the four product lines, with one additional Ethereum Ondo sample using State Street's September SPY distribution. [Source register](SOURCES.md)
+
+### Classification
 
 - **Retain** when issuer identity, a historical onchain state change and its update log can be reproduced by keyless reads. Retention applies to the sampled contract and chain.
 - **Drop** a product surface when its documented cash adjustment is only observable in a customer account and there is no comparable public multiplier or total-return adjustment in the evidence.
@@ -10,7 +12,7 @@ Cutoff 2026-11-26. This first slice asks whether a keyless reader can recover th
 
 Keep five layers separate in the audit. The issuer describes the product mechanism. Offering terms specify treatment of dividends, deductions and legal exposure. Arithmetic compares integer multiplier values. Onchain state and logs fix the observed value and time. Attribution and policy comparisons are interpretations, with stronger support where an issuer action record also names the dividend.
 
-## Contracts and reads
+### Contracts and reads
 
 | Product and network | Issuer-identified asset | Historical read and adjustment |
 | --- | --- | --- |
@@ -20,7 +22,7 @@ Keep five layers separate in the audit. The issuer describes the product mechani
 | Coinbase Base, chain 8453 | AAPLc `0xb200000000000000000000C2e324d24d7eEcd1fb` | B20 `uiMultiplier()` `0xa60bf13d`; legacy `multiplier()` `0x1b3ed722`. These represent shares per raw ERC-20 token. |
 | Robinhood Chain, chain 4663 | RHJ AAPL `0xaF3D76f1834A1d425780943C99Ea8A608f8a93f9` | ERC-8056 `uiMultiplier()` `0xa60bf13d`, `newUIMultiplier()` `0xdc767007`, `effectiveAt()` `0x97a4064f`. The raw ERC-20 balance is unscaled. |
 
-xStocks issuer documentation says Ethereum contract balances are already scaled. The historical EIP-1967 implementation slot identifies `0x65c40D624Af3B18C109fBF87B7DEff34CdC5f19b`. Ondo's Ethereum GMToken proxy has a beacon at `0x985462c9aa4d6c3ad59ae6e1e9c0c11347ed1598` and the historical beacon resolves to `0xebBcb2cEE51c2FeE4062c9C1270dcb98B0b22250`. The adjustment is in the separate oracle. Chainlink documents a total-return price of underlying equity price × `sValue`. Ondo also documents scaled display on BNB Chain and Solana. The historical check measures the onchain oracle input, with the pause flag observed false on both sides. Chainlink round values, the issuer's mint/redeem quotes, venue fills and wallet display parity are outside this slice. [Source register](SOURCES.md)
+xStocks issuer documentation says Ethereum contract balances are already scaled. The historical EIP-1967 implementation slot identifies `0x65c40D624Af3B18C109fBF87B7DEff34CdC5f19b`. Ondo's Ethereum GMToken proxy has a beacon at `0x985462c9aa4d6c3ad59ae6e1e9c0c11347ed1598` and the historical beacon resolves to `0xebBcb2cEE51c2FeE4062c9C1270dcb98B0b22250`. The adjustment is in the separate oracle. Chainlink documents a total-return price of underlying equity price × `sValue`. Ondo also documents scaled display on BNB Chain and Solana. The historical check measures the onchain oracle input, with the pause flag observed false on both sides. Chainlink round values, the issuer's mint/redeem quotes, venue fills and wallet display parity are outside the initial test. [Source register](SOURCES.md)
 
 | Event signature | Keccak-256 topic 0 | Sample use |
 | --- | --- | --- |
@@ -31,17 +33,15 @@ xStocks issuer documentation says Ethereum contract balances are already scaled.
 | `MultiplierUpdated(uint256)` | `0x4dbe4840d7465bd162f67814cea0b519567a2e0e578bcde61e7f4ced361e5a3d` | Coinbase legacy co-emission in the same update receipt |
 | `Announcement(address,string,string,string)` | `0xccebf8218a62875909564adef86a6f4df81503cb617221e793357d62f8e813f7` | Coinbase indexed sender and notice ID, description and URI in data |
 
-## Reproduce
+### Reproduce the observations
 
 Use the [clean checkout commands](../README.md#run-it) for arithmetic and fresh exact-height checks. The [request recipe](../evidence/rpc-requests.json) gives the public methods, calldata, height tags and receipt IDs for measured observations. Full receipt, call and explorer captures stay in the authorized local cache. The [source register](SOURCES.md#fetch-and-replay) explains how to materialize it for exact offline replay.
 
 Confirm adjacent block numbers, parent linkage and change in state. For scheduled adjustments, check the timestamp threshold against the prior and effective block. For the immediate Ondo updates, match the receipt block hash to the new state block. Reconcile the log emitter, topic, indexed asset where applicable, and values with the adjacent state. Read the legacy and ERC-8056 Coinbase co-emission as one change. Treat all multipliers as 18-decimal integers. Compute observed change in bps as `10,000 × (new − old) / old` before rounding for presentation.
 
-The later accuracy audit needs an independently sourced product-specific reinvestment reference price, applicable withholding and any distribution fee. A simple dividend benchmark with those inputs is `10,000 × net dividend per underlying share / reinvestment price per underlying share`. Report timing against an explicit convention, separating UTC, the New York calendar day, the overnight session and payment date. For splits use the stated split ratio and the declared market-effective date. Ordinary market price movement, issuer reference-price choices and intermediate custody processing cannot be inferred from the multiplier alone. This is mechanism analysis and does not give tax or investment advice.
+Identifying actual dividend amounts requires a product-specific reinvestment price, applicable withholding and distribution fees. A simple dividend benchmark with those inputs is `10,000 × net dividend per underlying share / reinvestment price per underlying share`. Report timing against an explicit convention, separating UTC, the New York calendar day, the overnight session and payment date. For splits use the stated split ratio and the declared market-effective date. Ordinary market price movement, issuer reference-price choices and intermediate custody processing cannot be inferred from the multiplier alone. This is mechanism analysis and does not give tax or investment advice.
 
-# Slice 2 event audit
-
-## Sample and cutoff
+## Event sample and cutoff
 
 Cutoff **2026-11-26 19:59 UTC**. The unit is an underlying corporate action × token deployment. The sample was selected for public observability.
 
@@ -69,7 +69,7 @@ Ethereum Ondo getter failures refer to oracle `0x9BC39DB6fbB44B91a48b8D5A6C208B8
 
 - Validate chain ID and limit search heights to the earlier of the as-of cutoff and tip minus 32 blocks. Find the first block at/after each timestamp, including repeated timestamps. Record scanned and planned windows. Scope logs by contract, event topic and indexed asset where applicable.
 - Search both Ondo update topics. BNB sends one OR-filter per 1,000-block chunk to thirdweb. BNB PublicNode serves headers but returned an empty result at the known SOXXon application block. Use thirdweb for BNB archive logs, receipts and calls. Ethereum Blockscout receives separate topic queries and thirdweb is its narrow-range fallback. For RHJ read up to 3 million blocks per address/topic query on the mainnet endpoint. On provider range or result-size errors, bisect the interval. RHJ headers, chain identity and receipts use mainnet. Exact-height calls alone use Pinax with serialized requests and bounded backoff on 429 and transient RPC/HTTP failures.
-- Verify receipt status, transaction hash, emitter, indexed asset and old/new words against both state calls. For a schedule, bracket its effective timestamp with adjacent linked blocks. For an immediate change, require the receipt block to match the effective block. Ondo split pins also archive both sides of the prior-evening pause boundary and both sides of the apply boundary. Pause status is reported on the same raw oracle read. The pins establish the flags at those heights and leave venue execution unknown.
+- Verify receipt status, transaction hash, emitter, indexed asset and old/new words against both state calls. For a schedule, bracket its effective timestamp with adjacent linked blocks. For an immediate change, require the receipt block to match the effective block. Ondo split pins also archive both sides of the prior-evening pause boundary and both sides of the apply boundary. Pause status is reported on the same raw oracle read. The pins establish flags at the four sampled heights per asset. Changes between those heights and venue execution remain unknown.
 - Deduplicate repeated logs that validate to one state transition. Multiple distinct applicable transitions remain ambiguous unless an independent issuer activation identifies one. November RHJ attribution is bounded to each observed ex-date transition in the manifest, retaining any payment-window candidates separately. The xStocks state-only fallback pins the published activation when no matching receipt candidate can be found and preserves other candidates. The subtraction from this activation reflects block placement. A unique raw change without supporting attribution is an `unattributed_candidate`. Its timing and conditional calculations appear in diagnostics, with the principal observed fields empty. Date, sign, magnitude and issuer records form the basis for inference where there is no action identifier.
 - Pending, open, ambiguous and unresolved statuses preserve nulls and evidence. A complete unsuccessful window is `no_update_in_windows`; it establishes only the outcome of the scoped scan. Capture and replay both return status 1 on any `unresolved` row, after saving the snapshot and printing the entire row set. Provider or benchmark-source errors can be inspected separately. A targeted retry creates a fresh run.
 
@@ -81,12 +81,12 @@ The default search begins 30 hours before and ends 52 hours after ex-date midnig
 
 - Observed bps is `10,000 × (new_wad − old_wad) / old_wad`. Split expected bps is `10,000 × (new_units / old_units − 1)`. Store the signed cross-product residual `after_wad × old_units − before_wad × new_units`. Decimal output uses eight places and exactness uses integer equality. xStocks EVM balances are scaled. Coinbase and RHJ raw ERC-20 balances differ from UI-scaled balances. Ondo’s `sValue` is an oracle price input with separate pause and display logic.
 
-- Report dividends as basis points of multiplier change. For denominator sensitivity, divide gross or conditional net cash per underlying share by the prior regular close or by that close less the gross dividend, then multiply by 10,000. Compare observed minus scenario in bps. Also compare the November Apple pay-date close. The historical export retains its original selected comparator, which uses that pay-date close for Coinbase. Nasdaq close refetch uses a multi-day query and requires the exact cited date. Capture waits until 18:00 ET on the relevant cutoff day. Use `assetclass=etf` for SPY and match CUSIP 78462F103 and ex-date against the State Street workbook. Missing amounts, closes or rates leave the relevant scenario null. The prior-close probe for September SPY returned no rows. The older gross benchmark is a separate illustrative stale-quote calculation. [Price sources and dates](SOURCES.md#dividend-reference-prices) · [Public scenario table](RESULTS.md#dividend-denominator-sensitivity)
+- Report dividends as basis points of multiplier change. For denominator sensitivity, divide gross or conditional net cash per underlying share by the prior regular close or by that close less the gross dividend, then multiply by 10,000. Compare observed minus scenario in bps. Use 70% of gross as the illustrative xStocks equity scenario. A match means the absolute residual is at most 0.00000001 bps. Also compare the February and November Apple pay-date closes. The historical export retains its original selected comparator, which uses that pay-date close for Coinbase. Nasdaq close refetch uses a multi-day query and requires the exact cited date. Capture waits until 18:00 ET on the relevant cutoff day. Use `assetclass=etf` for SPY and match CUSIP 78462F103 and ex-date against the State Street workbook. Missing amounts or valid price references leave the scenario null. Stated rates and illustrative assumptions are identified separately. The prior-close probe for September SPY returned no rows. The older gross benchmark is a separate illustrative stale-quote calculation. [Price sources and dates](SOURCES.md#dividend-reference-prices) · [Public scenario table](RESULTS.md#dividend-denominator-sensitivity)
 
 - For total-return pricing, pin decimals and `latestRoundData` at the multiplier boundary and 150 Ethereum blocks later. Compare the held underlying quote × `sValue` with asynchronous calculated and issuer API feeds. Quote age, heartbeat and deviation threshold are separate facts. The current directory thresholds describe the present feed configuration.
 
 ## Supplemental November RHJ capture
 
-The original slice 3 capture is retained as predecessor evidence. The checked-in producer now freshly reproduced both exact wide ex-date queries: MSFT blocks 116,947,110–119,760,784 and COST blocks 120,957,610–123,551,667. The archived getter values and transaction proofs match the predecessor. See the [public chain verification command](../README.md#run-it).
+The November RHJ capture is retained as predecessor evidence. The checked-in producer now freshly reproduced both exact wide ex-date queries: MSFT blocks 116,947,110–119,760,784 and COST blocks 120,957,610–123,551,667. The archived getter values and transaction proofs match the predecessor. See the [public chain verification command](../README.md#run-it).
 
 RHJ’s November records name the assets, amounts and December process dates. COST’s issuer API ID also appears on an unrelated regular dividend. Disambiguate by type, gross amount and date. Payment windows are still future at this cutoff. [Original RHJ snapshot inventory](SOURCES.md#original-evidence-inventory) · [Current producer snapshot inventory](SOURCES.md#original-evidence-inventory)

@@ -4,19 +4,19 @@ This independent audit asks when sampled 2026 stock splits and dividends changed
 
 **Splits.** All seven sampled adjustments applied on their New York ex-dates at the declared ratios to economic precision. SOXXon was 125 wei below exactly 3×, a relative shortfall of about 4.16 × 10⁻¹⁷. [Split results](docs/RESULTS.md#splits)
 
-**Dividends.** The sampled November xStocks, Ondo and Robinhood Jersey updates landed during the ex-date overnight session. Coinbase Apple updated on pay day, four days after ex-date. SPYx’s likely September update arrived 43 days after ex-date. MSFTx and COSTx matched 70% of gross yield at the prior close to eight decimal places in bps. [Dates and timing rules](docs/RESULTS.md#dividends) · [Denominator sensitivity](docs/RESULTS.md#dividend-denominator-sensitivity)
+**Dividends.** The sampled November xStocks, Ondo and Robinhood Jersey updates landed around 20:06–21:14 ET on the evening before ex-date, at the start of the overnight session that trades as the ex-date. Coinbase Apple updated on pay day, four days after ex-date. SPYx’s likely September update arrived 43 days after ex-date and one day after SPY paid. Four of six xStocks equity dividend updates matched the prior-close scenario assuming 30% withholding within 0.00000001 bps. February Apple (−0.30191 bps) and November Apple (+0.00102 bps) were the exceptions. Actual withholding remains unknown. [Dates and timing rules](docs/RESULTS.md#dividends) · [Denominator sensitivity](docs/RESULTS.md#dividend-denominator-sensitivity)
 
 ![Report figure showing all seven split times relative to the regular open and Costco’s observed Ondo adjustment between the two denominator scenarios.](docs/summary.png)
 
 ## Findings
 
-- Ondo’s BNB oracle pause boundaries span 17h 08m for SOXXon and 15h 44m for SNDKon, both across the 09:30 ET regular-session open. [Pause evidence](docs/RESULTS.md#ondo-bnb-oracle-pauses)
+- Ondo’s sampled BNB oracle pause boundaries span 17h 08m for SOXXon and 15h 44m for SNDKon, both across the 09:30 ET regular-session open. [Pause evidence](docs/RESULTS.md#ondo-bnb-oracle-pauses)
 - Ondo Apple and Microsoft were within 0.13 bps of the 30%-withheld prior-close scenario. Its Costco update was 3.94 bps above that scenario and 1.44 bps below the ex-adjusted scenario. [Scenario table](docs/RESULTS.md#dividend-denominator-sensitivity)
 - The November 26, 2026 cutoff covered 16 historical deployment observations across seven events, plus six November follow-up observations. The follow-up also held one open and seven pending rows. [Report](docs/RESULTS.md) · [Follow-up rows](evidence/repair/december-cutoff.ndjson)
 
 ## Prior art
 
-RWA.xyz’s Tokenized Stocks dashboard tracks market size and activity. Chainlink’s Ondo feed docs explain the multiplier pricing formula. xStocks publishes per-asset multiplier history and corporate-action guidance. This audit pairs issuer and exchange dates with block-pinned timing and integer-exact split checks across four product lines. [Named sources and access dates](docs/SOURCES.md#prior-art)
+RWA.xyz compares Robinhood’s design with other token models and tracks market size. Chainlink gives split and feed-staleness guidance. DeGate compares dividend mechanisms, Kraken explains xStocks account treatment, and Ondo publishes current halt status. Stork and ClearTrace measure multiplier behavior. A public actions ledger also compares issuer updates with underlying event timing. This audit adds adjacent-block state checks against dated events across four product lines, signed split residuals in integer arithmetic, and dividend comparisons under two reference-price conventions. [Search scope and sources](docs/SOURCES.md#prior-art)
 
 ## How it works
 
@@ -30,6 +30,7 @@ Use Python 3.11+ with IANA timezone data. The clean checks use the standard libr
 python3 -m unittest discover -s tests -v
 python3 scripts/verify_results.py
 python3 scripts/dividend_scenarios.py
+python3 scripts/dividend_scenarios.py --xstocks
 mkdir -p data
 python3 scripts/render_summary.py --svg --output data/summary.svg
 ```
@@ -46,7 +47,11 @@ To check a published gross yield against the exact Nasdaq close when available, 
 python3 scripts/dividend_scenarios.py --live-close COST-2026-11-24
 ```
 
-A clean checkout includes the derived yields and exact request pins. Exact historical replay with all issuer and price inputs requires authorized access to the [original captures](docs/SOURCES.md#fetch-and-replay). For PNGs, use `rsvg-convert` with Fontconfig. The renderer uses the [bundled OFL fonts](assets/fonts/README.md). [PNG reproduction and verification](HANDOFF.md#visuals)
+A clean checkout includes the derived yields and exact request pins. Dated SEC filings corroborate the February, May and August Apple close inputs. [Recompute those yields from the filings](docs/SOURCES.md#apple-close-corroboration)
+
+Exact historical replay with all issuer and price inputs requires authorized access to the original captures. [Original capture replay](docs/SOURCES.md#fetch-and-replay)
+
+For PNGs, use `rsvg-convert` with Fontconfig and the bundled OFL fonts. [PNG reproduction and verification](HANDOFF.md#visuals)
 
 ### December manual rerun
 
@@ -62,14 +67,12 @@ See the [dated queue and full rerun command](HANDOFF.md#december-manual-rerun). 
 
 ## Documentation
 
-[Public repository](https://github.com/RahilBhavan/tokenized-stock-corp-actions)
-
 - [Results](docs/RESULTS.md) gives measurements, scenario comparisons and uncertainty.
 - [Method](docs/METHOD.md) lists contract surfaces and measurement rules.
 - [Sources](docs/SOURCES.md) records provenance, capture hashes and access.
 - [Decisions](docs/DECISIONS.md) records design choices and the independent review history.
 - [Quality review](docs/QUALITY.md) records the historical score and findings.
-- [Draft posts and cards](posts/DRAFTS.md) are ready for design review.
+- [Draft posts and cards](posts/DRAFTS.md) are available for design review.
 
 ## Sources
 
