@@ -100,11 +100,12 @@ def split_panel(rows):
         x = position(hour * 3600)
         parts.extend([line(x, axis_y, x, axis_y + 12), label(x, axis_y + 45, caption, 34, anchor="middle")])
     if pauses:
-        parts.append(label(64, 855, "Sampled pause boundaries · " + " · ".join(pauses), 32))
+        parts.extend([label(64, 850, "Ondo BNB oracle pause flag, sampled boundaries", 32),
+                      label(64, 891, " · ".join(pauses), 32)])
     if len(residuals) > 1:
         raise ValueError("Chart caption has space for one split residual")
     for residual in residuals:
-        parts.append(label(64, 902, residual, 32))
+        parts.append(label(64, 932, residual, 32))
     return parts
 
 
@@ -146,16 +147,17 @@ def svg(height, title, description, content):
 def split_headline(rows):
     if len(rows) != 7 or any(row["timing"]["ex_calendar_day_delta_et"] != 0 for row in rows):
         raise ValueError("Figure and split card require the seven ex-date split observations")
-    return f"All {len(rows)} sampled splits applied on ex-date"
+    return f"{len({row['event'] for row in rows})} stock splits", f"{len(rows)} deployments"
 
 
 def figure(rows, dividends):
-    title = split_headline(rows)
-    return svg(1560, title, "Split activation times and Costco dividend denominator sensitivity.", [
-        label(64, 104, "Tokenized stocks", 39),
+    events, deployments = split_headline(rows)
+    title = f"{events} across {deployments}"
+    return svg(1560, title, "All deployments adjusted on their ex-dates. The Costco panel compares two price scenarios.", [
+        label(64, 104, "All deployments adjusted on their ex-dates", 39),
         label(64, 183, title, 54, heading=True),
         *split_panel(rows),
-        line(64, 940, 1136, 940),
+        line(64, 957, 1136, 957),
         *cost_panel(dividends),
         line(64, 1463, 1136, 1463),
         label(64, 1517, "Issuer notices · Nasdaq closes · Public RPC · Nov 26, 2026", 34),
@@ -182,7 +184,7 @@ def effective_date(timing):
 
 
 def cards(splits, dividends):
-    split_headline(splits)
+    split_title = split_headline(splits)
     by_key = {row["target"]: row for row in dividends}
     coinbase = by_key["AAPL-2026-11-12-coinbase-base"]["timing"]
     spyx_row = by_key["SPY-2026-09-18-xstocks-eth"]
@@ -198,11 +200,12 @@ def cards(splits, dividends):
         raise ValueError("xStocks card requires equity dividend observations")
     yields = reference_yields(equities)
     matches = sum(abs(scenario(row, yields)["residual"][0]) <= XSTOCKS_MATCH_TOLERANCE_BPS for row in equities)
-    withholding = f"{1 - XSTOCKS_RETAINED:.0%}"
+    retained = f"{XSTOCKS_RETAINED:.0%}"
     return {
-        "split-day": card("Tokenized stocks · Nov 2026", (f"All {len(splits)} sampled", "splits applied"),
-                          "On their stock-market ex-dates",
-                          f"All {len(splits)} sampled tokenized-stock splits applied on their stock-market ex-dates."),
+        "split-day": card("Tokenized stocks · Nov 2026", split_title,
+                          f"All {len(splits)} adjusted on the ex-date",
+                          f"{split_title[0].capitalize()} across {split_title[1]}. "
+                          "Every deployment adjusted on its stock-market ex-date."),
         "coinbase-apple": card("Coinbase’s Apple token · Nov 2026", ("Dividend update", "on pay day"),
                                f"{coinbase_ex} Apple’s ex-date",
                                f"Coinbase’s Apple token updated on the {effective_date(coinbase)} pay date, "
@@ -211,11 +214,12 @@ def cards(splits, dividends):
                                f"{spy_pay} SPY paid · likely update",
                                f"The likely SPYx update arrived on {effective_date(spyx)}, "
                                f"{spy_ex} SPY’s ex-date and {spy_pay} SPY paid."),
-        "xstocks-dividends": card("xStocks equity dividend updates", (f"{matches} of {len(equities)} matched", "the scenario"),
-                                  f"Prior-close yield assuming {withholding} withholding",
+        "xstocks-dividends": card("xStocks equity dividend updates",
+                                  (f"{matches} of {len(equities)} matched", f"{retained} of yield"),
+                                  "Gross yield based on the prior close",
                                   f"{matches} of {len(equities)} sampled xStocks equity dividend updates came within "
-                                  f"{XSTOCKS_MATCH_TOLERANCE_BPS:f} basis points of the prior-close scenario "
-                                  f"assuming {withholding} withholding."),
+                                  f"{XSTOCKS_MATCH_TOLERANCE_BPS:f} basis points of {retained} of gross yield "
+                                  "using the prior close. Actual withholding is unknown."),
     }
 
 

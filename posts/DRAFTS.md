@@ -2,11 +2,11 @@
 
 Each draft has one card and matching alt text. The summary figure is for the report. Draft copy and visuals await Rahil’s review.
 
-## 1. Seven sampled splits
+## 1. Two splits across seven deployments
 
-> All seven tokenized-stock splits in the November sample adjusted on the same dates their underlying stocks began trading at split-adjusted prices.
+> Two November stock splits (SOXX 3:1 and SNDK 8:1) reached seven token deployments. All seven adjusted on the ex-date.
 
-![All 7 sampled tokenized-stock splits applied on their stock-market ex-dates.](cards/split-day.png)
+![2 stock splits across 7 deployments. Every deployment adjusted on its stock-market ex-date.](cards/split-day.png)
 
 [Split timings and evidence](https://github.com/RahilBhavan/tokenized-stock-corp-actions/blob/main/docs/RESULTS.md#splits)
 
@@ -28,8 +28,8 @@ Each draft has one card and matching alt text. The summary figure is for the rep
 
 ## 4. xStocks equity dividends
 
-> Four of six xStocks equity dividend updates matched the prior-close yield assuming 30% withholding within 0.00000001 basis points. February and November Apple differed. Actual withholding remains unknown.
+> Four of six xStocks equity dividend updates matched 70% of prior-close gross yield within 0.000000012 basis points. February and November Apple differed. Actual withholding remains unknown.
 
-![4 of 6 sampled xStocks equity dividend updates came within 0.00000001 basis points of the prior-close scenario assuming 30% withholding.](cards/xstocks-dividends.png)
+![4 of 6 sampled xStocks equity dividend updates came within 0.000000012 basis points of 70% of gross yield using the prior close. Actual withholding is unknown.](cards/xstocks-dividends.png)
 
-[All six xStocks scenario comparisons](https://github.com/RahilBhavan/tokenized-stock-corp-actions/blob/main/docs/RESULTS.md#dividend-denominator-sensitivity)
+[All six xStocks scenario comparisons](https://github.com/RahilBhavan/tokenized-stock-corp-actions/blob/main/docs/RESULTS.md#xstocks-equity-dividend-checks)

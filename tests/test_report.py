@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import audit
 import dividend_scenarios as dividends
 import render_summary as render
+import verify_results as verify
 
 NS = {"svg": "http://www.w3.org/2000/svg"}
 
@@ -53,13 +54,26 @@ class ReportTests(unittest.TestCase):
             "COST-2026-11-24": ("0.000000001", "-5.373276081"),
         }
         self.assertEqual({row["event"] for row in rows}, set(expected))
+        closes = dict(zip(expected, map(Decimal, ("278.12", "293.32", "313.33", "355.63", "508.29", "1097.91"))))
+        expected_matches = {"AAPL-2026-05-11", "AAPL-2026-08-10", "MSFT-2026-11-19", "COST-2026-11-24"}
+        rounding_bound = dividends.XSTOCKS_GROSS_YIELD_ROUNDING_BPS
+        tolerance = dividends.XSTOCKS_MATCH_TOLERANCE_BPS
         matches = 0
         for row in rows:
             with self.subTest(event=row["event"]):
+                key = row["event"]
                 prior, adjusted = dividends.scenario(row, self.yields)["residual"]
-                self.assertEqual((f"{prior:.9f}", f"{adjusted:.9f}"), expected[row["event"]])
+                self.assertEqual((f"{prior:.9f}", f"{adjusted:.9f}"), expected[key])
                 self.assertGreater(abs(adjusted), abs(prior))
-                matches += abs(prior) <= dividends.XSTOCKS_MATCH_TOLERANCE_BPS
+                gross = Decimal(dividends.public_event(key)["gross_usd"])
+                exact_prior = dividends.observed_bps(row) - dividends.XSTOCKS_RETAINED * dividends.BP * gross / closes[key]
+                self.assertLessEqual(abs(prior - exact_prior), rounding_bound)
+                if key in expected_matches:
+                    self.assertLess(abs(exact_prior), Decimal("0.000000005"))
+                    self.assertLess(abs(prior) + rounding_bound, tolerance)
+                else:
+                    self.assertGreater(abs(prior) - rounding_bound, tolerance)
+                matches += abs(prior) <= tolerance
         self.assertEqual(matches, 4)
 
     def test_reader_supplied_close_must_reproduce_yield(self):
@@ -70,6 +84,42 @@ class ReportTests(unittest.TestCase):
                            ("0", "finite and positive"), ("$100", "decimal USD close")):
             with self.subTest(usd=usd), self.assertRaisesRegex(ValueError, error):
                 dividends.check_close("test", event, usd, yields)
+
+    def test_earlier_apple_timing_and_evidence(self):
+        earlier = dividends.report_rows(dividends.APPLE_HISTORY)
+        expected = {
+            "AAPL-2026-02-09-ondo-bnb": ("2026-02-08T20:05:52-05:00", -1, -4, "6.55974049"),
+            "AAPL-2026-05-11-ondo-bnb": ("2026-05-10T20:05:50-04:00", -1, -4, "6.45611850"),
+            "AAPL-2026-08-10-ondo-bnb": ("2026-08-09T20:05:53-04:00", -1, -4, "6.03268996"),
+            "AAPL-2026-08-10-rhj-rh": ("2026-08-14T11:12:46-04:00", 4, 1, "5.66080061"),
+        }
+        self.assertEqual({row["target"] for row in earlier}, expected.keys())
+        for row in earlier:
+            key = row["target"]
+            with self.subTest(target=key):
+                event = dividends.public_event(row["event"])
+                target = event["targets"][key]
+                verify.check_row(row, event, target)
+                timing = row["timing"]
+                self.assertEqual((timing["effective_et"], timing["ex_calendar_day_delta_et"],
+                                  timing["pay_calendar_day_delta_et"], row["observed_bps"]), expected[key])
+                self.assertIn("Likely", row["attribution_or_error"])
+                with self.assertRaisesRegex(ValueError, "Dividend arithmetic mismatch"):
+                    verify.check_row(dict(row, gross_yield_bps="1.00000000"), event, target)
+
+        november_start = {row["product"]: row["selected_observation"]["before_wad"] for row in self.dividends
+                          if row["event"] == "AAPL-2026-11-12"}
+        for product in ("ondo", "robinhood"):
+            observations = [row["selected_observation"] for row in earlier if row["product"] == product]
+            next_values = [obs["before_wad"] for obs in observations[1:]] + [november_start[product]]
+            self.assertEqual([obs["after_wad"] for obs in observations], next_values)
+
+    def test_november_evening_range(self):
+        times = [row["timing"]["effective_et"][11:19] for row in self.dividends
+                 if row["ex_date_et"].startswith("2026-11") and row["product"] != "coinbase"]
+        self.assertEqual((min(times), max(times)), ("20:05:52", "21:13:20"))
+        for path in ("README.md", "docs/RESULTS.md"):
+            self.assertIn(f"between {min(times)} and {max(times)} ET", (audit.ROOT / path).read_text())
 
     def test_close_refetch_requires_exact_date_and_yield(self):
         mock_yields = {"COST-2026-11-24": Decimal("300")}
@@ -86,9 +136,12 @@ class ReportTests(unittest.TestCase):
     def test_report_marks_encode_pinned_values(self):
         chart = ElementTree.fromstring(render.figure(self.splits, self.dividends))
         text = [node.text for node in chart.findall("svg:text", NS)]
-        self.assertIn("All 7 sampled splits applied on ex-date", text)
+        self.assertIn("2 stock splits across 7 deployments", text)
+        self.assertIn("All deployments adjusted on their ex-dates", text)
+        self.assertEqual({row["event"] for row in self.splits}, {"SOXX-2026-11-05", "SNDK-2026-11-20"})
         self.assertIn("*SOXX Ondo BNB: 125 wei below 3:1.", text)
-        self.assertIn("Sampled pause boundaries · SOXX 17h 8m 9s · SNDK 15h 44m 25s", text)
+        self.assertIn("Ondo BNB oracle pause flag, sampled boundaries", text)
+        self.assertIn("SOXX 17h 8m 9s · SNDK 15h 44m 25s", text)
         points = chart.findall("svg:circle", NS)
         self.assertEqual(len(points), 10)
         positions = [float(point.attrib["cx"]) for point in points]
@@ -121,6 +174,10 @@ class ReportTests(unittest.TestCase):
         cards = render.cards(self.splits, self.dividends)
         drafts = (audit.ROOT / "posts/DRAFTS.md").read_text()
         self.assertEqual(set(cards), {"split-day", "coinbase-apple", "spyx-september", "xstocks-dividends"})
+        self.assertIn("2 stock splits</text>", cards["split-day"])
+        self.assertIn("7 deployments</text>", cards["split-day"])
+        self.assertIn("70% of yield</text>", cards["xstocks-dividends"])
+        self.assertIn("/blob/main/docs/RESULTS.md#xstocks-equity-dividend-checks", drafts)
         for name, source in cards.items():
             with self.subTest(card=name):
                 chart = ElementTree.fromstring(source)
@@ -145,15 +202,20 @@ class ReportTests(unittest.TestCase):
     def test_cards_use_their_own_product_observations(self):
         rows = deepcopy(self.dividends)
         by_key = {row["target"]: row for row in rows}
-        coinbase = by_key["AAPL-2026-11-12-coinbase-base"]["timing"]
-        coinbase.update(ex_calendar_day_delta_et=5, effective_et="2026-11-17T10:58:03-05:00")
+        coinbase_row = by_key["AAPL-2026-11-12-coinbase-base"]
+        coinbase_row["ex_date_et"] = "2026-11-11"
+        event = dict(dividends.public_event(coinbase_row["event"]), ex_date=coinbase_row["ex_date_et"])
+        target = event["targets"][coinbase_row["target"]]
+        observation = coinbase_row["selected_observation"]
+        coinbase_row["timing"] = audit.timing(event, target, observation)
         by_key["COST-2026-11-24-ondo-bnb"]["expected_bps"] = None
         cards = render.cards(self.splits, rows)
         self.assertIn("4 of 6 matched", cards["xstocks-dividends"])
-        self.assertIn("November 17 pay date, 5 days after the ex-date", cards["coinbase-apple"])
+        self.assertIn("November 16 pay date, 5 days after the ex-date", cards["coinbase-apple"])
         by_key["COST-2026-11-24-xstocks-eth"]["selected_observation"]["after_wad"] += 10**14
         self.assertIn("3 of 6 matched", render.cards(self.splits, rows)["xstocks-dividends"])
-        coinbase["pay_calendar_day_delta_et"] = 1
+        observation["effective_block_time"] = "2026-11-17T15:58:03Z"
+        coinbase_row["timing"] = audit.timing(event, target, observation)
         with self.assertRaisesRegex(ValueError, "pay-date update"):
             render.cards(self.splits, rows)
 

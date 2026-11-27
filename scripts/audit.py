@@ -102,15 +102,19 @@ def amount(event, target, before=None, after=None):
             deductions = target.get("deductions")
             gross = Decimal(event["gross_usd"])
             if deductions is not None:
-                net = gross * (1 - sum(Decimal(rate) for rate in deductions.values()))
+                retained = 1 - sum(Decimal(rate) for rate in deductions.values())
+                net = gross * retained
             price = target.get("price", event.get("price"))
-            if price is not None:
-                close = Decimal(price["usd"])
-                gross_yield = gross * 10000 / close
+            derived_yield = target.get("derived_gross_yield_bps")
+            if derived_yield is not None:
+                gross_yield = Decimal(derived_yield)
+            elif price is not None:
+                gross_yield = gross * 10000 / Decimal(price["usd"])
+            if gross_yield is not None:
                 if target.get("known_withholding"):
                     withholding_only = gross_yield * (1 - Decimal(target["known_withholding"]))
                 if net is not None:
-                    expected = net * 10000 / close
+                    expected = gross_yield * retained
                     basis = "stated-rate close comparator"
         return {
             "observed_bps": fmt(observed),
@@ -746,7 +750,14 @@ def main():
                         help="override the scan window for a targeted live capture")
     args = parser.parse_args()
     original_config = EVIDENCE / "events.json"
-    config = load(original_config if original_config.is_file() else PUBLIC_CONFIG)
+    config = load(PUBLIC_CONFIG)
+    if original_config.is_file():
+        # Keep the original replay inputs, including comparators, while exposing later public targets.
+        public_targets = {event["id"]: event["targets"] for event in config["events"]}
+        config = load(original_config)
+        for event in config["events"]:
+            for key, target in public_targets.get(event["id"], {}).items():
+                event["targets"].setdefault(key, target)
     if args.mode == "capture":
         if not args.snapshot:
             parser.error("capture requires --snapshot")

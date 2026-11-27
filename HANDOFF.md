@@ -1,25 +1,46 @@
 # Handoff
 
-Final independent score: **8/10** for [reviewed commit c114924](https://github.com/RahilBhavan/tokenized-stock-corp-actions/commit/c1149241b61626f003f964bd2e5d6a1b417d1fe5). The three rounds scored **6 → 8 → 8**. The loop stopped at the plateau and the three-round limit. Documentation and the post kit set the final score. [Scorecard](QUALITY.json) · [Independent findings](docs/QUALITY.md)
+The last independent score was **8/10** for [published commit c114924](https://github.com/RahilBhavan/tokenized-stock-corp-actions/commit/c1149241b61626f003f964bd2e5d6a1b417d1fe5). The 6 → 8 → 8 history and round-three findings apply to their reviewed commits. The reopened loop addresses the agent-owned findings here. [Scorecard](QUALITY.json) · [Independent findings](docs/QUALITY.md)
 
-Two underlying stock splits produced seven deployment observations. The first card can imply seven underlying splits. The scorecard also lists gaps in prior-art credit, historical Apple deployment coverage, timing precision, and tests of the matching tolerance. Review those findings before using the drafts.
+Two underlying stock splits produced seven deployment observations. The earlier Apple follow-up adds three Ondo BNB replayed transitions and one RHJ replayed transition with likely dividend attribution. The results give exact November clock bounds and identify the scope of the oracle pause flags. The source register credits the October 8 ledger's published 0.7× step and documents the additional archive evidence. [Results](docs/RESULTS.md) · [Ledger overlap](docs/SOURCES.md#prior-art)
 
 Rahil approved GitHub publication and MIT licensing for code. He retains the decision on figure and card design, whether to post, and when to run the December capture. The capture is manual. [Public repository](https://github.com/RahilBhavan/tokenized-stock-corp-actions)
 
 ## Reproduction
 
-Run the [public commands](README.md#run-it) in a clean export. The public verifier checks 46 rows, including 22 unique measured rows. The scenario tables recompute from published gross yields and exact onchain values. The reader-supplied close check independently reproduces the older Apple yields from [dated filings](docs/SOURCES.md#apple-close-corroboration). The optional Nasdaq refetch checks the exact dated source close and the optional RPC verifier checks a single measured deployment. Public endpoints may decline a request.
+Run the [public commands](README.md#run-it) in a clean export. The public verifier checks 50 rows, including 26 unique measured action-by-deployment observations across nine events. Both scenario tables recompute from derived yields and exact onchain values. The reader-supplied close check reproduces the older Apple yields from [dated filings](docs/SOURCES.md#apple-close-corroboration). The optional Nasdaq refetch checks the exact dated source close. The optional RPC verifier checks the pinned calls, headers and receipt of a measured deployment. Public endpoints may decline a request.
 
-The [source register](docs/SOURCES.md#fetch-and-replay) gives checksum-verified replay commands for authorized original captures. Those inputs are excluded from the public tree because source availability and redistribution rights vary. The sanitized publication root carries original analysis, reduced evidence, pins and hashes. Export only the public ref when working in a clone that still retains prior local objects. The [MIT License](LICENSE) covers project code and the fonts carry [OFL notices](assets/fonts/README.md).
+The [earlier Apple capture command](docs/SOURCES.md#earlier-apple-source-checks) reruns the four new discoveries and replays the saved snapshot. The [original input commands](docs/SOURCES.md#fetch-and-replay) verify original captures against their hashes and reproduce the four predecessor exports. Source captures stay outside the public tree. Export the public ref if your clone retains local historical objects. The [MIT License](LICENSE) covers code, and the fonts carry [OFL notices](assets/fonts/README.md).
 
-### Round-two implementation verification
+### Implementation verification
 
-- Ran `python3 -m unittest discover -s tests -v` on Python 3.14.8. The clean export reported 26 tests and nine original-capture skip entries, including skipped subtests and a test class. With authorized originals all 32 tests passed. `python3 scripts/verify_results.py` checked 46 public rows, and `python3 scripts/dividend_scenarios.py` and `python3 scripts/dividend_scenarios.py --xstocks` reproduced both Results tables.
-- Ran `python3 scripts/verify_results.py --live TARGET` for `AAPL-2026-02-09-xstocks-eth`, `AAPL-2026-05-11-xstocks-eth`, `AAPL-2026-08-10-xstocks-eth`, `AAPL-2026-11-12-xstocks-eth`, `MSFT-2026-11-19-xstocks-eth` and `COST-2026-11-24-xstocks-eth`. All six matched the pinned historical calls and headers.
-- Also matched the pinned live evidence for `SOXX-2026-11-05-ondo-bnb`, `SNDK-2026-11-20-ondo-bnb`, `SPY-2026-09-18-xstocks-eth` and `AAPL-2026-11-12-coinbase-base`. The Ondo checks cover the four sampled boundary blocks per asset.
-- Used `python3 scripts/dividend_scenarios.py --check-close KEY USD` with the three cited EDGAR inputs. The gross yields match at eight decimal places. Independent fraction arithmetic on all six before/after multipliers and the unrounded close inputs confirmed the 4-of-6 result. The February pay-date close widens the February residual under the 30% assumption.
-- Ran `python3 scripts/dividend_scenarios.py --live-close KEY` for all seven keys. Both November Apple inputs and the Microsoft and Costco prior closes matched. The three older Apple requests returned no usable close and exited 1. EDGAR corroborates the closes without establishing the original Nasdaq response bytes. Replay with authorized originals covers those bytes as saved.
-- The [original-input commands](docs/SOURCES.md#fetch-and-replay) validated all 30 capture files, reproduced five observability rows and matched all four audit exports byte for byte. The December capture and replay command below also matched byte for byte with `--as-of 2026-11-01T00:00:00Z` added to capture, producing 14 pending rows in a clean export.
+| Rubric dimension | Evidence |
+| --- | --- |
+| Answer | README and Results distinguish two underlying splits and seven deployments. The November evening range is tested at both endpoints. |
+| Evidence | The four earlier Apple discoveries reproduced with keyless RPC, and all public fields agree with the captured rows. Receipts and adjacent state establish the steps. Attribution for these four uses timing, size and continuity. |
+| Reproducibility | `python3 -m unittest discover -s tests -v` on Python 3.14.8 reported 28 tests with nine original-capture skip entries in a clean export and 34 tests with no skips with authorized originals. `python3 scripts/replay.py` reproduced the five observability rows. The original-input hashes and four byte-for-byte replays matched. |
+| Usefulness | The October 8 JSON file's three xStocks 0.7× rows, August Apple activation and rounded multipliers were checked directly. The later Solana AAPLon level corroborates the BNB post-August level. |
+| Completeness | The earlier Apple capture and replay matched byte for byte. The clean December command with `--as-of 2026-11-01T00:00:00Z` yielded 14 pending rows and byte-identical replay. A second clean capture with `--as-of 2026-11-26T19:59:00Z --target COST-2026-11-24-rhj-rh --target MSFT-2026-11-19-ondo-bnb` matched both published cutoff rows on all public fields. |
+| Documentation | `git diff --check` passed. The working documentation uses the independent scores only for the reviewed commits. The original scorecards and code license agree byte for byte with the public baseline. |
+| Post kit | All four direct Results links returned HTTP 200 and their headings exist on public `main`. The exact rendered assets, word counts and inspection are recorded below. |
+| Code | `python3 scripts/verify_results.py` checked 50 rows. `python3 scripts/dividend_scenarios.py` and `python3 scripts/dividend_scenarios.py --xstocks` reproduced both tables. Tests check the tolerance margin against unrounded closes and reject changed scenario inputs. |
+
+These additional public commands matched live state and price evidence.
+
+```bash
+(
+  set -e
+  for target in AAPL-2026-02-09-ondo-bnb AAPL-2026-05-11-ondo-bnb \
+    AAPL-2026-08-10-ondo-bnb AAPL-2026-08-10-rhj-rh AAPL-2026-08-10-xstocks-eth \
+    AAPL-2026-11-12-coinbase-base SOXX-2026-11-05-ondo-bnb SNDK-2026-11-20-ondo-bnb; do
+    python3 scripts/verify_results.py --live "$target"
+  done
+  python3 scripts/dividend_scenarios.py --check-close AAPL-2026-02-09 278.12
+  python3 scripts/dividend_scenarios.py --check-close AAPL-2026-05-11 293.32
+  python3 scripts/dividend_scenarios.py --check-close AAPL-2026-08-10 313.33
+  python3 scripts/dividend_scenarios.py --live-close COST-2026-11-24
+)
+```
 
 ## Visuals
 
@@ -36,17 +57,17 @@ The report figure is `docs/summary.png`. The four exact PNGs, standalone copy, a
 )
 ```
 
-All five PNGs matched the clean rerender byte for byte. The SVG tests inspect boundary captions, plotted positions, axes, contrast, data-derived alt text, product isolation and the 20-word cap. The cards contain 15–17 visible words and each draft link resolves to its specific Results heading. The exports use the Proofline 1.0.0 palette and were inspected at their native dimensions and at 342 px feed width.
+All five PNGs matched the clean rerender byte for byte. The SVG tests inspect boundary captions, plotted positions, axes, contrast, data-derived alt text, product isolation and the 20-word cap. The cards contain 16, 16, 17 and 18 visible words in draft order. The exports use the Proofline 1.0.0 palette and were inspected at their native dimensions and at 342 px feed width.
 
 Exact PNG SHA-256 digests
 
 | File | SHA-256 |
 | --- | --- |
-| `docs/summary.png` | `6b660b790f182a36a2ca03dc6887ee323f04af24ef2a5b99923a7f55ea01cfc2` |
-| `posts/cards/split-day.png` | `2317e1b30b870fe0ca39249ece4c93520f80a4b451aca4cdf2f3b638de67c81e` |
+| `docs/summary.png` | `379a62679b3c9160c5e999cf26ee2adb3e1af9fde0bc4268cdbf49a7a6835899` |
+| `posts/cards/split-day.png` | `634c4f651ed56f38abb6dd6046ca07ae2707666abf4d78dca8026b49baff3be3` |
 | `posts/cards/coinbase-apple.png` | `d3c026229c64203893e8ec4063b00a99e1600a9161904e52a81b4841adc57053` |
 | `posts/cards/spyx-september.png` | `1dd0742f3dad0012fed3eaef8dd44f7161c3808fc0113884b2a1551c59c80152` |
-| `posts/cards/xstocks-dividends.png` | `d5ea282b29eb38a967c5788badb430e55b8aab9cc7bfa20fb70096c5f6e3d0c4` |
+| `posts/cards/xstocks-dividends.png` | `2b4a53ee5ace8f93fe064e2bf8a0fde115510eb5e0adce86cbc9f627c7b8952d` |
 
 Rahil’s visual review and posting decisions remain pending.
 

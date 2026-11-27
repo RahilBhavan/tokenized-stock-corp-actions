@@ -2,21 +2,22 @@
 
 This independent audit asks when sampled 2026 stock splits and dividends changed token multipliers on xStocks, Ondo Global Markets, Coinbase B20 and Robinhood Jersey, and how closely those changes matched the underlying actions.
 
-**Splits.** All seven sampled adjustments applied on their New York ex-dates at the declared ratios to economic precision. SOXXon was 125 wei below exactly 3×, a relative shortfall of about 4.16 × 10⁻¹⁷. [Split results](docs/RESULTS.md#splits)
+**Splits.** Two underlying splits (SOXX 3:1 and SNDK 8:1) reached seven token deployments. All seven deployments adjusted on their New York ex-dates at the declared ratios to economic precision. SOXXon was 125 wei below exactly 3×, a relative shortfall of about 4.16 × 10⁻¹⁷. [Split results](docs/RESULTS.md#splits)
 
-**Dividends.** The sampled November xStocks, Ondo and Robinhood Jersey updates landed around 20:06–21:14 ET on the evening before ex-date, at the start of the overnight session that trades as the ex-date. Coinbase Apple updated on pay day, four days after ex-date. SPYx’s likely September update arrived 43 days after ex-date and one day after SPY paid. Four of six xStocks equity dividend updates matched the prior-close scenario assuming 30% withholding within 0.00000001 bps. February Apple (−0.30191 bps) and November Apple (+0.00102 bps) were the exceptions. Actual withholding remains unknown. [Dates and timing rules](docs/RESULTS.md#dividends) · [Denominator sensitivity](docs/RESULTS.md#dividend-denominator-sensitivity)
+**Dividends.** The sampled November xStocks, Ondo and Robinhood Jersey updates landed between 20:05:52 and 21:13:20 ET on the evening before ex-date, at the start of the overnight session that trades as the ex-date. Coinbase Apple updated on pay day, four days after ex-date. SPYx’s likely September update arrived 43 days after ex-date and one day after SPY paid. Four of six xStocks equity dividend updates matched 70% of prior-close gross yield within 0.000000012 bps. February Apple (−0.30191 bps) and November Apple (+0.00102 bps) were the exceptions. Actual withholding remains unknown. [Dates and timing rules](docs/RESULTS.md#dividends) · [Denominator sensitivity](docs/RESULTS.md#dividend-denominator-sensitivity)
 
-![Report figure showing all seven split times relative to the regular open and Costco’s observed Ondo adjustment between the two denominator scenarios.](docs/summary.png)
+![Report figure showing the timing of two stock splits across seven deployments relative to the regular open and Costco’s observed Ondo adjustment between the two denominator scenarios.](docs/summary.png)
 
 ## Findings
 
-- Ondo’s sampled BNB oracle pause boundaries span 17h 08m for SOXXon and 15h 44m for SNDKon, both across the 09:30 ET regular-session open. [Pause evidence](docs/RESULTS.md#ondo-bnb-oracle-pauses)
-- Ondo Apple and Microsoft were within 0.13 bps of the 30%-withheld prior-close scenario. Its Costco update was 3.94 bps above that scenario and 1.44 bps below the ex-adjusted scenario. [Scenario table](docs/RESULTS.md#dividend-denominator-sensitivity)
-- The November 26, 2026 cutoff covered 16 historical deployment observations across seven events, plus six November follow-up observations. The follow-up also held one open and seven pending rows. [Report](docs/RESULTS.md) · [Follow-up rows](evidence/repair/december-cutoff.ndjson)
+- Ondo’s BNB oracle pause flag spans 17h 08m 09s for SOXXon and 15h 44m 25s for SNDKon between the sampled boundaries, both across the 09:30 ET regular-session open. [Pause evidence](docs/RESULTS.md#ondo-bnb-oracle-pauses)
+- All four sampled Ondo Apple updates and November Microsoft were within 0.13 bps of the 30%-withheld prior-close scenario. Its Costco update was 3.94 bps above that scenario and 1.44 bps below the ex-adjusted scenario. [Scenario table](docs/RESULTS.md#dividend-denominator-sensitivity)
+- A likely August RHJ Apple dividend update landed one day after payment. The November RHJ Apple update landed five calendar days before payment. The sampled RHJ deployment was unavailable for February and May. [Earlier Apple evidence](docs/RESULTS.md#earlier-apple-dividends)
+- The November 26, 2026 cutoff covered 20 historical deployment observations across seven events, plus six November follow-up observations. The follow-up also held one open and seven pending rows. [Report](docs/RESULTS.md) · [Follow-up rows](evidence/repair/december-cutoff.ndjson)
 
 ## Prior art
 
-RWA.xyz compares Robinhood’s design with other token models and tracks market size. Chainlink gives split and feed-staleness guidance. DeGate compares dividend mechanisms, Kraken explains xStocks account treatment, and Ondo publishes current halt status. Stork and ClearTrace measure multiplier behavior. A public actions ledger also compares issuer updates with underlying event timing. This audit adds adjacent-block state checks against dated events across four product lines, signed split residuals in integer arithmetic, and dividend comparisons under two reference-price conventions. [Search scope and sources](docs/SOURCES.md#prior-art)
+The October 8 US Tech Automations ledger already reported xStocks steps of about 0.7× gross yield, including the August Apple issuer transition, with verdicts against the ex-date regular open. This audit confirms four of six equity updates at eight-decimal bps precision and identifies the February and November Apple exceptions. It adds before-and-after Ondo BNB archive values, including the August Apple event, a likely August RHJ Apple update and measured November RHJ and Coinbase rows. The ledger's public sample reports Coinbase and Robinhood as unknown. Product-specific timing references, exact split integer residuals and dividend denominator sensitivity show how to interpret those measurements. [Verified overlap and contribution](docs/SOURCES.md#prior-art)
 
 ## How it works
 
@@ -49,7 +50,7 @@ python3 scripts/dividend_scenarios.py --live-close COST-2026-11-24
 
 A clean checkout includes the derived yields and exact request pins. Dated SEC filings corroborate the February, May and August Apple close inputs. [Recompute those yields from the filings](docs/SOURCES.md#apple-close-corroboration)
 
-Exact historical replay with all issuer and price inputs requires authorized access to the original captures. [Original capture replay](docs/SOURCES.md#fetch-and-replay)
+The four earlier Apple follow-up rows can be captured and replayed with public endpoints and the derived yields. Exact replay of the original exports requires authorized access to the original captures. [Earlier Apple capture and replay](docs/SOURCES.md#earlier-apple-source-checks) · [Original capture replay](docs/SOURCES.md#fetch-and-replay)
 
 For PNGs, use `rsvg-convert` with Fontconfig and the bundled OFL fonts. [PNG reproduction and verification](HANDOFF.md#visuals)
 
@@ -71,7 +72,7 @@ See the [dated queue and full rerun command](HANDOFF.md#december-manual-rerun). 
 - [Method](docs/METHOD.md) lists contract surfaces and measurement rules.
 - [Sources](docs/SOURCES.md) records provenance, capture hashes and access.
 - [Decisions](docs/DECISIONS.md) records design choices and the independent review history.
-- [Quality review](docs/QUALITY.md) records the final 8/10 score and remaining findings.
+- [Quality review](docs/QUALITY.md) records the independent round-three findings at the reviewed commit.
 - [Draft posts and cards](posts/DRAFTS.md) are available for design review.
 
 ## Sources

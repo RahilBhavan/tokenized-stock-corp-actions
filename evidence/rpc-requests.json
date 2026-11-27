@@ -1930,5 +1930,384 @@
         }
       }
     }
+  },
+  "AAPL-2026-02-09-ondo-bnb": {
+    "sample": {
+      "shape": "ondo",
+      "event_topic": "0xacf4cb25f16a3eeea932371aa43e3d44041d4f249c3287ffdb738ad9b7a79d8b",
+      "event_words": [
+        0,
+        1,
+        null
+      ],
+      "word_count": 2,
+      "id": "change0",
+      "event": "change0.receipt",
+      "receipt_log": 0,
+      "asset_topic": "0x000000000000000000000000390a684ef9cade28a7ad0dfa61ab1eb3842618c4"
+    },
+    "requests": {
+      "change0.after": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+              "data": "0x0a562827000000000000000000000000390a684ef9cade28a7ad0dfa61ab1eb3842618c4"
+            },
+            "0x4c684ce"
+          ]
+        }
+      },
+      "change0.before": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+              "data": "0x0a562827000000000000000000000000390a684ef9cade28a7ad0dfa61ab1eb3842618c4"
+            },
+            "0x4c684cd"
+          ]
+        }
+      },
+      "change0.effective-block": {
+        "url": "https://bsc-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x4c684ce",
+            false
+          ]
+        }
+      },
+      "change0.log-block": {
+        "url": "https://bsc-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x4c684ce",
+            false
+          ]
+        }
+      },
+      "change0.previous-block": {
+        "url": "https://bsc-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x4c684cd",
+            false
+          ]
+        }
+      },
+      "change0.receipt": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getTransactionReceipt",
+          "params": [
+            "0x63f2ef1c098ad8c59529d885f3f5ae72bd6bd33672c5695b3b66c94282e09f61"
+          ]
+        }
+      }
+    }
+  },
+  "AAPL-2026-05-11-ondo-bnb": {
+    "sample": {
+      "shape": "ondo",
+      "event_topic": "0xacf4cb25f16a3eeea932371aa43e3d44041d4f249c3287ffdb738ad9b7a79d8b",
+      "event_words": [
+        0,
+        1,
+        null
+      ],
+      "word_count": 2,
+      "id": "change0",
+      "event": "change0.receipt",
+      "receipt_log": 0,
+      "asset_topic": "0x000000000000000000000000390a684ef9cade28a7ad0dfa61ab1eb3842618c4"
+    },
+    "requests": {
+      "change0.after": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+              "data": "0x0a562827000000000000000000000000390a684ef9cade28a7ad0dfa61ab1eb3842618c4"
+            },
+            "0x5d0b786"
+          ]
+        }
+      },
+      "change0.before": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+              "data": "0x0a562827000000000000000000000000390a684ef9cade28a7ad0dfa61ab1eb3842618c4"
+            },
+            "0x5d0b785"
+          ]
+        }
+      },
+      "change0.effective-block": {
+        "url": "https://bsc-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x5d0b786",
+            false
+          ]
+        }
+      },
+      "change0.log-block": {
+        "url": "https://bsc-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x5d0b786",
+            false
+          ]
+        }
+      },
+      "change0.previous-block": {
+        "url": "https://bsc-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x5d0b785",
+            false
+          ]
+        }
+      },
+      "change0.receipt": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getTransactionReceipt",
+          "params": [
+            "0xb988effac1ffa4dbd077f06d1bca74e17109672b385294be2ac5a55216b9307f"
+          ]
+        }
+      }
+    }
+  },
+  "AAPL-2026-08-10-ondo-bnb": {
+    "sample": {
+      "shape": "ondo",
+      "event_topic": "0xacf4cb25f16a3eeea932371aa43e3d44041d4f249c3287ffdb738ad9b7a79d8b",
+      "event_words": [
+        0,
+        1,
+        null
+      ],
+      "word_count": 2,
+      "id": "change0",
+      "event": "change0.receipt",
+      "receipt_log": 0,
+      "asset_topic": "0x000000000000000000000000390a684ef9cade28a7ad0dfa61ab1eb3842618c4"
+    },
+    "requests": {
+      "change0.after": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+              "data": "0x0a562827000000000000000000000000390a684ef9cade28a7ad0dfa61ab1eb3842618c4"
+            },
+            "0x6db1810"
+          ]
+        }
+      },
+      "change0.before": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+              "data": "0x0a562827000000000000000000000000390a684ef9cade28a7ad0dfa61ab1eb3842618c4"
+            },
+            "0x6db180f"
+          ]
+        }
+      },
+      "change0.effective-block": {
+        "url": "https://bsc-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x6db1810",
+            false
+          ]
+        }
+      },
+      "change0.log-block": {
+        "url": "https://bsc-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x6db1810",
+            false
+          ]
+        }
+      },
+      "change0.previous-block": {
+        "url": "https://bsc-rpc.publicnode.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x6db180f",
+            false
+          ]
+        }
+      },
+      "change0.receipt": {
+        "url": "https://56.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getTransactionReceipt",
+          "params": [
+            "0x6f4d2e6b788a3f5ee9a2de9a79260d8580ebcb6e8c0315cd73b8ffd6eb106c25"
+          ]
+        }
+      }
+    }
+  },
+  "AAPL-2026-08-10-rhj-rh": {
+    "sample": {
+      "shape": "single",
+      "event_topic": "0x2205df4534432b2f60654a3fdb48737ffdaf3e9edb1a498bd985bc026b15b055",
+      "event_words": [
+        0,
+        1,
+        2
+      ],
+      "word_count": 3,
+      "id": "change0",
+      "event": "change0.receipt",
+      "receipt_log": 0
+    },
+    "requests": {
+      "change0.after": {
+        "url": "https://robinhood.rpc.pinax.network",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xaF3D76f1834A1d425780943C99Ea8A608f8a93f9",
+              "data": "0xa60bf13d"
+            },
+            "0x22aac9c"
+          ]
+        }
+      },
+      "change0.before": {
+        "url": "https://robinhood.rpc.pinax.network",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xaF3D76f1834A1d425780943C99Ea8A608f8a93f9",
+              "data": "0xa60bf13d"
+            },
+            "0x22aac9b"
+          ]
+        }
+      },
+      "change0.effective-block": {
+        "url": "https://rpc.mainnet.chain.robinhood.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x22aac9c",
+            false
+          ]
+        }
+      },
+      "change0.log-block": {
+        "url": "https://rpc.mainnet.chain.robinhood.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x22a9600",
+            false
+          ]
+        }
+      },
+      "change0.previous-block": {
+        "url": "https://rpc.mainnet.chain.robinhood.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x22aac9b",
+            false
+          ]
+        }
+      },
+      "change0.receipt": {
+        "url": "https://rpc.mainnet.chain.robinhood.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getTransactionReceipt",
+          "params": [
+            "0x6d72ca599d812b9eb483fa82ba204e6d079e981b675669c9b659b7fac8adff35"
+          ]
+        }
+      }
+    }
   }
 }

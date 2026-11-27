@@ -121,10 +121,48 @@ Search and source checks ran November 27, 2026 UTC. The search sampled public we
 | [Kraken xStocks support](https://support.kraken.com/gb/articles/corporate-actions-xstocks-kraken-app) and [xStocks multiplier guide](https://docs.xstocks.fi/developers/multipliers.md) | Customer-facing balance treatment and issuer-supplied mechanics and activation history. |
 | [Ondo Stocks Status](https://status.ondo.finance/market) and [Ondo Stocks](https://ondo.finance/ondo-stocks) | Issuer status and upcoming actions, including issuer-disclosed mint and redemption halts. The live status page is a point-in-time source. |
 | [Stork, corporate actions and backing](https://www.stork.network/research/tokenized-stocks-corporate-actions-dividends-splits) and [ClearTrace, effective multipliers](https://cleartracedata.com/research/tokenized-equity-multiplier) | Multiplier examples and cross-platform effects on holdings, plus an empirical Solana check of stale versus effective multiplier fields. |
-| [US Tech Automations, stock actions ledger](https://ustechautomations.com/feeds/actions-ledger) | The public example compares issuer or chain changes with the underlying ex-date open and gross yield. Only the public example was inspected. |
+| [US Tech Automations, stock actions ledger](https://ustechautomations.com/feeds/actions-ledger) and [Oct 8 public file](https://ustechautomations.com/feeds/actions-ledger/sample.json) | The file's `read_date` is October 8, 2026. The NVDAx, GOOGLx and AAPLx rows report a step of 0.7× gross yield and use the ex-date regular open to judge timing. Only the public sample was inspected. |
 | [Robinhood Stock Token API](https://docs.robinhood.com/chain/stock-token-apis/#corporate-actions), [QuickNode corporate action index](https://www.quicknode.com/docs/robinhood/stock-token-api/qn_getCorporateActions) and [robin.bot actions](https://robin.bot/actions) | RHJ action records, applied and scheduled multipliers, and, in QuickNode's schema, event block numbers and transactions. An emitted schedule can precede the first changed state. |
 
-The reviewed materials overlap on mechanisms, block references or timing comparisons. In the reviewed public material, this study's combination is distinct: issuer and exchange dates joined to the first effective block and preceding state across four product lines, integer cross-product residuals against declared split ratios, and signed dividend residuals under two price conventions. The approach shows when an alert can distinguish delayed application from a difference caused by the assumed price denominator.
+**August Apple overlap, verified from the October 8 file.** The ledger's AAPLx row uses issuer history with `network=Solana`. It gives the August 10 ex-date, August 7 close of $313.33, August 8 00:30:00 UTC activation and multiplier 1.0026642076 → 1.0032690125. Rounding this audit's Ethereum AAPLx values to ten decimals gives the same pair, and the issuer activation agrees. Ethereum's first changed block is 11 seconds later. This is corroboration of the same issuer action across sources and deployments. The step ratio is already in the ledger. The eight-decimal bps confirmation across six xStocks observations adds four close matches and two exceptions, February and November Apple. [Ethereum observation](../evidence/slice2/historical-results.ndjson) · [Six xStocks checks](RESULTS.md#xstocks-equity-dividend-checks)
+
+**What the archive adds.** The ledger's August AAPLon row uses a Solana mint reading and says the previous multiplier is unavailable. Its September 18 value, 1.0033760737, agrees to ten decimals with the post-August BNB value. The August 10 BNB receipt and before/after state supply the earlier BNB timestamp and the 6.03269 bps step. The Solana reading corroborates the level only. The file lists August Coinbase and Robinhood as unknown. This audit adds a likely August RHJ transition and measures RHJ and Coinbase in the later November Apple event. The August Coinbase probes below have limited coverage. Across sampled events the audit adds product-specific timing references, exact split integer residuals and dividend denominator sensitivity. [Earlier Apple evidence](RESULTS.md#earlier-apple-dividends) · [Timing references](RESULTS.md#what-the-timing-references-establish)
+
+## Earlier Apple source checks
+
+Verified November 27, 2026 UTC. Apple IR establishes the cash amounts, record dates and payment dates. Use the pinned Nasdaq history for the ex-dates and dated EDGAR filings for the prior-close inputs. [February release](https://www.apple.com/newsroom/2026/01/apple-reports-first-quarter-results/) · [May release](https://www.apple.com/newsroom/2026/04/apple-reports-second-quarter-results/) · [August release](https://www.apple.com/newsroom/2026/07/apple-reports-third-quarter-results/) · [Source inventory](#original-evidence-inventory) · [Close corroboration](#apple-close-corroboration)
+
+- **Ondo BNB.** For the pinned AAPLon oracle key, the February 5 probe at block 79,342,341 returned `0x470cbf47` (`AssetNotFound()`). The linked February 8 evening blocks show the key registered and changing. Bookend calls around May and August and the pre-November value agree with the selected transitions. Each 19:50–20:10 ET search used both update topics and the indexed Apple address. The selected receipts emit `SValueUpdated` with exact before/after values and carry no dividend identifier. [Current issuer timing reference](https://docs.ondo.finance/ondo-stocks/corporate-actions.md) · [Public pins](../evidence/rpc-requests.json)
+- **Robinhood Jersey.** The Q3 Form 10-Q dates the RHJ product's introduction to July 2026. Robinhood Chain block 1 is April 30 at 16:52:11 UTC, after the February cash event. Pinax `eth_getCode` for the issuer-listed RHJ Apple address returned `0x` at blocks 118 (May 7 at 08:22:15 UTC) and 3,031 (May 18 at 00:02:44 UTC, after the May payment window), with bytecode at 28,900,533 (August 6 at 00:00:00 UTC). The corresponding UI multiplier was 1.0 on August 6 and 1.000566080061092436 at 38,389,274 (August 17 at 00:00:00 UTC) and 109,623,865 (November 9 at 00:00:00 UTC). The issuer action endpoint returned 50 rows with process dates October 29–December 24 on this check. Its Apple cash row refers to November. The public API schema documents no historical selector for this route. August attribution relies on the one address- and topic-scoped schedule in blocks 31,415,986–37,672,001, the adjacent state, the payment date and the size of the step. [Q3 Form 10-Q on EDGAR](https://www.sec.gov/Archives/edgar/data/1783879/000178387926000167/hood-20260930.htm) · [RHJ assets](https://api.robinhood.com/rhj/assets) · [Issuer actions](https://api.robinhood.com/rhj/corporate-actions) · [API schema](https://docs.robinhood.com/chain/stock-token-apis/#corporate-actions)
+- **Coinbase Base control.** At the issuer-listed AAPLc address, public thirdweb served August 8 and 17 archive calls at blocks 49,678,927 and 50,067,727. `uiMultiplier()` reverted and the legacy `multiplier()` returned 1.0 on both sides. Base PublicNode returned HTTP 403 on the archive probe. These bookends give no August change to attribute and leave intermediate behavior unverified. [AAPLc metadata](https://api.coinbase.com/v1/tokenized-stocks/metadata/AAPLc)
+
+To recheck the February exclusion on Robinhood Chain, request block `0x1` with `eth_getBlockByNumber` from its [public RPC](https://rpc.mainnet.chain.robinhood.com). Recheck the May through August code controls directly with Pinax.
+
+```bash
+for block in 0x76 0xbd7 0x1b8fcb5; do
+  curl -fsS https://robinhood.rpc.pinax.network -H 'Content-Type: application/json' \
+    --data '{"jsonrpc":"2.0","id":1,"method":"eth_getCode","params":["0xaF3D76f1834A1d425780943C99Ea8A608f8a93f9","'"$block"'"]}' |
+    jq -er '.result | if . == "0x" then "no bytecode" elif type == "string" and startswith("0x") then "bytecode present" else error("missing bytecode response") end'
+done
+```
+
+To reacquire the four earlier Apple observations and replay the captured snapshot, run from the repository root with a new output directory. For a single pinned archive check, use `python3 scripts/verify_results.py --live AAPL-2026-08-10-ondo-bnb` or swap in another target below.
+
+```bash
+(
+  set -euo pipefail
+  mkdir -p data
+  run_dir="$(mktemp -d data/apple-followup-XXXXXXXX)"
+  python3 scripts/audit.py capture --as-of 2026-11-26T19:59:00Z \
+    --target AAPL-2026-02-09-ondo-bnb --target AAPL-2026-05-11-ondo-bnb \
+    --target AAPL-2026-08-10-ondo-bnb --target AAPL-2026-08-10-rhj-rh \
+    --snapshot "$run_dir/snapshot.json" > "$run_dir/capture.ndjson"
+  python3 scripts/audit.py replay --snapshot "$run_dir/snapshot.json" > "$run_dir/replay.ndjson"
+  cmp "$run_dir/capture.ndjson" "$run_dir/replay.ndjson"
+)
+```
+
+The November 27 source capture hashes are `0db8784675016c3a0b5551558a7bb1314d59b38d86726826ec76bd22be859a4a` for the ledger JSON sample, `073aa56ca09656f6a190a624e37c9f0d1a027113ea3f023c09e5dcb8fd4f06e6` for the RHJ action response, and `e0c03031a43f36b254937c37797714691ea0f155be2af42876e3473f0ef06aa9` for the four-target chain snapshot. The response bytes stay outside Git. The clean export carries request pins and original measurements. Fresh provider envelopes and rolling catalogs may differ.
 
 ## Read endpoints and failures
 
@@ -271,7 +309,7 @@ These digests identify additional versions present in the prior local Git object
 
 ## Fetch and replay
 
-A clean checkout ships a capture plan, independently checkable calculations and exact RPC requests for the 22 measured deployment rows. Run `python3 scripts/verify_results.py` to check multiplier arithmetic, split exactness and timing from those outputs. Use `--live TARGET` to re-read that row's historical calls and headers, and its receipt or pause boundary where available. It saves a matched fresh response under ignored `data/fresh/`. This live check covers the chain evidence only. Run `python3 scripts/dividend_scenarios.py` to regenerate the derived sensitivity table. Add `--live-close COST-2026-11-24` to refetch an exact close and compare its derived gross yield. Other valid keys are listed by `--help`. Use [dated EDGAR corroboration](#apple-close-corroboration) to recheck the three older Apple yields when the live endpoint lacks the target date. Check issuer evidence separately against the dated citations. Exact historical state may be unavailable on public endpoints.
+A clean checkout ships a capture plan, independently checkable calculations and exact RPC requests for the 26 measured deployment rows. Run `python3 scripts/verify_results.py` to check multiplier arithmetic, split exactness and timing from those outputs. Use `--live TARGET` to re-read that row's historical calls and headers, and its receipt or pause boundary where available. It saves a matched fresh response under ignored `data/fresh/`. This live check covers the chain evidence only. Run `python3 scripts/dividend_scenarios.py` to regenerate the derived sensitivity table. Add `--live-close COST-2026-11-24` to refetch an exact close and compare its derived gross yield. Other valid keys are listed by `--help`. Use [dated EDGAR corroboration](#apple-close-corroboration) to recheck the three older Apple yields when the live endpoint lacks the target date. Check issuer evidence separately against the dated citations. Exact historical state may be unavailable on public endpoints.
 
 Where provider terms allow direct downloading, fetch one cited source into ignored storage. For example, the pinned Ondo registry can be requested by commit and compared with its recorded digest:
 

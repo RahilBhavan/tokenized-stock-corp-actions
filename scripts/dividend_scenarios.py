@@ -10,6 +10,7 @@ import audit
 
 EVIDENCE = audit.ROOT / "evidence"
 HISTORICAL = EVIDENCE / "slice2/historical-results.ndjson"
+APPLE_HISTORY = EVIDENCE / "apple-followup/results.ndjson"
 CUTOFF = EVIDENCE / "repair/december-cutoff.ndjson"
 SPY = "SPY-2026-09-18"
 APPLE_PAY = "AAPL-2026-11-12-pay"
@@ -23,8 +24,9 @@ CLOSE_DATES = {
     APPLE_PAY: "2026-11-16",
 }
 BP = Decimal(10000)
-XSTOCKS_MATCH_TOLERANCE_BPS = Decimal("0.00000001")
 XSTOCKS_RETAINED = Decimal("0.70")
+XSTOCKS_GROSS_YIELD_ROUNDING_BPS = XSTOCKS_RETAINED * Decimal("0.000000005")
+XSTOCKS_MATCH_TOLERANCE_BPS = Decimal("0.000000012")
 
 
 def report_rows(path):
@@ -33,7 +35,7 @@ def report_rows(path):
 
 def observed_dividends():
     return [
-        row for path in (HISTORICAL, CUTOFF) for row in report_rows(path)
+        row for path in (HISTORICAL, APPLE_HISTORY, CUTOFF) for row in report_rows(path)
         if row["kind"] == "dividend" and row["status"] == "measured"
     ]
 
@@ -87,7 +89,7 @@ def scenario_table(rows):
         "| --- | ---: | ---: | ---: |",
     ]
     deployments = {"coinbase": "Coinbase", "ondo": "Ondo", "robinhood": "RHJ", "xstocks": "xStocks"}
-    for row in rows:
+    for row in sorted(rows, key=lambda row: row["ex_date_et"]):
         name = f'{row["ex_date_et"][5:]} {row["symbol"]} {deployments[row["product"]]}'
         values = scenario(row, yields)
         cells = ["—"] * 3 if values is None else [

@@ -1,14 +1,14 @@
 # Results
 
-- All seven sampled splits applied on their New York ex-dates at the declared ratios to economic precision. Six were exact and SOXXon was 125 wei below 3×.
+- Two underlying splits (SOXX 3:1 and SNDK 8:1) reached seven token deployments. All seven deployments adjusted on their New York ex-dates at the declared ratios to economic precision. Six deployment adjustments were exact, and SOXXon was 125 wei below 3×.
 - The sampled Ondo BNB oracle pause boundaries spanned 17h 08m 09s for SOXXon and 15h 44m 25s for SNDKon, both across the regular-session open.
-- In November, sampled xStocks, Ondo and Robinhood Jersey dividends applied around 20:06–21:14 ET on the evening before ex-date, at the start of the overnight session that trades as the ex-date. Coinbase Apple applied on pay day, four calendar days after ex-date.
+- In November, sampled xStocks, Ondo and Robinhood Jersey dividends applied between 20:05:52 and 21:13:20 ET on the evening before ex-date, at the start of the overnight session that trades as the ex-date. Coinbase Apple applied on pay day, four calendar days after ex-date.
 - SPYx’s likely September dividend update landed 43 calendar days after ex-date and one day after payment.
-- Four of six sampled xStocks equity dividend updates matched a prior-close scenario assuming 30% withholding within 0.00000001 bps. November Apple was 0.00102 bps above it and February Apple was 0.30191 bps below it. Ondo Apple and Microsoft were within 0.13 bps of that scenario. Ondo Costco fell between the two price conventions.
+- Four of six sampled xStocks equity dividend updates matched a prior-close scenario assuming 30% withholding within 0.000000012 bps. November Apple was 0.00102 bps above it and February Apple was 0.30191 bps below it. All four sampled Ondo Apple updates and November Microsoft were within 0.13 bps of that scenario. Ondo Costco fell between the two price conventions.
 
-The November 26, 2026 19:59 UTC cutoff includes 16 historical observations across seven events and six further November observations across MSFT and COST. [Historical rows](../evidence/slice2/historical-results.ndjson) · [Follow-up rows](../evidence/repair/december-cutoff.ndjson)
+The November 26, 2026 19:59 UTC cutoff includes 20 historical deployment observations across seven events and six further November observations across MSFT and COST. The four earlier Apple additions are three Ondo BNB rows and one RHJ row with likely dividend attribution. [Baseline rows](../evidence/slice2/historical-results.ndjson) · [Earlier Apple rows](../evidence/apple-followup/results.ndjson) · [Follow-up rows](../evidence/repair/december-cutoff.ndjson)
 
-![Report figure. All seven sampled splits applied on their ex-dates. Two Ondo BNB splits applied after the regular open. For Costco, the Ondo change was 195.21 bps, between the 191.27 bps prior-close and 196.65 bps ex-adjusted scenarios.](summary.png)
+![Report figure. Two underlying stock splits reached seven deployments, all on their ex-dates. Both Ondo BNB split adjustments applied after the regular open. For Costco, the Ondo change was 195.21 bps, between the 191.27 bps prior-close and 196.65 bps ex-adjusted scenarios.](summary.png)
 
 ## Observability test
 
@@ -56,7 +56,7 @@ The keyless test establishes public historical observability on the sampled surf
 
 ## Splits
 
-All seven first changed blocks fall on the ex-date in New York. The 09:30 ET anchor is the regular-session open. Listed underlyings may trade in earlier sessions. [Nasdaq sessions](https://listingcenter.nasdaq.com/rulebook/nasdaq/rules/Nasdaq%20Equity%201)
+For SOXX and SNDK all seven deployment changes fall on the ex-date in New York. The 09:30 ET anchor is the regular-session open. Listed underlyings may trade in earlier sessions. [Nasdaq sessions](https://listingcenter.nasdaq.com/rulebook/nasdaq/rules/Nasdaq%20Equity%201)
 
 | Underlying event | Deployment | Declared ratio | Exact integer match | First changed block ET | From 09:30 ET | Checked against |
 | --- | --- | ---: | --- | --- | ---: | --- |
@@ -91,8 +91,12 @@ Calendar offsets count New York dates from ex-date and pay date. For the Novembe
 | Ex-date | Deployment | First changed block ET | Ex / pay days | Observed bps | Verdict against published timing |
 | --- | --- | --- | ---: | ---: | --- |
 | AAPL Feb 9 | xStocks Ethereum | Feb 12 18:55:11 EST | +3 / 0 | 6.24203 | Later than current generic guide. Pay day, 11s after issuer activation. |
+| AAPL Feb 9 | Ondo BNB | Feb 8 20:05:52 EST | −1 / −4 | 6.55974 | Within current documented possible halt window. Likely attribution. |
 | AAPL May 11 | xStocks Ethereum | May 8 22:30:11 EDT | −3 / −6 | 6.44347 | Earlier than current guide. Prior Friday, next trading session = ex-date. |
+| AAPL May 11 | Ondo BNB | May 10 20:05:50 EDT | −1 / −4 | 6.45612 | Within current documented possible halt window. Likely attribution. |
 | AAPL Aug 10 | xStocks Ethereum | Aug 7 20:30:11 EDT | −3 / −6 | 6.03198 | Earlier than current guide. Prior Friday, next trading session = ex-date. |
+| AAPL Aug 10 | Ondo BNB | Aug 9 20:05:53 EDT | −1 / −4 | 6.03269 | Within current documented possible halt window. Likely attribution. |
+| AAPL Aug 10 | RHJ Robinhood Chain | Aug 14 11:12:46 EDT | +4 / +1 | 5.66080 | One day after underlying payment. Contract activation matched. Likely attribution. |
 | SPY Sep 18 | Ondo Ethereum | Sep 17 20:06:59 EDT | −1 / −43 | 17.38738 | Within documented possible halt window, subject to ETF exceptions. |
 | SPY Sep 18 | xStocks Ethereum | Oct 31 09:45:11 EDT | +43 / +1 | 17.32042 | Later than current guide if September attribution holds. |
 | AAPL Nov 12 | xStocks Ethereum | Nov 11 20:30:11 EST | −1 / −5 | 5.31553 | Earlier than current guide. Activation scheduled 23h before that reference. |
@@ -109,11 +113,26 @@ Calendar offsets count New York dates from ex-date and pay date. For the Novembe
 ### What the timing references establish
 
 - **xStocks** currently specifies 00:30 UTC on the day after ex-date. Each sampled first changed block arrived 11 seconds after the case-specific issuer or contract activation. The generic guide differs from every sampled activation. Its applicability to the historical events is unverified. Earlier Apple rows and September SPYx use issuer activation and adjacent state. [xStocks multiplier guide](https://docs.xstocks.fi/developers/multipliers.md) · [Original evidence inventory](SOURCES.md#original-evidence-inventory)
-- **Ondo** describes a possible 19:50–20:10 ET halt around the 20:00 start of its ex-date overnight session, with exceptions when an ETF amount arrives late. The observed dividend updates fit that window. The guide describes an operating practice without promising a hard block-level deadline. [Ondo corporate actions](https://docs.ondo.finance/ondo-stocks/corporate-actions.md)
+- **Ondo** describes a possible 19:50–20:10 ET halt around the 20:00 start of its ex-date overnight session, with exceptions when an ETF amount arrives late. The observed dividend updates fit that window, including the three earlier Apple updates, 350–353 seconds after 20:00 ET. This uses the current published clock for comparison. The guide describes an operating practice without promising a hard block-level deadline. [Ondo corporate actions](https://docs.ondo.finance/ondo-stocks/corporate-actions.md)
 - **Coinbase** treats distributions on receipt and gives the issuer discretion over the adjustment’s effective date in Apple CB Certificates conditions 4.1 and 6.1(i). The B20 spec supports scheduled and immediate changes. Apple’s November application is consistent with receipt-based reinvestment, with no fixed pay-date rule or independently observed receipt of the cash. [Coinbase timing sources](SOURCES.md#dividend-terms-and-timing)
-- **RHJ** applies the multiplier upon payout or earlier if it elects to prefund, per Condition 10.1 as replaced by the November 9 supplement, which also addresses outstanding products. AAPL, MSFT and COST applied before payout, consistent with the timing allowed for prefunding. The underlying purchases and actual prefunding are unverified. Its cash `processDate` is a scheduling field. The observed November 16, December 10 and December 4 process dates happen to coincide with the underlying payment dates for AAPL, MSFT and COST. Use the contract timestamps for actual multiplier activation. [RHJ timing sources](SOURCES.md#dividend-terms-and-timing)
+- **RHJ** applies the multiplier upon payout or earlier if it elects to prefund, per Condition 10.1 as replaced by the November 9 supplement, which also addresses outstanding products. The November AAPL, MSFT and COST rows applied before payout, consistent with the timing allowed for prefunding. The underlying purchases and actual prefunding are unverified. Its cash `processDate` is a scheduling field. The observed November 16, December 10 and December 4 process dates happen to coincide with the underlying payment dates for AAPL, MSFT and COST. Use the contract timestamps for actual multiplier activation. [RHJ timing sources](SOURCES.md#dividend-terms-and-timing)
 
 If an underlying quote goes ex-dividend while its multiplier is still unchanged, an underlying-price × multiplier quote continues using the old units per raw token. Holding the ex-price fixed, the gap to the later formula value is the ex-price times the multiplier increase. That gap describes the formula alone. Other pricing inputs, quote availability and actual fills can differ. [Ondo feed example](#ondo-total-return-price-path)
+
+### Earlier Apple dividends
+
+**Ondo BNB.** The February, May and August receipts each contain one asset-indexed `SValueUpdated` matching adjacent oracle state. The changes are 0.01580, 0.01264 and 0.00071 bps above the 70% prior-close scenario, respectively. Timing, direction, magnitude and continuity to the November starting value support likely attribution. The February 5 probe returned `AssetNotFound()` for this oracle key, but it was registered by the February 8 evening transition. The current timing guide and rates are comparison inputs. The logs do not identify a dividend or establish realized deductions.
+
+**RHJ August.** The Aug 14 receipt scheduled the sole matching state transition in the combined ex-date and payment scan. It applied at 11:12:46 EDT, 9m 40s after scheduling and one calendar day after Apple paid. The previous value was 1.0, the new value carried forward to the November transition, and its 5.66080 bps increase was 0.37118 bps below the 70% prior-close scenario before any issuer costs. That supports likely attribution to the $0.27 August dividend. The issuer endpoint's observed process-date coverage starts in October, so there is no issuer-confirmed August action ID or process date in this evidence.
+
+| Deployment and ex-date | Adjacent blocks | Prior → effective value |
+| --- | --- | --- |
+| Ondo BNB · Feb 9 | 80,118,989 → 80,118,990 | 1.001467213276124104 → 1.002124149779336411 |
+| Ondo BNB · May 11 | 97,564,549 → 97,564,550 | 1.002124149779336411 → 1.002771133005644702 |
+| Ondo BNB · Aug 10 | 115,021,839 → 115,021,840 | 1.002771133005644702 → 1.003376073740221058 |
+| RHJ · Aug 10 | 36,351,131 → 36,351,132 | 1.000000000000000000 → 1.000566080061092436 |
+
+February predates the sampled RHJ chain history. The RHJ Apple contract had no bytecode at the checked heights through the May payment window and did by August. The August Coinbase legacy multiplier was unchanged at the checked heights and its UI getter reverted. The February and May RHJ exclusions concern this Jersey deployment. [Deployment checks and reproduction](SOURCES.md#earlier-apple-source-checks) · [Rows and receipt hashes](../evidence/apple-followup/results.ndjson)
 
 ### Coinbase Apple pay-date update
 
@@ -130,8 +149,12 @@ All comparisons below are in bps. Use gross cash `D` or conditional net cash `N`
 | Deployment | Gross cum / ex | Conditional net cum / ex | Residual vs cum-close / ex-adjusted scenario |
 | --- | ---: | ---: | ---: |
 | 02-09 AAPL xStocks | 9.34848 / 9.35723 | 6.54394 / 6.55006 | −0.30191 / −0.30803 |
+| 02-09 AAPL Ondo | 9.34848 / 9.35723 | 6.54394 / 6.55006 | 0.01580 / 0.00968 |
 | 05-11 AAPL xStocks | 9.20496 / 9.21344 | 6.44347 / 6.44941 | 0.00000 / −0.00594 |
+| 05-11 AAPL Ondo | 9.20496 / 9.21344 | 6.44347 / 6.44941 | 0.01264 / 0.00671 |
 | 08-10 AAPL xStocks | 8.61711 / 8.62454 | 6.03198 / 6.03718 | 0.00000 / −0.00520 |
+| 08-10 AAPL Ondo | 8.61711 / 8.62454 | 6.03198 / 6.03718 | 0.00071 / −0.00449 |
+| 08-10 AAPL RHJ | 8.61711 / 8.62454 | 6.03198 / 6.03718 | −0.37118 / −0.37638 |
 | 09-18 SPY Ondo | — | — | — |
 | 09-18 SPY xStocks | — | — | — |
 | 11-12 AAPL xStocks | 7.59216 / 7.59793 | 5.31451 / 5.31855 | 0.00102 / −0.00302 |
@@ -145,13 +168,15 @@ All comparisons below are in bps. Use gross cash `D` or conditional net cash `N`
 | 11-24 COST xStocks | 273.24644 / 280.92255 | 191.27251 / 196.64578 | 0.00000 / −5.37328 |
 | 11-24 COST Ondo | 273.24644 / 280.92255 | 191.27251 / 196.64578 | 3.93793 / −1.43535 |
 
-The conditional net scenarios use 70% of gross for Ondo U.S. company dividends and 65% for Coinbase Apple (30% withholding plus a 5% fee on gross, subject to treaty relief on withholding). RHJ Apple, Microsoft and Costco use 70% **before possible issuer costs** under the general withholding treatment described in their Final Terms. The xStocks dividend guide describes applicable withholding without specifying a numerical rate. The 30% xStocks assumption is illustrative. Actual event-level withholding, fees and reinvestment prices remain unknown. September SPY has no verified prior close, so both denominator scenarios are blank. The historical export’s illustrative stale feed mark implied 24.76032 bps gross.
+The conditional net scenarios use 70% of gross for Ondo U.S. company dividends and 65% for Coinbase Apple (30% withholding plus a 5% fee on gross, subject to treaty relief on withholding). RHJ Apple, Microsoft and Costco use 70% **before possible issuer costs** under the general withholding treatment described in their Final Terms. For the earlier Apple rows, these are scenario comparisons using published terms as a reference. Historical applicability and realized deductions are unverified. The xStocks dividend guide describes applicable withholding without specifying a numerical rate. The 30% xStocks assumption is illustrative. Actual event-level withholding, fees and reinvestment prices remain unknown. September SPY has no verified prior close, so both denominator scenarios are blank. The historical export’s illustrative stale feed mark implied 24.76032 bps gross.
 
 **Ondo Costco’s 195.21044 bps sits between 191.27251 bps at the prior close and 196.64578 bps at the ex-adjusted reference.** A move from a +3.93793 bps residual to −1.43535 bps follows from changing the denominator alone. [Underlying price dates, issuer cash and deduction sources](SOURCES.md#dividend-reference-prices) · [Recompute the table](../scripts/dividend_scenarios.py)
 
 #### xStocks equity dividend checks
 
-Four observations (May and August Apple, Microsoft and Costco) fall within **0.00000001 bps** of the prior-close scenario. The public gross yields are rounded to eight bps decimal places before this calculation, so the last digits of the residuals can differ when calculated from the original closes. Recomputing from the source closes gives the same four matches at this tolerance. The mechanical ex-adjusted reference is farther from all six observations in absolute bps.
+The ledger already reported xStocks updates near 0.7× gross yield, including the August Apple transition. Four observations (May and August Apple, Microsoft and Costco) fall within **0.000000012 bps** of 70% of the prior-close gross yield. [Ledger overlap](SOURCES.md#prior-art) · [Error bound](METHOD.md#timing-and-amount)
+
+The public gross yields are rounded to eight bps decimal places before this calculation, so the last digits of the residuals can differ when calculated from the original closes. Recomputing from the source closes gives the same four matches at this tolerance. The mechanical ex-adjusted reference is farther from all six observations in absolute bps.
 
 | Ex-date | Observed (bps) | Prior-close scenario (bps) | Residual vs prior close (bps) | Residual vs ex-adjusted (bps) | Price implied by 70% cash |
 | --- | ---: | ---: | ---: | ---: | ---: |

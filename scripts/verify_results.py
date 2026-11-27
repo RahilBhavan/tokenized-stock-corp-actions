@@ -13,6 +13,7 @@ import replay
 EVIDENCE = replay.ROOT / "evidence"
 REPORTS = (
     "slice2/historical-results.ndjson",
+    "apple-followup/results.ndjson",
     "slice2/december-queue.ndjson",
     "slice3/november-rhj-results.ndjson",
     "repair/december-cutoff.ndjson",
@@ -35,6 +36,11 @@ def check_row(row, event, target):
         for field in ("exact_split_ratio", "split_cross_product_residual", "expected_bps", "error_bps"):
             if row[field] != amount[field]:
                 raise ValueError(f"Split arithmetic mismatch in {field}")
+    elif target.get("derived_gross_yield_bps") is not None:
+        amount = audit.amount(event, target, before, after)
+        for field in ("gross_yield_bps", "expected_bps", "error_bps", "withholding_only_comparator_bps"):
+            if row[field] != amount[field]:
+                raise ValueError(f"Dividend arithmetic mismatch in {field}")
 
 
 def live_check(key, recipe, expected):

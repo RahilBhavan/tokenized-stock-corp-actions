@@ -32,6 +32,34 @@
           ],
           "attribution": "xStocks issuer multiplier history 3bb6f852-ee78-43db-885b-cb4719f60ad3",
           "issuer_activation": "2026-02-12T23:55:00Z"
+        },
+        "AAPL-2026-02-09-ondo-bnb": {
+          "product": "ondo",
+          "spec": "ondo-bsc",
+          "chain": 56,
+          "address": "0x390a684EF9cADE28A7AD0DFa61AB1Eb3842618c4",
+          "oracle": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+          "promise": {
+            "rule": "ondo_dividend_window",
+            "kind": "documented possible halt through 20:10 ET; timing reference, conditional for ETFs",
+            "source": "https://docs.ondo.finance/ondo-stocks/corporate-actions.md"
+          },
+          "deductions": {
+            "withholding": "0.30"
+          },
+          "terms": "https://docs.ondo.finance/ondo-stocks/fees-and-taxes.md",
+          "scan_utc": [
+            [
+              "2026-02-09T00:50:00Z",
+              "2026-02-09T01:10:00Z"
+            ]
+          ],
+          "attribution": "Likely Apple dividend: issuer/exchange dates, asset-indexed receipt, adjacent state and timing/magnitude",
+          "derived_gross_yield_bps": "9.34848267",
+          "attribution_window_utc": [
+            "2026-02-09T00:50:00Z",
+            "2026-02-09T01:10:00Z"
+          ]
         }
       },
       "record_date": "2026-02-09"
@@ -67,6 +95,34 @@
           ],
           "attribution": "xStocks issuer multiplier history 416d9bcb-1e83-4dc1-89c9-37641e122d69",
           "issuer_activation": "2026-05-09T02:30:00Z"
+        },
+        "AAPL-2026-05-11-ondo-bnb": {
+          "product": "ondo",
+          "spec": "ondo-bsc",
+          "chain": 56,
+          "address": "0x390a684EF9cADE28A7AD0DFa61AB1Eb3842618c4",
+          "oracle": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+          "promise": {
+            "rule": "ondo_dividend_window",
+            "kind": "documented possible halt through 20:10 ET; timing reference, conditional for ETFs",
+            "source": "https://docs.ondo.finance/ondo-stocks/corporate-actions.md"
+          },
+          "deductions": {
+            "withholding": "0.30"
+          },
+          "terms": "https://docs.ondo.finance/ondo-stocks/fees-and-taxes.md",
+          "scan_utc": [
+            [
+              "2026-05-10T23:50:00Z",
+              "2026-05-11T00:10:00Z"
+            ]
+          ],
+          "attribution": "Likely Apple dividend: issuer/exchange dates, asset-indexed receipt, adjacent state and timing/magnitude",
+          "derived_gross_yield_bps": "9.20496386",
+          "attribution_window_utc": [
+            "2026-05-10T23:50:00Z",
+            "2026-05-11T00:10:00Z"
+          ]
         }
       },
       "record_date": "2026-05-11"
@@ -102,6 +158,48 @@
           ],
           "attribution": "xStocks issuer multiplier history 222b3ab5-acec-4fa8-85a0-65c2e489a620",
           "issuer_activation": "2026-08-08T00:30:00Z"
+        },
+        "AAPL-2026-08-10-ondo-bnb": {
+          "product": "ondo",
+          "spec": "ondo-bsc",
+          "chain": 56,
+          "address": "0x390a684EF9cADE28A7AD0DFa61AB1Eb3842618c4",
+          "oracle": "0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+          "promise": {
+            "rule": "ondo_dividend_window",
+            "kind": "documented possible halt through 20:10 ET; timing reference, conditional for ETFs",
+            "source": "https://docs.ondo.finance/ondo-stocks/corporate-actions.md"
+          },
+          "deductions": {
+            "withholding": "0.30"
+          },
+          "terms": "https://docs.ondo.finance/ondo-stocks/fees-and-taxes.md",
+          "scan_utc": [
+            [
+              "2026-08-09T23:50:00Z",
+              "2026-08-10T00:10:00Z"
+            ]
+          ],
+          "attribution": "Likely Apple dividend: issuer/exchange dates, asset-indexed receipt, adjacent state and timing/magnitude",
+          "derived_gross_yield_bps": "8.61711295",
+          "attribution_window_utc": [
+            "2026-08-09T23:50:00Z",
+            "2026-08-10T00:10:00Z"
+          ]
+        },
+        "AAPL-2026-08-10-rhj-rh": {
+          "product": "robinhood",
+          "chain": 4663,
+          "address": "0xaF3D76f1834A1d425780943C99Ea8A608f8a93f9",
+          "known_withholding": "0.30",
+          "unknown_deductions": "possible issuer costs",
+          "terms": "https://cdn.robinhood.com/assets/robinhood/legal/rhj_final_terms_for_tokenised_debt_securities_linked_to_apple.pdf",
+          "attribution": "Likely Apple dividend: sole transition in ex/payment windows; issuer action history does not reach August",
+          "derived_gross_yield_bps": "8.61711295",
+          "attribution_window_utc": [
+            "2026-08-08T22:00:00Z",
+            "2026-08-16T04:00:00Z"
+          ]
         }
       },
       "record_date": "2026-08-10"
