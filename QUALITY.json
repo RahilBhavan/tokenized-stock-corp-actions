@@ -1,14 +1,14 @@
 {
   "rubric_version": 1,
-  "round": 2,
+  "round": 3,
   "reviewer": "claude-opus-5-5",
-  "reviewed_head": "50f79577ba98766acdada456038e5959365362fd",
-  "reviewed_at": "2026-11-27T04:12:39Z",
+  "reviewed_head": "c1149241b61626f003f964bd2e5d6a1b417d1fe5",
+  "reviewed_at": "2026-11-27T04:41:53Z",
   "scores": {
-    "answer": 8,
-    "evidence": 8,
-    "reproducibility": 9,
-    "usefulness": 8,
+    "answer": 9,
+    "evidence": 9,
+    "reproducibility": 10,
+    "usefulness": 9,
     "completeness": 9,
     "documentation": 8,
     "post_kit": 8,
@@ -17,72 +17,67 @@
   "overall": 8,
   "gaps": [
     {
-      "dimension": "evidence",
-      "issue": "The 70%-of-gross scenario is applied to xStocks MSFT and COST only. Applying the same 30%-withheld prior-close arithmetic to the published AAPLx rows gives residuals of -0.000000002 bps (May 11) and -0.000000005 bps (Aug 10), the same 8-decimal match claimed for MSFTx and COSTx. November AAPLx is +0.00102 bps and February AAPLx, applied on pay day, is -0.30191 bps. RESULTS leaves AAPLx net blank and says the other xStocks rates 'remain unverified', so the same evidence is treated two ways, and the scenario script hardcodes the symbol list.",
-      "fix": "In scripts/dividend_scenarios.py apply the 70% scenario to every xStocks equity dividend row (not SPY), regenerate the RESULTS table, and state the pattern: 4 of 6 sampled xStocks dividend updates equal 70% of gross over the prior close to 8 decimals in bps, November Apple is +0.001 bps, and February Apple (pay-day application) is -0.30 bps with its reference price unknown.",
+      "dimension": "documentation",
+      "issue": "STATE.md opens 'Public main at 12c7755 records ...' and says 'Astra owns verification and the Git update before the third and final independent review'. HANDOFF.md line 5 repeats 'Astra owns verification and the Git update'. Both are stale: the implementation is published as c114924 on public main. This is the same staleness as the round-two gap. 'Astra' and 'Sol' (STATE, HANDOFF, DECISIONS) are internal agent names with no explanation, so a reader without the chat history cannot tell who or what they are. docs/README.md and README.md describe docs/QUALITY.md as the round-two review.",
+      "fix": "Rewrite the STATE.md and HANDOFF.md openings without a pending-commit clause: the round-two implementation is on public main (c114924), round three scored it 8/10 (docs/QUALITY.md), and the remaining gaps are those in QUALITY.json. Replace agent names with roles ('the implementing agent', 'the verifier'), or define them once in DECISIONS. Point docs/README.md and README.md at the round-three review.",
       "owner": "agent"
     },
     {
-      "dimension": "answer",
-      "issue": "The README dividend line says updates 'landed during the ex-date overnight session'. A stranger can read that as the night after the ex-date, when the updates actually landed 20:06-21:14 ET on the evening before it. The xStocks amount claim is also narrower than the evidence (see the evidence gap): it names MSFT and COST but omits the two exact AAPLx matches.",
-      "fix": "Rewrite the README and RESULTS lead to say 'between 20:06 and 21:14 ET on the evening before the ex-date (the start of the overnight session that trades as the ex-date)'. Widen the xStocks sentence to the 4-of-6 pattern and name the two exceptions.",
-      "owner": "agent"
-    },
-    {
-      "dimension": "evidence",
-      "issue": "The report figure says 'Oracle paused across the open SOXX 17h 8m 9s · SNDK 15h 44m 25s'. The evidence is the pause flag sampled at four boundary blocks per asset (both sides of the 20:00 start and both sides of application). That does not rule out an unpause and re-pause in between. RESULTS and README word this correctly as 'pause boundaries span'; the figure claims continuity.",
-      "fix": "Either change the figure caption to 'Pause flag set from 20:00 ET to application: SOXX 17h 8m 9s · SNDK 15h 44m 25s', or scan the oracle's pause-toggle events across each interval and state that none occurred.",
+      "dimension": "post_kit",
+      "issue": "Card 1 ('All 7 sampled splits applied'), draft 1 ('All seven tokenized-stock splits in the November sample'), the figure headline and the README Splits paragraph count 7 splits. The sample is 2 underlying splits (SOXX 3:1 on Nov 5, SNDK 8:1 on Nov 20) across 7 token deployments. A reader will take '7 splits' as seven companies. That needs a footnote to be true, which the X desk rules forbid.",
+      "fix": "Card 1 headline: '2 stock splits, 7 tokens', detail: 'All 7 adjusted on the ex-date' (under 20 words). Draft 1: 'Two November stock splits (SOXX 3:1, SNDK 8:1) reached seven token deployments. All seven adjusted on the ex-date.' Make the same change in the figure headline and the README Splits sentence. Derive the underlying count from the distinct split events in render_summary.py and add a test that asserts it appears.",
       "owner": "agent"
     },
     {
       "dimension": "usefulness",
-      "issue": "The prior-art paragraph names three sources (RWA.xyz dashboard, Chainlink Ondo feed docs, xStocks docs), none of which is an analysis, and it does not say how the search was done. A November 27, 2026 search found closer prior art that is not named: RWA.xyz's analysis 'Robinhood's tokenized stocks: the good, the bad and the fix', Chainlink's Data Streams 'Handling Stock Splits' guidance (feed freezes and staleness bounds), a DeGate explainer comparing xStocks rebasing with Ondo total-return pricing, Kraken's xStocks corporate-actions support page and Ondo's status page for halts.",
-      "fix": "Add these with URLs and access dates to SOURCES#prior-art and the README paragraph. State the search date and terms. Say what each covers (mechanism, market size, opinion) and that none reports block-pinned timing or integer-exact amount checks against dated underlying events.",
-      "owner": "agent"
-    },
-    {
-      "dimension": "reproducibility",
-      "issue": "Every documented command reproduced in a clean export and with the authorized cache (results below). The gross yields for February, May and August Apple cannot be re-derived by a stranger: the Nasdaq refetch returns no usable close for those dates, and the closes are not in the public tree or any other documented public source.",
-      "fix": "Publish the five cited AAPL closing prices with their dates (they are single facts, not a redistributed dataset), or name a second public source for them. Add a public check that recomputes those three gross yields.",
-      "owner": "agent"
-    },
-    {
-      "dimension": "documentation",
-      "issue": "STATE.md says the repair 'is ready for Astra's verification and commit, then an independent reviewer's score'. HANDOFF.md says the repair 'starts from public main 131dc07' and that Astra owns commit and fast-forward. Both are stale: the repair is commit 50f7957 and is on public main. METHOD.md still uses build-phase headings ('first slice', 'Slice 2 event audit'), which mean nothing to a reader without the history.",
-      "fix": "Update STATE and HANDOFF to say the repair is published at 50f7957 and scored in round 2 (this file), and list the open gaps here. Rename the METHOD headings by topic, for example 'Observability test', 'Event sample', 'Capture and attribution'.",
-      "owner": "agent"
-    },
-    {
-      "dimension": "post_kit",
-      "issue": "The Coinbase card says 'on pay day, 4 days after ex-date'. The SPYx card says only '43 days after SPY's ex-date', which leaves out that the update came one day after SPY paid (October 30). Readers will take it as a six-week failure when the documented difference is ex-date versus receipt of cash. Card 4's 'matched 70% of gross yield at the prior close' needs the reader to work out that this means 30% withholding. Draft 4 links to '#november-rhj-ex-date-checks' (an RHJ section) and not to the table that has the numbers. Drafts 2 and 3 link to the broad '#dividends' section when specific anchors exist.",
-      "fix": "SPYx card subtitle: 'One day after SPY paid · likely SPYx update'. Card 4: 'Net of 30% withholding, to 8 decimals' (widened per the evidence gap). Point draft links at '#coinbase-apple-pay-date-update', '#september-spyx-update' and '#dividend-denominator-sensitivity'.",
-      "owner": "agent"
-    },
-    {
-      "dimension": "code",
-      "issue": "The card headlines come from row data, but the alt descriptions are hardcoded ('43 calendar days', 'November 16, four calendar days'), so new data can change a headline and leave its alt text stale. The xStocks card guard compares xStocks observed_bps with the Ondo row's expected_bps field, which couples one product's card to another product's row.",
-      "fix": "Build each card description from the same timing fields as its headline. Guard the xStocks card with dividend_scenarios.scenario() on the xStocks rows themselves. Add a test that changes the SPYx delta and checks that both the headline and the description change.",
+      "issue": "The closest named prior art is understated. The US Tech Automations actions ledger (public sample, 8 Oct 2026 file) already publishes a 'step vs gross' value of 0.7 for xStocks dividends, including the same AAPLx Aug 10 transition audited here (1.0026642076 -> 1.0032690125 at 2026-08-08 00:30 UTC), as well as NVDAx and GOOGLx. It also gives on-time verdicts against the ex-date open. SOURCES#prior-art says only that it 'compares issuer or chain changes with the underlying ex-date open and gross yield', and the README says it 'compares issuer updates with underlying event timing'. As written, the README's headline 4-of-6 xStocks finding reads as new when the prior art has the 0.7 ratio at one decimal.",
+      "fix": "In SOURCES#prior-art and the README prior-art paragraph, state that the ledger reports xStocks steps of about 0.7x gross yield and present the 4-of-6 result as an 8-decimal confirmation with two dated exceptions. Name what this audit adds that the ledger lacks: archive before-and-after Ondo values (the ledger says the previous value is not stored on chain), measured Coinbase and RHJ rows (UNKNOWN in the ledger), product-specific timing rules in place of one ex-date-open rule, split integer residuals and the denominator sensitivity.",
       "owner": "agent"
     },
     {
       "dimension": "completeness",
-      "issue": "The December ex-dates and payments (COST Dec 4 pay, MSFT Dec 10 pay, NVDA Dec 2/23, SPY Dec 18 / Jan 29) have not happened yet, and SPY's December amount is unpublished. The capture and replay command is ready and was checked with a cache-free smoke run.",
-      "fix": "After February 1, 2027 00:00 ET plus 32 blocks (or after each milestone), run HANDOFF#december-manual-rerun, confirm the SPY amount in the State Street workbook, then update RESULTS, the figure and the drafts.",
+      "issue": "METHOD 'Event sample' step 1 restricts the February, May and August Apple dividends to xStocks ('Deployments other than xStocks were outside the earlier-date filter') and gives no reason. The published pre-November multipliers show earlier adjustments on surfaces this study already reads historically: RHJ AAPL 1.000566080061092436 and Ondo BNB AAPLon 1.003376073740221058. The Ondo and RHJ dividend amount findings therefore rest on November alone.",
+      "fix": "Either capture the August 10 Apple adjustment (and May where deployed) for Ondo BNB and RHJ with 'python3 scripts/audit.py capture --target ... --scan-utc START END' and add the rows to RESULTS, or state the specific exclusion reason (deployment or launch date, API history window, provider limit) in METHOD step 1 and in the RESULTS sample note.",
+      "owner": "agent"
+    },
+    {
+      "dimension": "evidence",
+      "issue": "Two minor precision gaps. The README and RESULTS give the November evening updates as 'around 20:06-21:14 ET', but the measured range is 20:05:52 (MSFT Ondo) to 21:13:20 (RHJ AAPL). The figure caption 'Sampled pause boundaries · SOXX 17h 8m 9s · SNDK 15h 44m 25s' does not say that the flag is the Ondo BNB oracle pause flag.",
+      "fix": "Write 'between 20:05:52 and 21:13:20 ET'. Change the caption to 'Ondo BNB oracle pause flag, sampled boundaries · SOXX 17h 8m 9s · SNDK 15h 44m 25s' and update the test string.",
+      "owner": "agent"
+    },
+    {
+      "dimension": "code",
+      "issue": "The 0.00000001 bps match tolerance has no stated derivation and little headroom. Rounding the public gross yields to 8 decimals adds up to 3.5e-9 bps after the 0.7 factor. Recomputing from the original closes gives residuals of -3.4e-9, -3.6e-9, +4.3e-9 and +4.4e-9 bps (systematic, about 4e-13 relative and not wei-exact). The public MSFT residual (+7e-9) therefore sits near the threshold. Separately, test_cards_use_their_own_product_observations moves Coinbase's effective date to Nov 17 but keeps pay_calendar_day_delta_et at 0, an internally inconsistent fixture.",
+      "fix": "Document the tolerance as the rounding bound plus the observed issuer precision in METHOD 'Timing and amount', and add a test that asserts residual + rounding bound < tolerance for each match. Alternatively express the match as a relative bound of 1e-12. Make the Coinbase fixture's pay delta consistent with its moved date, or keep the pay date and change only ex_calendar_day_delta_et.",
+      "owner": "agent"
+    },
+    {
+      "dimension": "post_kit",
+      "issue": "Card 4's headline '4 of 6 matched the scenario' asks the reader to decode 'the scenario'. Draft 4 links to #dividend-denominator-sensitivity, but its six numbers sit in the subsection #xstocks-equity-dividend-checks.",
+      "fix": "Headline '4 of 6 = 70% of yield', detail 'Prior close, i.e. 30% withheld' (or similar, 20 words or fewer). Point draft 4 at RESULTS.md#xstocks-equity-dividend-checks.",
+      "owner": "agent"
+    },
+    {
+      "dimension": "completeness",
+      "issue": "The December events have not happened yet (COST pay Dec 4, MSFT pay Dec 10, NVDA ex Dec 2 / pay Dec 23, SPY ex Dec 18 / pay Jan 29), and SPY's December amount is unpublished. The capture and replay command is ready. This review re-ran it as a no-network smoke run (14 pending rows, byte-identical replay).",
+      "fix": "After February 1, 2027 00:00 ET plus 32 blocks, or after each milestone with --target, run HANDOFF#december-manual-rerun, confirm the SPY amount in the State Street workbook, then update RESULTS, the figure and the drafts.",
       "owner": "time"
     },
     {
       "dimension": "post_kit",
-      "issue": "Design approval of the report figure and the four Proofline cards, and any posting, belong to Rahil.",
-      "fix": "Rahil reviews the revised cards and figure and decides whether and when to post.",
+      "issue": "Approving the design of the report figure and the four Proofline cards, and deciding whether to post them, are Rahil's decisions.",
+      "fix": "After the agent card fixes above, Rahil reviews the figure and cards and decides whether and when to post.",
       "owner": "rahil"
     }
   ],
   "rahil_decisions": [
-    "Approve or reject the report figure and the four X cards (Proofline identity) after the agent fixes above; decide whether and when to post.",
-    "Choose whether to capture December milestones one by one (after Dec 4, Dec 10, Dec 23 and Jan 29 payments) or run the manual command once after February 1, 2027 00:00 ET + 32 blocks. A timer would need Rahil's approval."
+    "Approve or reject the report figure and the four X cards (Proofline identity) after the agent fixes above, and decide whether and when to post.",
+    "Choose whether to capture the December milestones one at a time (after the Dec 4, Dec 10, Dec 23 and Jan 29 payments) or run the manual command once after February 1, 2027 00:00 ET + 32 blocks. A timer would need Rahil's approval."
   ],
   "history": [
     {"round": 1, "overall": 6, "head": "f06a340b2aef3ca88ccd69881686ad3accf2dde0"},
-    {"round": 2, "overall": 8, "head": "50f79577ba98766acdada456038e5959365362fd"}
+    {"round": 2, "overall": 8, "head": "50f79577ba98766acdada456038e5959365362fd"},
+    {"round": 3, "overall": 8, "head": "c1149241b61626f003f964bd2e5d6a1b417d1fe5"}
   ]
 }

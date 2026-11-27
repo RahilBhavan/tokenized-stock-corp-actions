@@ -71,7 +71,7 @@ See the [dated queue and full rerun command](HANDOFF.md#december-manual-rerun). 
 - [Method](docs/METHOD.md) lists contract surfaces and measurement rules.
 - [Sources](docs/SOURCES.md) records provenance, capture hashes and access.
 - [Decisions](docs/DECISIONS.md) records design choices and the independent review history.
-- [Quality review](docs/QUALITY.md) records the historical score and findings.
+- [Quality review](docs/QUALITY.md) records the final 8/10 score and remaining findings.
 - [Draft posts and cards](posts/DRAFTS.md) are available for design review.
 
 ## Sources

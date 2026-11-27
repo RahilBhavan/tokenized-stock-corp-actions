@@ -1,8 +1,10 @@
 # Handoff
 
-The round-one repair was published at `50f79577ba98766acdada456038e5959365362fd`. Claude Opus 5.5 independently scored that head **8/10** on November 27, 2026 UTC. Commit `12c7755` records the [round-two review](docs/QUALITY.md) and [scorecard](QUALITY.json) on public main. Round one scored 6/10 on `f06a340`. [Review history](docs/DECISIONS.md)
+Final independent score: **8/10** for [reviewed commit c114924](https://github.com/RahilBhavan/tokenized-stock-corp-actions/commit/c1149241b61626f003f964bd2e5d6a1b417d1fe5). The three rounds scored **6 → 8 → 8**. The loop stopped at the plateau and the three-round limit. Documentation and the post kit set the final score. [Scorecard](QUALITY.json) · [Independent findings](docs/QUALITY.md)
 
-This implementation addresses the round-two agent findings on uneven xStocks scenario coverage and overnight wording, the figure’s pause claim, the prior-art search, older Apple price reproduction, stale handoff text, and card copy, links, alt text and product binding. Astra owns verification and the Git update. Round three and Rahil’s design and posting decisions are pending.
+Two underlying stock splits produced seven deployment observations. The first card can imply seven underlying splits. The scorecard also lists gaps in prior-art credit, historical Apple deployment coverage, timing precision, and tests of the matching tolerance. Review those findings before using the drafts.
+
+Rahil approved GitHub publication and MIT licensing for code. He retains the decision on figure and card design, whether to post, and when to run the December capture. The capture is manual. [Public repository](https://github.com/RahilBhavan/tokenized-stock-corp-actions)
 
 ## Reproduction
 

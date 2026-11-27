@@ -1,9 +1,9 @@
 # State
 
-Public main at `12c7755` records Claude Opus 5.5’s round-two **8/10** review of the published round-one repair at `50f7957`. The score applies to that reviewed commit. [Round-two review](docs/QUALITY.md) · [Scorecard](QUALITY.json)
+Next action: review the figure and cards before any public post, or run the [dated capture](HANDOFF.md#december-manual-rerun) when the event windows close.
 
-The round-two implementation revises all six xStocks equity comparisons, the sampled oracle pause captions, the prior-art search, older Apple close reproducibility and the draft cards. At the November 27 implementation handoff, Astra owns verification and the Git update before the third and final independent review. [Verification and pending decisions](HANDOFF.md)
+Final independent score: **8/10** for [reviewed commit c114924](https://github.com/RahilBhavan/tokenized-stock-corp-actions/commit/c1149241b61626f003f964bd2e5d6a1b417d1fe5). The three rounds scored **6 → 8 → 8**. The loop stopped at the plateau and the three-round limit. Documentation and the post kit set the final score. [Scorecard](QUALITY.json) · [Independent findings](docs/QUALITY.md)
 
-The November cutoff covers 16 historical deployment observations and six further November transitions, plus one open and seven pending follow-up rows. [Dated December queue](HANDOFF.md#december-manual-rerun)
+Rahil approved GitHub publication and MIT licensing for code. He retains the decision on figure and card design, whether to post, and when to run the December capture. The capture is manual.
 
-The MIT license covers project code. Fonts carry their own OFL notices. Original provider captures remain in authorized storage. Rahil’s design and posting decisions remain pending.
+[Public repository](https://github.com/RahilBhavan/tokenized-stock-corp-actions) · [Final handoff](HANDOFF.md)

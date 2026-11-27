@@ -1,126 +1,123 @@
-# Quality review, round 2
+# Quality review, round 3 (final)
 
-Reviewer: Claude Opus 5.5 (`claude-opus-5-5`), a different model family from the builder. Rubric version 1.
-Reviewed head: `50f79577ba98766acdada456038e5959365362fd`, the round-one repair as published on public `main`. Reviewed 2026-11-27 04:12 UTC.
+Reviewer: Claude Opus 5.5 (`claude-opus-5-5`), an independent reviewer from a different model family from the builder. Rubric version 1.
+Reviewed head: `c1149241b61626f003f964bd2e5d6a1b417d1fe5`, the round-two implementation as published on public `main` (`origin/main` equals this SHA). Reviewed 2026-11-27 04:41 UTC.
 
-**Overall 8 / 10, up from 6 in round 1.** Five dimensions score 8, so no single area sets the score. All 10 round-one gaps were addressed. What remains is narrower: one finding the evidence supports but the report understates, one figure caption that claims more than the boundary samples show, thin prior art, stale handoff notes and framing on two cards.
+**Overall 8 / 10, the same as round 2 (rounds: 6, 8, 8).** Every round-two agent gap was closed and checked. The research core is now strong: Reproducibility scores 10, and Answer, Evidence, Usefulness, Completeness and Code score 9. Two dimensions set the score. Documentation repeats round two's staleness: STATE and HANDOFF still describe the published commit as waiting for a Git update by an unexplained agent name. The post kit counts "7 splits" when the sample is two stock splits across seven tokens. Both fixes are small text changes.
 
-| Dimension | Round 1 | Round 2 | One-line reason |
-| --- | ---: | ---: | --- |
-| Answer | 6 | 8 | The headline now gives clear split and dividend answers with per-product timing verdicts. "Ex-date overnight session" is ambiguous to a stranger, and the xStocks amount finding is narrower than the evidence. |
-| Evidence | 8 | 8 | It now has both price conventions, the RHJ 30% rows and cited timing terms (spot-checked). The xStocks 70% scenario skips two AAPLx rows that match it exactly, and the figure states a continuous pause. |
-| Reproducibility | 9 | 9 | Every public and cached replay matched byte for byte, live checks matched and failures exit nonzero. A stranger cannot re-derive three Apple gross yields. |
-| Usefulness | 7 | 8 | The pause durations, the Coinbase +4 day lag and the SPYx +43 day lag are surfaced, and prior art is named. It omits the nearest analytic prior art and gives no search scope. |
-| Completeness | 8 | 9 | The brief is delivered, and the RHJ and ex-adjusted gaps are closed. December waits only on the calendar. |
-| Documentation | 8 | 8 | RESULTS now opens with a plain summary and the docs agree with the code. STATE and HANDOFF still describe the repair as uncommitted. |
-| Post kit | 6 | 8 | There are four rendered cards of 14–16 words, each making one claim, with tested word cap, contrast and alt text. The SPYx framing leaves out the pay date, card 4 needs decoding and the draft links are imprecise. |
-| Code | 8 | 9 | Captions are derived from rows, axes are guarded and there are SVG behaviour tests. The card alt text is hardcoded and one guard is coupled across products. |
+| Dimension | R1 | R2 | R3 | One-line reason |
+| --- | ---: | ---: | ---: | --- |
+| Answer | 6 | 8 | 9 | The split and dividend answers are clear and state the overnight timing in clock terms. The README does not say that the 7 split adjustments come from 2 underlying splits. |
+| Evidence | 8 | 8 | 9 | All six xStocks rows now use one scenario. The figure uses boundary language. Every number I recomputed matched, and EDGAR confirms the three older Apple closes. Two precision nits remain. |
+| Reproducibility | 9 | 9 | 10 | Clean tests, verifier, tables, renders, live chain and close checks, original-capture replays and a **fresh keyless capture** of two cutoff rows all reproduced exactly. Source failures exit 1 with a reason. |
+| Usefulness | 7 | 8 | 9 | The prior art is much broader and the contribution is real. It understates that the actions ledger already reports xStocks dividend steps of about 0.7× gross. |
+| Completeness | 8 | 9 | 9 | The brief is delivered and the December rows wait only on the calendar. Earlier 2026 Apple adjustments on Ondo BNB and RHJ were left out with no reason given. |
+| Documentation | 8 | 8 | 8 | METHOD headings and SOURCES are fixed. STATE and HANDOFF are stale again, and "Astra" and "Sol" are unexplained. |
+| Post kit | 6 | 8 | 8 | The cards have 15–17 words, pass the automated checks, link to specific sections and are product-bound. "All 7 sampled splits" needs a footnote, and card 4 says "the scenario" without defining it. |
+| Code | 8 | 9 | 9 | Alt text comes from the data and the cross-product guard is gone. Failure-path tests are good. The match tolerance has no stated derivation, and one test fixture contradicts itself. |
 
-Pending December captures (time) and Rahil's design and posting decisions did not lower any score. The MIT license decision and the GitHub publication are complete and were not re-opened.
+Pending December captures (time) and Rahil's design and posting decisions did not lower any score. The public GitHub repository and the MIT license for code only were treated as settled and not reopened.
 
 ## Commands run and outcomes
 
-Clean `git archive` export of the reviewed head, Python 3.14.8, librsvg 2.63.3 with Cairo 1.18.6, Pango 1.58.2, HarfBuzz 14.6.0 and Fontconfig 2.18.3.
+This review used a clean `git archive` export of the reviewed head on disk scratch, Python 3.14.8, and librsvg 2.63.3 with Cairo 1.18.6, Pango 1.58.2, HarfBuzz 14.6.0 and Fontconfig 2.18.3. The two full test suites ran through the shared workload budget. A second export received the authorized original captures through the documented importer.
 
 | Command | Outcome |
 | --- | --- |
-| `python3 -m unittest discover -s tests -v` (clean) | 22 tests OK, 9 skip entries (original-capture tests), as HANDOFF states |
-| `python3 scripts/verify_results.py` | Exit 0. 16 + 14 + 2 + 14 = 46 rows checked; measured keys equal the 22 request pins |
-| `python3 scripts/dividend_scenarios.py` | Exit 0. Output is identical to the RESULTS table (also enforced by `test_report_table_matches_public_calculations`) |
-| `python3 scripts/render_summary.py --svg --output data/summary.svg` | Exit 0 |
-| `render_summary.py --output … --cards-dir …` then `cmp` | `docs/summary.png` and all four `posts/cards/*.png` byte-identical |
-| `fetch_evidence.py materialize <authorized originals>` then `sha256sum -c` per section | 30 files materialized; repair, slice1, slice2, slice3 all OK |
-| `python3 -m unittest discover -s tests` (with cache) | 28 tests OK, no skips |
-| `python3 scripts/replay.py` | Exit 0; five slice-1 rows reproduced |
-| The four `audit.py replay … \| cmp …` checks from SOURCES#fetch-and-replay | All identical; exit 0 |
-| `verify_results.py --live` for `AAPL-2026-11-12-coinbase-base`, `SOXX-2026-11-05-ondo-bnb`, `COST-2026-11-24-xstocks-eth`, `SNDK-2026-11-20-rhj-rh` | All four matched public historical RPC |
-| `dividend_scenarios.py --live-close` for COST-2026-11-24, MSFT-2026-11-19, AAPL-2026-11-12 | All matched the published gross yields at the exact Nasdaq close dates |
-| `dividend_scenarios.py --live-close AAPL-2026-05-11` | Exit 1, "No usable close", as HANDOFF documents (a handled source failure) |
-| Public GitHub raw copy of `posts/cards/split-day.png` at the reviewed SHA | Byte-identical to the local file; the public repo is at the reviewed head |
-| Scan of the tracked tree for local absolute paths, private hosts and contact details | None found |
+| `python3 -m unittest discover -s tests -v` (clean) | 26 tests OK, 9 skip entries (original-capture tests, subtests and one class), as HANDOFF states |
+| `python3 scripts/verify_results.py` | Exit 0. 16 + 14 + 2 + 14 = 46 rows checked, and the measured keys equal the 22 request pins |
+| `python3 scripts/dividend_scenarios.py` and `--xstocks` | Exit 0. Both outputs appear verbatim in RESULTS |
+| `render_summary.py --output … --cards-dir …`, then `cmp` | `docs/summary.png` and all four cards are byte-identical. The SHA-256 values equal the HANDOFF table. `--svg` exits 0 |
+| `verify_results.py --live` for `AAPL-2026-11-12-coinbase-base`, `AAPL-2026-05-11-xstocks-eth`, `SNDK-2026-11-20-ondo-bnb`, `MSFT-2026-11-19-rhj-rh`, `SPY-2026-09-18-ondo-eth` | All five matched public historical RPC and were saved under ignored `data/fresh/` |
+| `dividend_scenarios.py --live-close` for COST-2026-11-24, MSFT-2026-11-19, AAPL-2026-11-12, AAPL-2026-11-12-pay | All four matched the published gross yields at the exact Nasdaq dates |
+| `dividend_scenarios.py --live-close AAPL-2026-02-09` | Exit 1, "expected exact Nasdaq close date 2026-02-06. No usable close", a handled and documented failure |
+| `--check-close` with the closes from the cited EDGAR filings (278.12, 293.32, 313.33) | All three matched at 8 decimals. The wrong input 313.34 exits 1 |
+| December command from HANDOFF with `--as-of 2026-11-01T00:00:00Z` (clean) | Snapshot written, 14 pending rows, capture and replay byte-identical, both exit 0 |
+| **Fresh capture** `audit.py capture --group december --target COST-2026-11-24-rhj-rh --target MSFT-2026-11-19-ondo-bnb --as-of 2026-11-26T19:59:00Z` | Exit 0. Both rows are measured (192.88667086 and 13.37368834 bps), and every field shared with the published cutoff rows is identical |
+| `fetch_evidence.py materialize <authorized originals>`, then `sha256sum -c` for each section | 30 files. repair, slice1, slice2 and slice3 all OK |
+| `python3 -m unittest discover -s tests -v` (with originals) | 32 tests OK, no skips, exit 0 |
+| `python3 scripts/replay.py` and the four `audit.py replay … \| cmp …` checks (with `pipefail`) | Exit 0. The historical, December queue, November RHJ and cutoff replays are all byte-identical |
+| Public exports compared with the originals, field by field | All four reports have the same target keys and no differing shared fields. The public files only drop source-bearing fields (notices, comparators, terms, candidates) |
+| Scan of the tracked tree for local paths, scratch, private hosts and contact details | None found |
+| HTTP checks of 10 prior-art URLs, the xStocks and Ondo timing documents and the public repository | All returned 200 |
 
-## Independent arithmetic
+## Independent arithmetic and red team
 
-Python `Decimal` on the published integer multipliers:
+**xStocks 4-of-6 against the original closes.** I recomputed with Python `Decimal` from the published wei multipliers and the original Nasdaq closes (AAPL 278.12, 293.32, 313.33 and 355.63; MSFT 508.29; COST 1097.91). Observed minus `10,000 × 0.7 × D / P` gives:
 
-- SOXXon: 1,000,787,897,698,614,475 × 3 − 3,002,363,693,095,843,300 = 125 wei. 125 / 3,002,363,693,095,843,425 ≈ 4.16 × 10⁻¹⁷ ✓.
-- Ondo BNB pause boundaries: Nov 5 01:00:00 UTC to 18:08:09 UTC = 17h 08m 09s ✓; Nov 20 01:00:00 to 16:44:25 UTC = 15h 44m 25s ✓.
-- Ex-adjusted conversion `D/(P−D) = (D/P)/(1−D/P)`: COST 273.24644 → 280.92255 gross; × 0.7 = 196.64578 ✓. Ondo COST 195.21044 − 196.64578 = −1.43535 ✓; versus cum-close 191.27251, +3.93793 ✓.
-- Calendar offsets: Sep 18 → Oct 31 = 43 days ✓; Nov 12 → Nov 16 = 4 ✓; Nov 18 → Dec 10 = 22 ✓; Nov 23 → Dec 4 = 11 ✓. The latest November overnight update (RHJ AAPL 21:13:20 EST) is 73m 20s after 20:00, so "first 74 minutes" ✓. The xStocks guide time for the Nov 12 ex-date is Nov 13 00:30 UTC, 23 h after the 01:30 UTC Nov 12 activation ✓.
-- Counts: 16 historical rows across 7 events, 6 measured follow-ups, 1 open row and 7 pending = 14 queue rows ✓.
-
-**New finding the report understates.** Observed AAPLx bps minus 0.7 × published gross yield:
-
-| AAPLx ex-date | Residual vs 70% at prior close (bps) |
+| Event | Residual (bps) |
 | --- | ---: |
-| Feb 9 (applied on pay day) | −0.301911 |
-| May 11 | −0.000000002 |
-| Aug 10 | −0.000000005 |
-| Nov 12 | +0.001016 |
+| Feb 9 AAPL | −0.3019 |
+| May 11 AAPL | −3.4 × 10⁻⁹ |
+| Aug 10 AAPL | −3.6 × 10⁻⁹ |
+| Nov 12 AAPL | +1.016 × 10⁻³ |
+| Nov 19 MSFT | +4.3 × 10⁻⁹ |
+| Nov 24 COST | +4.4 × 10⁻⁹ |
 
-May and Aug match to 8 decimals, the same as MSFTx (+0.000000007) and COSTx (+0.000000001). The report applies the 70% scenario to MSFTx and COSTx only and calls the other xStocks rates unverified. Applied consistently, the finding is "4 of 6 sampled xStocks dividend updates", with two exceptions worth stating. In February the implied reference price is about $291.57, against a $278.12 prior close, which fits a pay-day price. That price is not verified.
+The report's claim that "recomputing from the source closes gives the same four matches" holds. The matches are about 4 × 10⁻¹³ relative, not wei-exact, which leaves the 1 × 10⁻⁸ bps tolerance about 2× headroom (code gap). The February pay-date check holds too. The TD filing's AAPL call threshold of $248.6435 at 95% implies a $261.73 Initial Value, and 1,820 / 261.73 = 6.95373 bps, 0.71170 above the observed change. November pay close: 1,890 / 352.78 = 5.35745 bps ✓.
 
-## Source spot checks
+**Other numbers checked.** All of the following match:
 
-Fetched November 27, 2026 UTC from the cited public URLs:
+- SOXXon is 125 wei short.
+- Coinbase 65%: 4.93490, residual +0.06899.
+- Ondo COST lies between the two scenarios (+3.93793 / −1.43535).
+- "Within 0.13 bps" for Ondo AAPL and MSFT (−0.01014 and −0.12254).
+- "Ex-adjusted farther in all six".
+- Calendar offsets: 43, 4, 22 and 11 days.
+- Counts: 16 rows across 7 events, plus 6 measured, 1 open and 7 future.
+- The figure points sit at their encoded positions, which the tests also enforce.
 
-- **xStocks multiplier guide:** "00:30 UTC the day immediately following the 'Ex date'" ✓. The dividend guide says reinvestment is "net of applicable withholding taxes" and gives no number ✓, as RESULTS says.
-- **Ondo Corporate Actions:** "trading may be paused 7:50:00pm-8:10:00pm the day before the dividend ex-date", with the ETF exception ✓. **Ondo Fees and taxes:** 30% for U.S. company dividends ✓.
-- **Coinbase Apple CB Certificates prospectus:** 30% withholding for non-U.S. holders, a 5.0% distribution fee on gross, and "The Issuer shall determine the effective date of any adjustment" ✓.
-- **RHJ November 9 supplement:** §8.4 replaces Condition 10.1. The issuer may "pre-fund such purchase from its own resources in anticipation of its receipt". The amendments apply to Existing Products ✓.
-- All cited timing and term URLs, the B20 spec commit, RWA.xyz and the public repository returned HTTP 200.
+**EDGAR corroboration.** I fetched the three cited 424B2 filings with a generic client and found the dated sentences: "The closing value of Apple Inc. on February 6, 2026 was $278.12", "…on May 8, 2026 was $293.32" and "…on August 7, 2026 was $313.33". This closes the round-two reproducibility gap without redistributing Nasdaq rows. The "price implied by 70% cash" column restates those closes to the cent for the exact-match rows. These are single derived facts, and EDGAR corroborates them, so I do not count them as a rights problem.
 
-## Red team
+**Rights.** The redistribution review gives a basis for each source family. All 30 original files stay out of the public tree. The public reports are field-subsets of the originals, with nothing added. The bundled fonts carry OFL texts. The code is MIT. I found no material rights issue.
 
-**What is now strong.** The README answers both halves of the question in two short paragraphs. The per-row timing verdicts cite each issuer's own rule, including RHJ's prefunding option and Coinbase's issuer-discretion clause. The COST special dividend is shown under both price conventions, and the chart places the Ondo observation between them, which is the honest framing. The pause and lag findings an RWA risk team would act on are now in the README. Five evidence layers stay separate, and the limits sit beside their claims.
+**New findings (see `QUALITY.json` for the fixes):**
 
-**Remaining material issues.**
+1. *"7 splits" (post kit, answer).* The sample has two underlying splits (SOXX and SNDK) across seven deployments. The card, draft 1, the figure headline and the README count seven splits without saying so.
+2. *Prior art understated (usefulness).* The public sample of the US Tech Automations actions ledger lists a "step vs gross" value of 0.7 for xStocks AAPLx, NVDAx and GOOGLx. It includes the same Aug 10 AAPLx transition, 1.0026642076 → 1.0032690125 at 2026-08-08 00:30 UTC, which agrees with this audit's wei values and timestamp. The audit still goes clearly further: the ledger has UNKNOWN for Coinbase and Robinhood and lacks Ondo's previous values. The credit should still be explicit.
+3. *Earlier Apple dividends on Ondo and RHJ (completeness).* Pre-November multipliers of 1.000566… (RHJ) and 1.003376… (Ondo BNB) show earlier adjustments on surfaces the study can read. METHOD excludes them without saying why.
+4. *Stale STATE and HANDOFF (documentation).* Both still say the Git update is pending for the published commit, and both use internal agent names.
 
-1. *Uneven scenario use (evidence, answer).* See the table above. This repeats a round-one pattern (RHJ 30% applied to one row only), now for xStocks.
-2. *Figure overstates pause continuity (evidence).* The flags were read at four boundary blocks per asset. "Oracle paused across the open" asserts a continuous state. The text gets this right and the figure does not.
-3. *Prior art (usefulness).* A standard search found an RWA.xyz analysis of Robinhood's tokenized stocks, Chainlink's split-handling and staleness guidance, a DeGate explainer of dividend mechanisms, Kraken's xStocks corporate-actions page and Ondo's status page. None of them measures per-block timing or amount accuracy, so the audit's contribution survives. A skeptical reader still expects the nearest work to be named and the search scope stated.
-4. *Stale handoff (documentation).* STATE and HANDOFF still describe the repair as waiting for commit, but it is published.
-5. *Card framing (post kit).* The SPYx 43-day card omits that the update came one day after SPY paid, which is the parallel fact the Coinbase card does state. "Matched 70% of gross yield" needs translating to "net of 30% withholding".
+**Checked and fine.**
 
-**Checked and fine.** Coinbase SNDK at 00:00:00 EST counts as on the ex-date, and the README's "on their ex-dates" is literal. The 11-second xStocks offsets are explained by block placement. The "to economic precision" phrasing for the 125-wei residual is backed by the relative figure. The dot plot does not start at zero, which is correct for a position encoding with a labelled axis.
+- The overnight timing is now stated in clock terms.
+- The figure's pause caption uses boundary language.
+- Draft links resolve to specific headings.
+- The SPYx card states the pay-date context.
+- The Coinbase and SPYx alt text comes from the timing fields.
+- The xStocks card guard uses the xStocks rows only, which a test checks.
+- The 30% xStocks figure is labelled as an assumption ("Actual withholding remains unknown"). Given a match of about 4 × 10⁻¹³ relative, that is careful rather than foggy.
 
 ## Post kit check
 
-- There are four cards. The tests' word regex counts 14–16 visible words per card, under the 20-word cap. Text contrast against paper is at least 4.5:1, enforced by `check_contrast`. Each card has `role="img"`, a `desc` and matching alt text in `posts/DRAFTS.md`.
-- Each draft makes one claim, and every number appears in RESULTS. Draft 4's link goes to the RHJ section rather than the table with its numbers, and drafts 2 and 3 link to the broad dividend section.
-- `docs/summary.png` stays report-only and is labelled so.
-- Design approval and posting remain Rahil's.
+- Four cards with 15, 16, 17 and 16 visible words (the test regex), all under the cap of 20.
+- Text contrast is at least 4.5:1 and marks are at least 3:1, as the tests enforce.
+- Each card has `role="img"` and a `desc` that equals the alt text in `posts/DRAFTS.md`.
+- All four draft links resolve to RESULTS headings, and every number appears in RESULTS.
+- Remaining agent fixes: the "7 splits" framing and the meaning of "the scenario" on card 4.
+- Design approval and posting are Rahil's.
 
 ## Fix list
 
-Details, failure cases and owners are in `QUALITY.json`.
+The owners, failure cases and exact fixes are in `QUALITY.json`.
 
-1. **agent:** apply the xStocks 70% scenario to all xStocks equity rows, then rewrite the README, RESULTS and card 4 around 4 of 6 with the two exceptions.
-2. **agent:** define the overnight-session timing in plain clock terms in the README lead.
-3. **agent:** reword the figure's pause caption to boundary language, or prove continuity from pause-toggle logs.
-4. **agent:** expand prior art with the five sources above, access dates and the search scope.
-5. **agent:** publish the five cited AAPL closes, or name a second public source, so a stranger can re-derive all gross yields.
-6. **agent:** update STATE and HANDOFF to the published 50f7957 and this round, and retitle the METHOD headings by topic.
-7. **agent:** add the pay-date context to the SPYx card, put card 4 in withholding terms, and point the draft links at specific anchors.
-8. **agent:** derive the card alt text from row data and guard the xStocks card with its own scenario, with a test.
-9. **time:** December captures after February 1, 2027 00:00 ET + 32 blocks, plus the SPY December amount from State Street.
-10. **rahil:** figure and card design approval, posting, and any timer for the December run.
+1. **agent:** make STATE and HANDOFF current without a pending-commit clause, replace "Astra" and "Sol" with roles, and point the docs indexes at round 3.
+2. **agent:** reframe the splits as "2 stock splits, 7 tokens" on the card, in draft 1, in the figure headline and in the README, with a test.
+3. **agent:** credit the ledger's xStocks 0.7 step-vs-gross ratio and list this audit's differentiators.
+4. **agent:** capture the August (and May) Apple rows on Ondo BNB and RHJ, or document why they were excluded.
+5. **agent:** give the exact 20:05:52–21:13:20 range and name the Ondo BNB oracle in the figure's pause caption.
+6. **agent:** document and test the match tolerance, and fix the inconsistent Coinbase test fixture.
+7. **agent:** make card 4 self-explanatory and link draft 4 to `#xstocks-equity-dividend-checks`.
+8. **time:** run the December captures after February 1, 2027 00:00 ET + 32 blocks, and take the December SPY amount from State Street.
+9. **rahil:** approve the figure and card designs, decide on posting, and decide on any timer for the December run.
 
-## Round 1 (historical)
+## Rounds 1 and 2 (historical)
 
-Round 1 scored **6 / 10** on historical head `f06a340b2aef3ca88ccd69881686ad3accf2dde0`, before publication. The scores were Answer 6, Evidence 8, Reproducibility 9, Usefulness 7, Completeness 8, Documentation 8, Post kit 6 and Code 8. Its gaps, all closed or narrowed by `50f7957`, were:
+- **Round 1** scored **6** on `f06a340b2aef3ca88ccd69881686ad3accf2dde0` (pre-publication). Its gaps were the "6 of 7 splits" headline, missing per-product timing verdicts, a COST comparator that used only the prior close, RHJ 30% applied to AAPL only, no named prior art, dense prose with a private link, and untested charts and cards.
+- **Round 2** scored **8** on `50f79577ba98766acdada456038e5959365362fd`. Its gaps were uneven use of the xStocks scenario, ambiguous "overnight" wording, a continuous-pause claim in the figure, thin prior art, Apple closes that could not be re-derived, stale STATE and HANDOFF, and card framing and links.
 
-- the "6 of 7 splits" headline;
-- no per-product timing verdicts;
-- a cum-close-only COST comparator;
-- RHJ 30% applied to AAPL only;
-- no named prior art;
-- dense RESULTS prose and a private review link;
-- no 20-word cards and no chart tests;
-- hardcoded, unguarded chart captions.
-
-The full round-1 record is in this file's Git history and in `history` in `QUALITY.json`.
+`c1149241` closes all of round two's gaps except the recurring STATE and HANDOFF staleness. The full earlier records are in this file's Git history and in `history` in `QUALITY.json`.
 
 ## Scope and conduct
 
-The review used a clean export and an authorized local copy of the original captures, bounded keyless public RPC and Nasdaq reads, and public issuer documents. It made no commits, pushes, posts, outreach or transactions, and used no paid keys, Tenderly or timers. Only `QUALITY.json` and this file were changed.
+The review used a clean export, an authorized local copy of the original captures through the documented importer, bounded keyless public RPC, Nasdaq and SEC reads, and public issuer and prior-art pages. All scratch work ran on disk outside the repository. It made no commits, pushes, posts, outreach or transactions, and used no paid keys, Tenderly, timers or delegation. Only `QUALITY.json` and this file were changed.

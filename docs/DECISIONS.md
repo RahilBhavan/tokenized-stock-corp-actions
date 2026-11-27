@@ -55,3 +55,7 @@ The report figure uses the Costco price sensitivity and the split-opening timeli
 ## 2026-11-27 · Round-two review and implementation
 
 Claude Opus 5.5 independently scored the published round-one fix at `50f7957` **8/10**. The [review](QUALITY.md) and [scorecard](../QUALITY.json) refer to that head. The follow-up uses one scenario for all six xStocks equity dividends, identifies the two Apple exceptions and reports their pay-date sensitivity. SEC filings corroborate the older Apple prices via reader-supplied verification. The original Nasdaq rows remain in authorized storage. The chart now reports sampled pause boundaries and the draft kit uses product-specific observations. [Verification and pending decisions](../HANDOFF.md)
+
+## Final quality-loop decision
+
+Round three scored the published research commit c114924 at 8/10, matching round two. The trend was 6 → 8 → 8. The plateau rule and three-round limit both end the loop. The scorecard and closing documentation record the verdict on that commit. The remaining findings keep their owners in [QUALITY.json](../QUALITY.json). In earlier entries, Sol identifies the implementation model and Astra the verifying orchestrator.
