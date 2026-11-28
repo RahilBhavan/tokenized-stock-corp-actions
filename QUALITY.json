@@ -1,56 +1,130 @@
 {
   "rubric_version": 1,
-  "round": 5,
+  "round": 6,
   "reviewer": "claude-opus-5-5",
-  "reviewed_head": "5a93b0973e00188ecc3f2935b451ebd5e8cbf603",
-  "reviewed_at": "2026-11-28T20:02:05Z",
+  "reviewed_head": "18f2629571c370a5e2b7ec50b52230425a79203e",
+  "reviewed_at": "2026-11-28T21:22:19Z",
   "scores": {
-    "answer": 9,
-    "evidence": 9,
+    "answer": 10,
+    "evidence": 10,
     "reproducibility": 10,
     "usefulness": 9,
     "completeness": 10,
     "documentation": 9,
-    "post_kit": 9,
-    "code": 10
+    "post_kit": 10,
+    "code": 9
   },
   "overall": 9,
   "gaps": [
     {
-      "dimension": "evidence",
-      "issue": "The repair changed README, Draft 4 and the card 4 alt text to 'exactly 70% of prior-close gross yield, to eight decimal places'. That is true only from the unrounded source closes (I recomputed: 70% x 10,000 x D / P rounded half-up to 8 dp equals the observed 6.44347470, 6.03197906, 13.49623247 and 191.27250868 bps, and differs for Feb and Nov Apple). The linked RESULTS table, built from the 8-dp published yields, shows MSFT scenario 13.496232463 against observed 13.49623247, which a reader checking the link sees as different in the eighth decimal. RESULTS (summary bullet and #xstocks-equity-dividend-checks) still says 'within 0.000000012 bps', so the README and RESULTS describe the same result two ways. No test asserts the 8-dp equality the new wording claims.",
-      "fix": "In RESULTS #xstocks-equity-dividend-checks, state that each observed step is a whole number of 1e-8 bps and add a 'Source-close scenario, 8 dp' column (6.44347470, 6.03197906, 13.49623247, 191.27250868 for the four matches) computed by dividend_scenarios.py --xstocks; align the summary bullet with the README wording. In tests/test_report.py assert round-half-up equality at 8 dp for the four matches and inequality for Feb and Nov Apple. Or revert README/Draft 4/alt to 'matched 70% ... to the last of eight decimal places'.",
-      "owner": "agent"
-    },
-    {
-      "dimension": "answer",
-      "issue": "The new answer line covers timing only ('landed on its ex-date', 'the evening before ex-date', 'on pay day'). The question also asks how closely the changes matched the underlying actions, and that half of the answer (splits at the declared ratios; four of six xStocks dividends at 70% of gross yield, Ondo/RHJ within 0.13 bps of their stated rates) appears only in the paragraphs below.",
-      "fix": "Extend the answer line by one clause, e.g. '... and on pay day for Coinbase. Splits matched their declared ratios; four of six xStocks dividends were 70% of gross yield.'",
-      "owner": "agent"
+      "dimension": "usefulness",
+      "owner": "agent",
+      "issue": "The dividend findings rest on six xStocks equity updates, four Ondo Apple updates and a handful of November rows, so '4 of 6 at 70%' is a small-sample statement. Earlier 2026 quarterly dividends on the already-sampled tokens (for example MSFT and COST before November, and other xStocks/Ondo equities with 2026 ex-dates that have already paid) can be measured now with the existing audit.py pipeline and keyless archive reads. That would show whether the 70% rule and the evening-before timing hold beyond these events. December is time-owned and is not counted here.",
+      "fix": "Add the earlier 2026 ex-dates for the sampled symbols (ROADMAP feature 2 or 3 scoped to tokens already in config) to the event config, run the audit and replay, and report the xStocks 70% matches and timing as k of n over the larger set."
     },
     {
       "dimension": "documentation",
-      "issue": "HANDOFF's reproducibility row still cites the earlier clean-export count (28 tests, 9 skips); a clean clone of 5a93b09 runs 31 tests with 9 skips. ROADMAP.md 'Current state' says the round-four gaps are open ('there is no single answer sentence, timing-rule mutants survive, STATE gives conflicting next actions') and feature 1 repeats them, though 34a6a3d closed them. STATE's next action (round-five review) is now done.",
-      "fix": "HANDOFF: 'clean export: 31 tests, 9 original-capture skips; with originals: 37 tests'. ROADMAP: mark feature 1 done and cite round five. STATE: record round five (9/10 at 5a93b09) and make the evidence and answer fixes above the next action.",
-      "owner": "agent"
+      "owner": "agent",
+      "issue": "SOURCES.md #dividend-reference-prices still says 'The public scenario script uses the published gross yields to recompute both columns', and that the close source files remain in authorized local storage. Since the repair, dividend_scenarios.py also commits six unrounded closes (SOURCE_CLOSES: 278.12, 293.32, 313.33, 355.63, 508.29, 1097.91) and the xStocks table has a third, source-close column. SOURCES does not say these values are committed, or which three are EDGAR-corroborated (Feb, May and Aug Apple) and which three come only from the Nasdaq rows (Nov Apple, MSFT, COST).",
+      "fix": "Update that SOURCES paragraph: name SOURCE_CLOSES, give each close's source (EDGAR 424B2 for the three older Apple closes, the dated Nasdaq rows for Nov AAPL, MSFT and COST), and point to `dividend_scenarios.py --live-close` and `--check-close` for re-checks."
+    },
+    {
+      "dimension": "code",
+      "owner": "agent",
+      "issue": "Of 13 fresh single-line mutants (12 applied, one did not match), 10 are killed by the suite with authorized originals present (39 tests). Survivors: (1) reference_yields' domain guard 0 < value changed to 0 <= value survives; no test feeds a zero gross yield. (2) ROUND_HALF_UP dropped from source_close_scenario survives, but it is equivalent on this data (no ninth-decimal tie). No published number moves.",
+      "fix": "Add a reference_yields case with gross_yield_bps '0' (expect 'outside the scenario domain'), and a source_close_scenario case on a synthetic close that lands exactly on a half unit at the ninth decimal, so the rounding rule is pinned."
     },
     {
       "dimension": "completeness",
-      "issue": "The December events have not happened yet (COST pay Dec 4, MSFT pay Dec 10, NVDA ex Dec 2 / pay Dec 23, SPY ex Dec 18 / pay Jan 29), and SPY's December amount is unpublished. The capture command is ready and documented.",
-      "fix": "After each milestone, or once after February 1, 2027 00:00 ET plus 32 blocks, run HANDOFF#december-manual-rerun, confirm the SPY amount in the State Street workbook, then update RESULTS, the figure and the drafts.",
-      "owner": "time"
+      "owner": "time",
+      "issue": "The December events have not all happened (COST pay Dec 4, MSFT pay Dec 10, NVDA ex Dec 2 / pay Dec 23, SPY ex Dec 18 / pay Jan 29), and SPY's December amount is unpublished. The capture command is ready and documented.",
+      "fix": "After each milestone, or once after February 1, 2027 00:00 ET plus 32 blocks, run HANDOFF#december-manual-rerun, confirm the SPY amount in the State Street workbook, then update RESULTS, the figure and the drafts."
     },
     {
       "dimension": "post_kit",
+      "owner": "rahil",
       "issue": "Design approval of the report figure and the four Proofline cards, and whether to post, are Rahil's decisions.",
-      "fix": "Rahil reviews docs/summary.png and posts/cards/*.png and decides whether and when to post.",
-      "owner": "rahil"
+      "fix": "Rahil reviews docs/summary.png and posts/cards/*.png and decides whether and when to post."
     }
   ],
   "rahil_decisions": [
     "Approve or reject the report figure and the four X cards (Proofline identity), and decide whether and when to post.",
     "Choose whether to capture the December milestones one at a time or run the manual command once after February 1, 2027 00:00 ET + 32 blocks. A timer would need Rahil's approval."
   ],
+  "round_5_gap_status": [
+    {
+      "dimension": "evidence",
+      "status": "closed",
+      "note": "RESULTS has the source-close 8 dp column and ties 'exactly 70%' to the unrounded closes. I recomputed 0.7 x 10,000 x D / P from 293.32, 313.33, 508.29 and 1097.91: 6.44347470, 6.03197906, 13.49623247, 191.27250868, equal to the observed steps; Feb (6.54393787) and Nov Apple (5.31451227) differ. A test asserts both. Live --live-close COST-2026-11-24 matched Nasdaq."
+    },
+    {
+      "dimension": "answer",
+      "status": "closed",
+      "note": "The answer line now covers splits at declared ratios, timing by issuer, 4 of 6 xStocks at 70% and Ondo within 0.13 bps."
+    },
+    {
+      "dimension": "documentation",
+      "status": "closed",
+      "note": "Clean clone 33 tests, 9 skips, as HANDOFF says; ROADMAP feature 1 marked done; STATE records round five. One stale SOURCES paragraph (new gap)."
+    },
+    {
+      "dimension": "completeness",
+      "status": "open",
+      "note": "Time-owned December milestones; not scored."
+    },
+    {
+      "dimension": "post_kit",
+      "status": "open",
+      "note": "Rahil-owned design and posting; not scored."
+    }
+  ],
+  "round_5": {
+    "reviewed_head": "5a93b0973e00188ecc3f2935b451ebd5e8cbf603",
+    "reviewed_at": "2026-11-28T20:02:05Z",
+    "scores": {
+      "answer": 9,
+      "evidence": 9,
+      "reproducibility": 10,
+      "usefulness": 9,
+      "completeness": 10,
+      "documentation": 9,
+      "post_kit": 9,
+      "code": 10
+    },
+    "overall": 9,
+    "gaps": [
+      {
+        "dimension": "evidence",
+        "issue": "The repair changed README, Draft 4 and the card 4 alt text to 'exactly 70% of prior-close gross yield, to eight decimal places'. That is true only from the unrounded source closes (I recomputed: 70% x 10,000 x D / P rounded half-up to 8 dp equals the observed 6.44347470, 6.03197906, 13.49623247 and 191.27250868 bps, and differs for Feb and Nov Apple). The linked RESULTS table, built from the 8-dp published yields, shows MSFT scenario 13.496232463 against observed 13.49623247, which a reader checking the link sees as different in the eighth decimal. RESULTS (summary bullet and #xstocks-equity-dividend-checks) still says 'within 0.000000012 bps', so the README and RESULTS describe the same result two ways. No test asserts the 8-dp equality the new wording claims.",
+        "fix": "In RESULTS #xstocks-equity-dividend-checks, state that each observed step is a whole number of 1e-8 bps and add a 'Source-close scenario, 8 dp' column (6.44347470, 6.03197906, 13.49623247, 191.27250868 for the four matches) computed by dividend_scenarios.py --xstocks; align the summary bullet with the README wording. In tests/test_report.py assert round-half-up equality at 8 dp for the four matches and inequality for Feb and Nov Apple. Or revert README/Draft 4/alt to 'matched 70% ... to the last of eight decimal places'.",
+        "owner": "agent"
+      },
+      {
+        "dimension": "answer",
+        "issue": "The new answer line covers timing only ('landed on its ex-date', 'the evening before ex-date', 'on pay day'). The question also asks how closely the changes matched the underlying actions, and that half of the answer (splits at the declared ratios; four of six xStocks dividends at 70% of gross yield, Ondo/RHJ within 0.13 bps of their stated rates) appears only in the paragraphs below.",
+        "fix": "Extend the answer line by one clause, e.g. '... and on pay day for Coinbase. Splits matched their declared ratios; four of six xStocks dividends were 70% of gross yield.'",
+        "owner": "agent"
+      },
+      {
+        "dimension": "documentation",
+        "issue": "HANDOFF's reproducibility row still cites the earlier clean-export count (28 tests, 9 skips); a clean clone of 5a93b09 runs 31 tests with 9 skips. ROADMAP.md 'Current state' says the round-four gaps are open ('there is no single answer sentence, timing-rule mutants survive, STATE gives conflicting next actions') and feature 1 repeats them, though 34a6a3d closed them. STATE's next action (round-five review) is now done.",
+        "fix": "HANDOFF: 'clean export: 31 tests, 9 original-capture skips; with originals: 37 tests'. ROADMAP: mark feature 1 done and cite round five. STATE: record round five (9/10 at 5a93b09) and make the evidence and answer fixes above the next action.",
+        "owner": "agent"
+      },
+      {
+        "dimension": "completeness",
+        "issue": "The December events have not happened yet (COST pay Dec 4, MSFT pay Dec 10, NVDA ex Dec 2 / pay Dec 23, SPY ex Dec 18 / pay Jan 29), and SPY's December amount is unpublished. The capture command is ready and documented.",
+        "fix": "After each milestone, or once after February 1, 2027 00:00 ET plus 32 blocks, run HANDOFF#december-manual-rerun, confirm the SPY amount in the State Street workbook, then update RESULTS, the figure and the drafts.",
+        "owner": "time"
+      },
+      {
+        "dimension": "post_kit",
+        "issue": "Design approval of the report figure and the four Proofline cards, and whether to post, are Rahil's decisions.",
+        "fix": "Rahil reviews docs/summary.png and posts/cards/*.png and decides whether and when to post.",
+        "owner": "rahil"
+      }
+    ]
+  },
   "round_4_gap_status": [
     {
       "dimension": "documentation",
@@ -161,6 +235,11 @@
       "round": 5,
       "overall": 9,
       "head": "5a93b0973e00188ecc3f2935b451ebd5e8cbf603"
+    },
+    {
+      "round": 6,
+      "overall": 9,
+      "head": "18f2629571c370a5e2b7ec50b52230425a79203e"
     }
   ]
 }

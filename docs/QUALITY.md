@@ -1,3 +1,56 @@
+# Quality review, round 6
+
+- Rubric version 1. Reviewer: claude-opus-5-5 (builder: a different model family). Reviewed head `18f2629571c370a5e2b7ec50b52230425a79203e` (clean, equal to origin/main). Reviewed at 2026-11-28T21:22:19Z.
+- Scope: wrote only `QUALITY.json` and this file. Heavy runs went through the workload gate. Network reads: one `verify_results.py --live` and one `--live-close`. The authorized originals were copied into a scratch clone for the mutant runs and deleted afterwards.
+
+**Overall 9/10 (rounds 6, 8, 8, 9, 9, 9).** The round-five evidence and answer gaps are closed, and I verified the 'exactly 70% at eight decimals' claim from the source closes myself. Evidence and Post kit rise to 10. Three agent items hold it at 9: a small dividend sample that earlier 2026 events could widen now, one SOURCES paragraph that predates the committed closes, and one untested domain guard.
+
+| Dimension | R5 | R6 | One-line reason |
+| --- | ---: | ---: | --- |
+| Answer | 9 | 10 | One answer line now covers both timing and magnitude. |
+| Evidence | 9 | 10 | 70% claim tied to unrounded closes, shown in its own column and tested; I recomputed all six. |
+| Reproducibility | 10 | 10 | Clean clone 33 tests (9 skips) OK; verifier 50 rows; both tables match RESULTS; live row and live close matched. |
+| Usefulness | 9 | 9 | Confirms and extends the October ledger; sample could be widened now with earlier 2026 events. |
+| Completeness | 10 | 10 | Brief delivered; December waits on dates. |
+| Documentation | 9 | 9 | SOURCES still describes the scenario script as using only published yields. |
+| Post kit | 9 | 10 | Draft 4 and card alt text carry the unrounded-close qualifier; one claim per draft. Design approval is Rahil's. |
+| Code | 10 | 9 | 10/12 fresh mutants killed; zero-yield boundary untested (rounding survivor is equivalent). |
+| **Overall (lowest)** | **9** | **9** | |
+
+## Commands run
+
+| Check | Result |
+| --- | --- |
+| Fresh clone `python3 -m unittest discover -s tests` | 33 tests, 9 skipped, OK (39 OK with originals) |
+| `verify_results.py` | 16 + 4 + 14 + 2 + 14 rows checked, exit 0 |
+| `dividend_scenarios.py`, `--xstocks`, `render_summary.py --svg` | exit 0; xStocks table equals RESULTS verbatim |
+| `verify_results.py --live AAPL-2026-11-12-coinbase-base` | Matched live chain evidence |
+| `dividend_scenarios.py --live-close COST-2026-11-24` | Matched Nasdaq gross yield |
+
+## Fresh mutants (13; 12 applied; each reverted, tree clean)
+
+10 killed, including the Nov Apple close, the ex-adjusted formula, the Coinbase 65% fraction, the yield-consistency check, the SPY exclusion, the measured-status filter, the Ondo window edge, the 00:30 UTC guide, the ex-day verdict and the pay-delta sign. Survivors: the zero-yield domain edge (real) and ROUND_HALF_UP (equivalent on data).
+
+## Round-5 gaps
+
+| Gap | Status |
+| --- | --- |
+| Evidence: 'exactly 70%' vs rounded table | Closed |
+| Answer: timing-only line | Closed |
+| Documentation: HANDOFF count, ROADMAP, STATE | Closed |
+| Completeness: December (time) | Open, not scored |
+| Post kit: design approval (Rahil) | Open, not scored |
+
+## Remaining agent fixes
+
+1. Usefulness: add earlier 2026 dividends of the sampled tokens and report k of n.
+2. Documentation: update the SOURCES close paragraph for the committed SOURCE_CLOSES.
+3. Code: test a zero gross yield and a half-unit rounding tie.
+
+Rahil: figure and card approval, posting, December capture choice.
+
+---
+
 # Quality review, round 5
 
 - Rubric version: 1
