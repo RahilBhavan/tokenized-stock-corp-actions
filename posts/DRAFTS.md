@@ -28,8 +28,8 @@ Each draft has one card and matching alt text. The summary figure is for the rep
 
 ## 4. xStocks equity dividends
 
-> Four of six xStocks equity dividend updates matched 70% of prior-close gross yield within 0.000000012 basis points. February and November Apple differed. Actual withholding remains unknown.
+> Four of six xStocks dividend updates were exactly 70% of the prior-close yield, to eight decimal places. February and November Apple were not.
 
-![4 of 6 sampled xStocks equity dividend updates came within 0.000000012 basis points of 70% of gross yield using the prior close. Actual withholding is unknown.](cards/xstocks-dividends.png)
+![4 of 6 sampled xStocks equity dividend updates were 70% of gross yield using the prior close, to eight decimal places. Actual withholding is unknown.](cards/xstocks-dividends.png)
 
 [All six xStocks scenario comparisons](https://github.com/RahilBhavan/tokenized-stock-corp-actions/blob/main/docs/RESULTS.md#xstocks-equity-dividend-checks)

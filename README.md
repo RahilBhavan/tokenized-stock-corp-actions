@@ -2,9 +2,11 @@
 
 This independent audit asks when sampled 2026 stock splits and dividends changed token multipliers on xStocks, Ondo Global Markets, Coinbase B20 and Robinhood Jersey, and how closely those changes matched the underlying actions.
 
+**Answer.** In the November sample, every split landed on its ex-date. Dividends landed the evening before ex-date on xStocks, Ondo and Robinhood Jersey, and on pay day for Coinbase. Detail and exceptions follow.
+
 **Splits.** Two underlying splits (SOXX 3:1 and SNDK 8:1) reached seven token deployments. All seven deployments adjusted on their New York ex-dates at the declared ratios to economic precision. SOXXon was 125 wei below exactly 3×, a relative shortfall of about 4.16 × 10⁻¹⁷. [Split results](docs/RESULTS.md#splits)
 
-**Dividends.** The sampled November xStocks, Ondo and Robinhood Jersey updates landed between 20:05:52 and 21:13:20 ET on the evening before ex-date, at the start of the overnight session that trades as the ex-date. Coinbase Apple updated on pay day, four days after ex-date. SPYx’s likely September update arrived 43 days after ex-date and one day after SPY paid. Four of six xStocks equity dividend updates matched 70% of prior-close gross yield within 0.000000012 bps. February Apple (−0.30191 bps) and November Apple (+0.00102 bps) were the exceptions. Actual withholding remains unknown. [Dates and timing rules](docs/RESULTS.md#dividends) · [Denominator sensitivity](docs/RESULTS.md#dividend-denominator-sensitivity)
+**Dividends.** The sampled November xStocks, Ondo and Robinhood Jersey updates landed between 20:05:52 and 21:13:20 ET on the evening before ex-date, at the start of the overnight session that trades as the ex-date. Coinbase Apple updated on pay day, four days after ex-date. SPYx’s likely September update arrived 43 days after ex-date and one day after SPY paid. Four of six xStocks equity dividend updates were exactly 70% of prior-close gross yield, to eight decimal places in bps. February Apple (−0.30191 bps) and November Apple (+0.00102 bps) were the exceptions. Actual withholding remains unknown. [Dates and timing rules](docs/RESULTS.md#dividends) · [Denominator sensitivity](docs/RESULTS.md#dividend-denominator-sensitivity)
 
 ![Report figure showing the timing of two stock splits across seven deployments relative to the regular open and Costco’s observed Ondo adjustment between the two denominator scenarios.](docs/summary.png)
 
@@ -72,7 +74,7 @@ See the [dated queue and full rerun command](HANDOFF.md#december-manual-rerun). 
 - [Method](docs/METHOD.md) lists contract surfaces and measurement rules.
 - [Sources](docs/SOURCES.md) records provenance, capture hashes and access.
 - [Decisions](docs/DECISIONS.md) records design choices and the independent review history.
-- [Quality review](docs/QUALITY.md) records the independent round-three findings at the reviewed commit.
+- [Quality review](docs/QUALITY.md) records the independent round-four review (9/10 at `a8e0ab6`), with the round-three findings it supersedes.
 - [Draft posts and cards](posts/DRAFTS.md) are available for design review.
 
 ## Sources

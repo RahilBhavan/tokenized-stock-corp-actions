@@ -93,6 +93,52 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(result["seconds_from_promise_reference"], -181)
         self.assertEqual(result["seconds_from_prior_calendar_day_20_et"], 419)
 
+    def test_ondo_dividend_window_edges(self):
+        event = {"ex_date": "2026-09-18", "kind": "dividend"}
+        target = {"product": "ondo", "promise": {"rule": "ondo_dividend_window"}}
+
+        def verdict(block_time):
+            return audit.timing(event, target, {"effective_block_time": block_time, "event_effective_time": None})
+        window = "within_documented_possible_halt_window"
+        outside = "outside_documented_possible_halt_window"
+        # 20:00 ET on 2026-09-17 is 00:00:00Z; the window is 19:50:00 to 20:10:00 ET inclusive.
+        self.assertEqual(verdict("2026-09-17T23:49:59Z")["reference_verdict"], outside)
+        early = verdict("2026-09-17T23:50:00Z")
+        self.assertEqual(early["reference_verdict"], window)
+        self.assertEqual(early["seconds_from_prior_calendar_day_20_et"], -600)
+        self.assertEqual(verdict("2026-09-18T00:10:00Z")["reference_verdict"], window)
+        self.assertEqual(verdict("2026-09-18T00:10:01Z")["reference_verdict"], outside)
+        self.assertEqual(verdict("2026-09-18T00:10:00Z")["seconds_from_promise_reference"], 0)
+
+    def test_ex_day_verdict_before_on_and_after(self):
+        event = {"ex_date": "2026-11-19", "pay_date": "2026-12-10", "kind": "dividend"}
+        target = {"product": "ondo"}
+
+        def timed(block_time):
+            return audit.timing(event, target, {"effective_block_time": block_time, "event_effective_time": None})
+        # ET midnight is 05:00Z in November.
+        self.assertEqual(timed("2026-11-19T04:59:59Z")["ex_day_verdict"], "before_ex_date")
+        on_ex = timed("2026-11-19T05:00:00Z")
+        self.assertEqual(on_ex["ex_day_verdict"], "on_ex_date")
+        self.assertEqual(on_ex["ex_calendar_day_delta_et"], 0)
+        self.assertEqual(timed("2026-11-20T05:00:00Z")["ex_day_verdict"], "after_ex_date")
+
+    def test_xstocks_guide_is_0030_utc_the_day_after_ex_date(self):
+        event = {"ex_date": "2026-11-19", "kind": "dividend"}
+        target = {"product": "xstocks", "promise": {"rule": "xstocks_guide"}}
+
+        def timed(block_time, scheduled):
+            return audit.timing(event, target, {"effective_block_time": block_time, "event_effective_time": scheduled})
+        exact = timed("2026-11-20T00:30:00Z", "2026-11-20T00:30:00Z")
+        self.assertEqual(exact["reference_verdict"], "schedule_matches_current_guide")
+        self.assertEqual(exact["xstocks_current_dividend_guide"]["utc"], "2026-11-20T00:30:00Z")
+        self.assertEqual(exact["xstocks_current_dividend_guide"]["seconds_from_reference"], 0)
+        self.assertEqual(exact["seconds_from_promise_reference"], 0)
+        self.assertEqual(timed("2026-11-20T01:30:00Z", "2026-11-20T01:30:00Z")["reference_verdict"],
+                         "schedule_differs_from_current_guide")
+        self.assertEqual(timed("2026-11-20T00:30:00Z", None)["reference_verdict"],
+                         "only_actual_block_available_for_guide_comparison")
+
     def test_cutoff_and_repeated_header_times(self):
         reader = audit.Reader(4663)
         reader.epoch = [0, 1, 1, 1, 2, 2, 4, 5].__getitem__

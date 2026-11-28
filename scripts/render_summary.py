@@ -217,9 +217,9 @@ def cards(splits, dividends):
         "xstocks-dividends": card("xStocks equity dividend updates",
                                   (f"{matches} of {len(equities)} matched", f"{retained} of yield"),
                                   "Gross yield based on the prior close",
-                                  f"{matches} of {len(equities)} sampled xStocks equity dividend updates came within "
-                                  f"{XSTOCKS_MATCH_TOLERANCE_BPS:f} basis points of {retained} of gross yield "
-                                  "using the prior close. Actual withholding is unknown."),
+                                  f"{matches} of {len(equities)} sampled xStocks equity dividend updates were "
+                                  f"{retained} of gross yield using the prior close, to eight decimal places. "
+                                  "Actual withholding is unknown."),
     }
 
 

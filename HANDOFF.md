@@ -1,8 +1,6 @@
 # Handoff
 
-Round four is awaiting Claude Opus 5.5 capacity. Two review attempts returned “Claude API rate limit reached” before scoring published research commit `9b303bd`. Resume with a fresh independent review of that commit when capacity returns. The latest completed score is 8/10 on `c114924`.
-
-The last independent score was **8/10** for [published commit c114924](https://github.com/RahilBhavan/tokenized-stock-corp-actions/commit/c1149241b61626f003f964bd2e5d6a1b417d1fe5). The 6 → 8 → 8 history and round-three findings apply to their reviewed commits. The reopened loop addresses the agent-owned findings here. [Scorecard](QUALITY.json) · [Independent findings](docs/QUALITY.md)
+Round four scored **9/10** on `a8e0ab6` (history 6 → 8 → 8 → 9). The repair commit closes its agent-owned gaps and awaits a round-five independent review. [Scorecard](QUALITY.json) · [Independent findings](docs/QUALITY.md)
 
 Two underlying stock splits produced seven deployment observations. The earlier Apple follow-up adds three Ondo BNB replayed transitions and one RHJ replayed transition with likely dividend attribution. The results give exact November clock bounds and identify the scope of the oracle pause flags. The source register credits the October 8 ledger's published 0.7× step and documents the additional archive evidence. [Results](docs/RESULTS.md) · [Ledger overlap](docs/SOURCES.md#prior-art)
 
@@ -20,7 +18,7 @@ The [earlier Apple capture command](docs/SOURCES.md#earlier-apple-source-checks)
 | --- | --- |
 | Answer | README and Results distinguish two underlying splits and seven deployments. The November evening range is tested at both endpoints. |
 | Evidence | The four earlier Apple discoveries reproduced with keyless RPC, and all public fields agree with the captured rows. Receipts and adjacent state establish the steps. Attribution for these four uses timing, size and continuity. |
-| Reproducibility | `python3 -m unittest discover -s tests -v` on Python 3.14.8 reported 28 tests with nine original-capture skip entries in a clean export and 34 tests with no skips with authorized originals. `python3 scripts/replay.py` reproduced the five observability rows. The original-input hashes and four byte-for-byte replays matched. |
+| Reproducibility | With authorized originals after the round-four repair, `python3 -m unittest discover -s tests -v` reports 37 tests (three new timing-rule tests, 34 before); the earlier clean-export run on Python 3.14.8 reported 28 tests with nine original-capture skip entries in a clean export and 34 tests with no skips with authorized originals. `python3 scripts/replay.py` reproduced the five observability rows. The original-input hashes and four byte-for-byte replays matched. |
 | Usefulness | The October 8 JSON file's three xStocks 0.7× rows, August Apple activation and rounded multipliers were checked directly. The later Solana AAPLon level corroborates the BNB post-August level. |
 | Completeness | The earlier Apple capture and replay matched byte for byte. The clean December command with `--as-of 2026-11-01T00:00:00Z` yielded 14 pending rows and byte-identical replay. A second clean capture with `--as-of 2026-11-26T19:59:00Z --target COST-2026-11-24-rhj-rh --target MSFT-2026-11-19-ondo-bnb` matched both published cutoff rows on all public fields. |
 | Documentation | `git diff --check` passed. The working documentation uses the independent scores only for the reviewed commits. The original scorecards and code license agree byte for byte with the public baseline. |
