@@ -4,7 +4,7 @@
 - The sampled Ondo BNB oracle pause boundaries spanned 17h 08m 09s for SOXXon and 15h 44m 25s for SNDKon, both across the regular-session open.
 - In November, sampled xStocks, Ondo and Robinhood Jersey dividends applied between 20:05:52 and 21:13:20 ET on the evening before ex-date, at the start of the overnight session that trades as the ex-date. Coinbase Apple applied on pay day, four calendar days after ex-date.
 - SPYx’s likely September dividend update landed 43 calendar days after ex-date and one day after payment.
-- Four of six sampled xStocks equity dividend updates matched a prior-close scenario assuming 30% withholding within 0.000000012 bps. November Apple was 0.00102 bps above it and February Apple was 0.30191 bps below it. All four sampled Ondo Apple updates and November Microsoft were within 0.13 bps of that scenario. Ondo Costco fell between the two price conventions.
+- Four of six sampled xStocks equity dividend updates equalled, at eight decimal places, a prior-close scenario assuming 30% withholding (computed from the unrounded close; within 0.000000012 bps from the rounded published yields). November Apple was 0.00102 bps above it and February Apple was 0.30191 bps below it. All four sampled Ondo Apple updates and November Microsoft were within 0.13 bps of that scenario. Ondo Costco fell between the two price conventions.
 
 The November 26, 2026 19:59 UTC cutoff includes 20 historical deployment observations across seven events and six further November observations across MSFT and COST. The four earlier Apple additions are three Ondo BNB rows and one RHJ row with likely dividend attribution. [Baseline rows](../evidence/slice2/historical-results.ndjson) · [Earlier Apple rows](../evidence/apple-followup/results.ndjson) · [Follow-up rows](../evidence/repair/december-cutoff.ndjson)
 
@@ -174,18 +174,18 @@ The conditional net scenarios use 70% of gross for Ondo U.S. company dividends a
 
 #### xStocks equity dividend checks
 
-The ledger already reported xStocks updates near 0.7× gross yield, including the August Apple transition. Four observations (May and August Apple, Microsoft and Costco) fall within **0.000000012 bps** of 70% of the prior-close gross yield. [Ledger overlap](SOURCES.md#prior-art) · [Error bound](METHOD.md#timing-and-amount)
+The ledger already reported xStocks updates near 0.7× gross yield, including the August Apple transition. Four observations (May and August Apple, Microsoft and Costco) equal 70% of the prior-close gross yield at eight decimal places when computed from the unrounded close, and fall within **0.000000012 bps** of it when computed from the rounded published yields. [Ledger overlap](SOURCES.md#prior-art) · [Error bound](METHOD.md#timing-and-amount)
 
-The public gross yields are rounded to eight bps decimal places before this calculation, so the last digits of the residuals can differ when calculated from the original closes. Recomputing from the source closes gives the same four matches at this tolerance. The mechanical ex-adjusted reference is farther from all six observations in absolute bps.
+Each observed step is a whole number of 10⁻⁸ bps. The public gross yields are rounded to eight bps decimal places before the residual columns are calculated, so their last digits can differ from a calculation on the original closes. The **source-close column** computes 70% × 10,000 × cash ÷ close from the unrounded Nasdaq close (listed in `SOURCE_CLOSES` in `scripts/dividend_scenarios.py`) and rounds half-up to eight decimals. It equals the observed step for the four matches (May and August Apple, Microsoft, Costco) and differs for February and November Apple. **The "exactly 70% to eight decimals" statement holds only from these unrounded closes.** From the rounded published yields the same four rows differ in the ninth decimal, by up to 0.000000007 bps. A test asserts the equalities and inequalities. The mechanical ex-adjusted reference is farther from all six observations in absolute bps.
 
-| Ex-date | Observed (bps) | Prior-close scenario (bps) | Residual vs prior close (bps) | Residual vs ex-adjusted (bps) | Price implied by 70% cash |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 2026-02-09 AAPL | 6.24202685 | 6.543937869 | −0.301911015 | −0.308034328 | $291.57 |
-| 2026-05-11 AAPL | 6.44347470 | 6.443474702 | −0.000000002 | −0.005936662 | $293.32 |
-| 2026-08-10 AAPL | 6.03197906 | 6.031979065 | −0.000000005 | −0.005202312 | $313.33 |
-| 2026-11-12 AAPL | 5.31552866 | 5.314512273 | +0.001016387 | −0.003021542 | $355.56 |
-| 2026-11-19 MSFT | 13.49623247 | 13.496232463 | +0.000000007 | −0.026071444 | $508.29 |
-| 2026-11-24 COST | 191.27250868 | 191.272508679 | +0.000000001 | −5.373276081 | $1097.91 |
+| Ex-date | Observed (bps) | Prior-close scenario (bps) | Source-close scenario, 8 dp (bps) | Residual vs prior close (bps) | Residual vs ex-adjusted (bps) | Price implied by 70% cash |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2026-02-09 AAPL | 6.24202685 | 6.543937869 | 6.54393787 | −0.301911015 | −0.308034328 | $291.57 |
+| 2026-05-11 AAPL | 6.44347470 | 6.443474702 | 6.44347470 | −0.000000002 | −0.005936662 | $293.32 |
+| 2026-08-10 AAPL | 6.03197906 | 6.031979065 | 6.03197906 | −0.000000005 | −0.005202312 | $313.33 |
+| 2026-11-12 AAPL | 5.31552866 | 5.314512273 | 5.31451227 | +0.001016387 | −0.003021542 | $355.56 |
+| 2026-11-19 MSFT | 13.49623247 | 13.496232463 | 13.49623247 | +0.000000007 | −0.026071444 | $508.29 |
+| 2026-11-24 COST | 191.27250868 | 191.272508679 | 191.27250868 | +0.000000001 | −5.373276081 | $1097.91 |
 
 The last column solves `P = 10,000 × 0.70 × D / observed_bps`. Holding the net fraction fixed makes the price identifiable in the scenario only. February Apple applied on its February 12 pay date. Its implied $291.57 reference exceeds both the prior close and the pay-date close. The pay-date close yields 6.95373 bps under the same assumption, 0.71170 bps above the observed change. November Apple’s implied reference is slightly below its prior close. Using its November 16 pay-date close increases the scenario to 5.35745 bps, 0.04192 bps above the observed change. [Dated close sources and recomputation](SOURCES.md#apple-close-corroboration)
 

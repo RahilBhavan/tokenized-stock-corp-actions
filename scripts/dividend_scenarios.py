@@ -3,7 +3,7 @@
 
 import argparse
 from datetime import date, timedelta
-from decimal import Decimal, InvalidOperation, localcontext
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP, localcontext
 import json
 
 import audit
@@ -24,6 +24,15 @@ CLOSE_DATES = {
     APPLE_PAY: "2026-11-16",
 }
 BP = Decimal(10000)
+# Unrounded Nasdaq regular-session closes (USD) used for the prior-close denominator.
+SOURCE_CLOSES = {
+    "AAPL-2026-02-09": Decimal("278.12"),
+    "AAPL-2026-05-11": Decimal("293.32"),
+    "AAPL-2026-08-10": Decimal("313.33"),
+    "AAPL-2026-11-12": Decimal("355.63"),
+    "MSFT-2026-11-19": Decimal("508.29"),
+    "COST-2026-11-24": Decimal("1097.91"),
+}
 XSTOCKS_RETAINED = Decimal("0.70")
 XSTOCKS_GROSS_YIELD_ROUNDING_BPS = XSTOCKS_RETAINED * Decimal("0.000000005")
 XSTOCKS_MATCH_TOLERANCE_BPS = Decimal("0.000000012")
@@ -114,9 +123,10 @@ def xstocks_table(rows):
     gross = {event["id"]: Decimal(event["gross_usd"]) for event in audit.load(audit.PUBLIC_CONFIG)["events"]
              if event["gross_usd"] is not None}
     lines = [
-        "| Ex-date | Observed (bps) | Prior-close scenario (bps) | Residual vs prior close (bps) |"
+        "| Ex-date | Observed (bps) | Prior-close scenario (bps) | Source-close scenario, 8 dp (bps) |"
+        " Residual vs prior close (bps) |"
         " Residual vs ex-adjusted (bps) | Price implied by 70% cash |",
-        "| --- | ---: | ---: | ---: | ---: | ---: |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for row in rows:
         values = scenario(row, yields)
@@ -126,9 +136,19 @@ def xstocks_table(rows):
         residuals = f"{prior:+.9f} | {ex_adjusted:+.9f}".replace("-", "−")
         lines.append(
             f'| {row["ex_date_et"]} {row["symbol"]} | {observed:.8f} | {values["net"][0]:.9f} |'
+            f' {source_close_scenario(row["event"]):.8f} |'
             f' {residuals} | ${implied_price:.2f} |'
         )
     return "\n".join(lines)
+
+
+def source_close_scenario(key):
+    """70% of gross yield from the unrounded source close, rounded half-up to 8 dp (bps)."""
+    gross = Decimal(public_event(key)["gross_usd"])
+    with localcontext() as ctx:
+        ctx.prec = 45
+        value = XSTOCKS_RETAINED * BP * gross / SOURCE_CLOSES[key]
+    return value.quantize(Decimal("1e-8"), rounding=ROUND_HALF_UP)
 
 
 def public_event(key):

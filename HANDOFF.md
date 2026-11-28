@@ -1,6 +1,6 @@
 # Handoff
 
-Round four scored **9/10** on `a8e0ab6` (history 6 → 8 → 8 → 9). The repair commit closes its agent-owned gaps and awaits a round-five independent review. [Scorecard](QUALITY.json) · [Independent findings](docs/QUALITY.md)
+Round five scored **9/10** on `5a93b09` (history 6 → 8 → 8 → 9 → 9). The round-five repair commit closes its agent-owned gaps (source-close column and test, answer line, stale counts) and awaits a round-six independent review. [Scorecard](QUALITY.json) · [Independent findings](docs/QUALITY.md)
 
 Two underlying stock splits produced seven deployment observations. The earlier Apple follow-up adds three Ondo BNB replayed transitions and one RHJ replayed transition with likely dividend attribution. The results give exact November clock bounds and identify the scope of the oracle pause flags. The source register credits the October 8 ledger's published 0.7× step and documents the additional archive evidence. [Results](docs/RESULTS.md) · [Ledger overlap](docs/SOURCES.md#prior-art)
 
@@ -18,12 +18,12 @@ The [earlier Apple capture command](docs/SOURCES.md#earlier-apple-source-checks)
 | --- | --- |
 | Answer | README and Results distinguish two underlying splits and seven deployments. The November evening range is tested at both endpoints. |
 | Evidence | The four earlier Apple discoveries reproduced with keyless RPC, and all public fields agree with the captured rows. Receipts and adjacent state establish the steps. Attribution for these four uses timing, size and continuity. |
-| Reproducibility | With authorized originals after the round-four repair, `python3 -m unittest discover -s tests -v` reports 37 tests (three new timing-rule tests, 34 before); the earlier clean-export run on Python 3.14.8 reported 28 tests with nine original-capture skip entries in a clean export and 34 tests with no skips with authorized originals. `python3 scripts/replay.py` reproduced the five observability rows. The original-input hashes and four byte-for-byte replays matched. |
+| Reproducibility | After the round-five repair, `python3 -m unittest discover -s tests -v` reports **33 tests with 9 original-capture skips** in a clean export of tracked files, and **39 tests with no skips** with authorized originals (two new tests: source-close equality, README answer line). `python3 scripts/verify_results.py` checked 50 rows and `python3 scripts/replay.py` reproduced the five observability rows. The tracked PNGs re-rendered byte-for-byte. |
 | Usefulness | The October 8 JSON file's three xStocks 0.7× rows, August Apple activation and rounded multipliers were checked directly. The later Solana AAPLon level corroborates the BNB post-August level. |
 | Completeness | The earlier Apple capture and replay matched byte for byte. The clean December command with `--as-of 2026-11-01T00:00:00Z` yielded 14 pending rows and byte-identical replay. A second clean capture with `--as-of 2026-11-26T19:59:00Z --target COST-2026-11-24-rhj-rh --target MSFT-2026-11-19-ondo-bnb` matched both published cutoff rows on all public fields. |
 | Documentation | `git diff --check` passed. The working documentation uses the independent scores only for the reviewed commits. The original scorecards and code license agree byte for byte with the public baseline. |
 | Post kit | All four direct Results links returned HTTP 200 and their headings exist on public `main`. The exact rendered assets, word counts and inspection are recorded below. |
-| Code | `python3 scripts/verify_results.py` checked 50 rows. `python3 scripts/dividend_scenarios.py` and `python3 scripts/dividend_scenarios.py --xstocks` reproduced both tables. Tests check the tolerance margin against unrounded closes and reject changed scenario inputs. |
+| Code | `python3 scripts/verify_results.py` checked 50 rows. `python3 scripts/dividend_scenarios.py` and `python3 scripts/dividend_scenarios.py --xstocks` reproduced both tables. `--xstocks` now prints a source-close scenario column (8 dp, half-up, from the unrounded closes). A test asserts it equals the observed step for the four matches and differs for February and November Apple. Tests also check the tolerance margin and reject changed scenario inputs. |
 
 These additional public commands matched live state and price evidence.
 

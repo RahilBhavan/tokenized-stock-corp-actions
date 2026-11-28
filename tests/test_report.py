@@ -43,6 +43,38 @@ class ReportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "outside the scenario domain"):
             dividends.reference_yields([dict(rows["COST-2026-11-24-ondo-bnb"], gross_yield_bps="10000")])
 
+    def test_source_close_scenario_equals_observed_at_eight_decimals(self):
+        rows = {row["event"]: row for row in dividends.xstocks_equity_dividends(self.dividends)}
+        matches = {"AAPL-2026-05-11": "6.44347470", "AAPL-2026-08-10": "6.03197906",
+                   "MSFT-2026-11-19": "13.49623247", "COST-2026-11-24": "191.27250868"}
+        exceptions = {"AAPL-2026-02-09": "6.54393787", "AAPL-2026-11-12": "5.31451227"}
+        self.assertEqual(set(rows), set(matches) | set(exceptions))
+        for key, row in rows.items():
+            with self.subTest(event=key):
+                scenario = dividends.source_close_scenario(key)
+                observed = Decimal(f"{dividends.observed_bps(row):.8f}")
+                self.assertEqual(f"{scenario:.8f}", matches.get(key) or exceptions[key])
+                if key in matches:
+                    self.assertEqual(scenario, observed)
+                else:
+                    self.assertNotEqual(scenario, observed)
+                # The pinned close must itself reproduce the published eight-decimal gross yield.
+                dividends.check_close(key, dividends.public_event(key),
+                                      str(dividends.SOURCE_CLOSES[key]), self.yields)
+        # From the rounded published yields the match is only to the ninth decimal, which the README discloses.
+        rounded = dividends.scenario(rows["MSFT-2026-11-19"], self.yields)["net"][0]
+        self.assertNotEqual(rounded, Decimal("13.49623247"))
+        report = (audit.ROOT / "docs/RESULTS.md").read_text()
+        self.assertIn("holds only from these unrounded closes", report)
+        self.assertIn("unrounded source closes", (audit.ROOT / "README.md").read_text())
+
+    def test_readme_answer_line_covers_splits_and_dividends(self):
+        answer = next(line for line in (audit.ROOT / "README.md").read_text().splitlines()
+                      if line.startswith("**Answer.**"))
+        for phrase in ("every split landed on its ex-date at its declared ratio", "evening before ex-date",
+                       "pay day for Coinbase", "Four of six xStocks", "70%"):
+            self.assertIn(phrase, answer)
+
     def test_all_six_xstocks_equity_scenarios(self):
         rows = dividends.xstocks_equity_dividends(self.dividends)
         expected = {

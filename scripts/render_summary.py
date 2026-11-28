@@ -218,7 +218,7 @@ def cards(splits, dividends):
                                   (f"{matches} of {len(equities)} matched", f"{retained} of yield"),
                                   "Gross yield based on the prior close",
                                   f"{matches} of {len(equities)} sampled xStocks equity dividend updates were "
-                                  f"{retained} of gross yield using the prior close, to eight decimal places. "
+                                  f"{retained} of gross yield using the prior close, to eight decimal places from the unrounded closes. "
                                   "Actual withholding is unknown."),
     }
 
