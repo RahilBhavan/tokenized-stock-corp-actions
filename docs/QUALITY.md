@@ -1,3 +1,62 @@
+# Quality review, round 4
+
+- Rubric version: 1
+- Reviewer: claude-opus-5-5. The builder was GPT-6.2 Sol, so the reviewer comes from a different model family. Fresh pass; every check was rerun.
+- Reviewed head: `a8e0ab67a765c1e10561744c7fca9d60346c49ad`, clean tree, equal to `origin/main`. The research commit is `9b303bd`; `a8e0ab6` changes only STATE and HANDOFF.
+- Reviewed at: 2026-11-28T19:05:55Z
+- Scope: wrote only `QUALITY.json` and this file. Network reads were two `verify_results.py --live` calls through public RPC. Runs went through the workload gate.
+
+**Overall 9/10 (rounds: 6, 8, 8, 9).** The round-three fixes landed: two splits across seven deployments everywhere, exact evening bounds, the ledger's 0.7× credited, the earlier Apple transitions captured and the tolerance derived. Documentation (two conflicting next actions in STATE), the timing-rule tests, a missing one-line answer and one over-precise draft keep it at 9. December events are pending on time and do not count.
+
+| Dimension | R3 | R4 | One-line reason |
+| --- | ---: | ---: | --- |
+| Answer | 9 | 9 | Splits and dividends are both answered, with two splits across seven deployments. There is no single answer sentence; the lead is two paragraphs with about ten numbers. |
+| Evidence | 9 | 10 | Precision nits fixed. The earlier Apple rows carry "likely" attribution with timing, size and continuity stated next to them. Every number I recomputed matched. |
+| Reproducibility | 10 | 10 | Clean export: 28 tests (9 original-capture skips) OK, verifier checks 50 rows, both scenario tables regenerate, SVG renders. Figure and all four cards rebuild byte-identical with rsvg-convert. Live RPC matched two new August rows. |
+| Usefulness | 9 | 9 | Prior-art overlap is now stated honestly. The study confirms and extends the ledger rather than overturning it, and the sample is small until December lands. |
+| Completeness | 9 | 10 | Earlier Apple history captured for Ondo BNB and RHJ, with exclusions explained. The remaining December rows wait on dates. |
+| Documentation | 8 | 9 | Agent names removed. STATE now gives two different next actions in consecutive paragraphs, and STATE/HANDOFF/README still describe round four as pending. |
+| Post kit | 8 | 9 | Card 1 and card 4 fixed and clear. Draft 4's "within 0.000000012 basis points" is noise for a general reader. |
+| Code | 9 | 9 | Tolerance derived with margin tests; Coinbase fixture recomputes timing. The Ondo window's 10-minute lead edge is untested, and two timing-verdict mutants are caught only by the verifier, not the unit suite. |
+| **Overall (lowest)** | **8** | **9** | |
+
+## Commands run
+
+| Check | Result |
+| --- | --- |
+| `git archive HEAD` into scratch; `python3 -m unittest discover -s tests` | 28 tests, 9 skipped, OK. In the authorized checkout: 34 tests, OK. |
+| `verify_results.py` | 16 + 4 + 14 + 2 + 14 rows checked, exit 0 |
+| `dividend_scenarios.py`, `--xstocks` | Both tables match RESULTS |
+| `render_summary.py --svg`; PNG rebuild and `cmp` | SVG written; `docs/summary.png` and all four cards byte-identical |
+| `verify_results.py --live AAPL-2026-08-10-ondo-bnb` and `…-rhj-rh` | Matched live chain evidence for both |
+| `dividend_scenarios.py --check-close AAPL-2026-08-10 313.33` | Matched gross yield 8.61711295 bps |
+| Spot checks | Ondo BNB Aug: 1.003376073740221058 / 1.002771133005644702 − 1 = 6.032690 bps, 0.00071 above the 6.031979 scenario (0.27 / 313.33 × 0.7). RHJ Aug: 5.660806 bps, 0.37118 below. README's "within 0.13 bps" covers Ondo Apple (≤0.0158) and MSFT Ondo (−0.12254); Costco Ondo +3.93793 / −1.43535. SOXXon split residual −125 wei. |
+
+## Mutation probe (14 single-line mutants; unit suite plus `verify_results.py`)
+
+Killed (13): split residual order, split expected without −1, bps over `after`, ex-adjusted formula, Coinbase 65%→70%, ex-day verdict `<`→`<=` (verifier only), tolerance ×10⁵, xStocks guide 00:30→01:30 (verifier only), implied price without 70%, Ondo pause guard, pay delta sign, net equals gross, exact split with 1,000-wei slack.
+Survived (1): Ondo dividend window without the 10-minute lead (`session - 600` → `session`); equivalent on the data because no update falls between 19:50 and 20:00 ET.
+
+## Round-3 gaps
+
+| Gap | Status |
+| --- | --- |
+| Documentation: stale STATE/HANDOFF, agent names | Partly (names gone; conflicting next actions) |
+| Post kit: "7 splits" | Closed |
+| Usefulness: understated prior art | Closed |
+| Completeness: earlier Apple on Ondo/RHJ | Closed |
+| Evidence: evening range and caption | Closed |
+| Code: tolerance derivation and fixture | Closed |
+| Post kit: card 4 headline and link | Closed |
+| December events | Open (time) |
+| Design approval and posting | Open (Rahil) |
+
+## Remaining gaps
+
+Agent: (1) one next action in STATE, plus the round-four record in STATE, HANDOFF and README; (2) synthetic timing-rule tests; (3) a one-line answer under the question; (4) plain wording for Draft 4. Time: December capture. Rahil: figure and card approval, posting, capture timing. Details in `QUALITY.json`.
+
+---
+
 # Quality review, round 3 (final)
 
 Reviewer: Claude Opus 5.5 (`claude-opus-5-5`), an independent reviewer from a different model family from the builder. Rubric version 1.
