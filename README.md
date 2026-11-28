@@ -93,3 +93,7 @@ Issuer releases, filed offering terms, exchange notices, reference prices and pu
 The [MIT License](LICENSE) covers this project’s code. The bundled fonts use the SIL Open Font License. Third-party filings and data retain their respective terms.
 
 Part of [Rahil Bhavan's projects](https://github.com/RahilBhavan).
+
+## Roadmap
+
+Where this study goes next and what each step needs: [ROADMAP.md](ROADMAP.md).
