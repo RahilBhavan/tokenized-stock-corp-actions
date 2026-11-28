@@ -1,3 +1,63 @@
+# Quality review, round 5
+
+- Rubric version: 1
+- Reviewer: claude-opus-5-5, a different model family from the builder (GPT-6.2 Sol). Fresh pass; every check was rerun.
+- Reviewed head: `5a93b0973e00188ecc3f2935b451ebd5e8cbf603` (clean tree, equal to `origin/main`). Research repair `34a6a3d`; `5a93b09` adds ROADMAP.md only.
+- Reviewed at: 2026-11-28T20:02:05Z
+- Scope: wrote only `QUALITY.json` and this file. One network read (`verify_results.py --live` over public RPC). Heavy runs went through the workload gate. No rate limit was hit.
+
+**Overall 9/10 (rounds: 6, 8, 8, 9, 9).** The round-four repairs are real: the timing rules are now pinned by the unit suite (15 of 15 fresh mutants killed), STATE has one next action and the README has an answer line. Code rises to 10. The repair's new wording "exactly 70%, to eight decimal places" is true, but only from the unrounded closes: the linked RESULTS table, from rounded yields, shows MSFT 13.496232463 against observed 13.49623247, and RESULTS still says "within 0.000000012 bps". That, a timing-only answer line and two stale doc lines keep it at 9. December is pending on time and does not count.
+
+| Dimension | R4 | R5 | One-line reason |
+| --- | ---: | ---: | --- |
+| Answer | 9 | 9 | One answer sentence now exists, but it gives timing only; the "how closely matched" half is in the paragraphs below. |
+| Evidence | 10 | 9 | New "exactly ... to eight decimal places" claim holds from source closes (I verified) but disagrees on its face with the linked table and the RESULTS wording, and no test asserts it. |
+| Reproducibility | 10 | 10 | Clean clone: 31 tests (9 original-capture skips) OK; authorized checkout 37 OK; verifier 50 rows; both tables match RESULTS; figure and four cards byte-identical; live RPC matched. |
+| Usefulness | 9 | 9 | Unchanged: confirms and extends the October ledger at 8-dp precision with archive values, RHJ and Coinbase rows; small sample until December. |
+| Completeness | 10 | 10 | Brief delivered; December rows wait on dates. |
+| Documentation | 9 | 9 | STATE fixed. HANDOFF still cites the old 28-test clean count (now 31); ROADMAP "Current state" lists the round-four gaps as open after they were closed. |
+| Post kit | 9 | 9 | Draft 4 is plain; "exactly ... to eight decimal places" needs the source-close footnote to match the linked table. Cards unchanged and byte-identical. |
+| Code | 9 | 10 | Window edges, ex-day verdict and the 00:30 UTC guide tested; every mutant I tried is killed by the unit suite; no dead or faked code found. |
+| **Overall (lowest)** | **9** | **9** | |
+
+## Commands run
+
+| Check | Result |
+| --- | --- |
+| Authorized checkout `python3 -m unittest discover -s tests` | 37 tests OK |
+| Fresh `git clone` of public main; unit suite | 31 tests, 9 skipped, OK |
+| `verify_results.py` | 16 + 4 + 14 + 2 + 14 rows checked, exit 0 |
+| `dividend_scenarios.py`, `--xstocks` | Both exit 0; xStocks table equals RESULTS verbatim |
+| `render_summary.py --svg`; PNG rebuild and `cmp` | SVG written; `docs/summary.png` and all four cards byte-identical, SHA-256 equal to HANDOFF |
+| `verify_results.py --live AAPL-2026-11-12-coinbase-base` | Matched live chain evidence |
+
+## Spot checks
+
+- **70% to 8 dp.** From the wei multipliers, observed steps are whole multiples of 1e-8 bps (6.44347470, 6.03197906, 13.49623247, 191.27250868). From the source closes (293.32, 313.33, 508.29, 1097.91) 0.7 × 10,000 × D / P = 6.443474703, 6.031979064, 13.496232466, 191.272508676; rounded half-up to 8 dp each equals the observed value. February (−0.30191) and November Apple (+0.00102) do not. From the published 8-dp yields, MSFT's scenario rounds to 13.49623246, one unit off: hence the gap.
+- **SOXXon split.** Cross-product residual −125 wei; relative −4.163 × 10⁻¹⁷. xStocks and RHJ SOXX residuals 0.
+- **November evening range.** Earliest 20:05:52 ET (MSFT Ondo BNB), latest 21:13:20 ET (AAPL RHJ); all Ondo, RHJ and xStocks rows fall between, Coinbase excluded.
+
+## Mutation probe (15 single-line mutants; unit suite, then `verify_results.py`)
+
+All 15 killed by the unit suite: Ondo deadline +600 → +660; window lower edge `<=` → `<`; upper edge `<=` → `<` (both missed by the verifier); ex-day `<` → `<=`; guide 00:30 → 01:30; pay-delta sign; guide-offset sign; exact split with 1,000-wei slack; split cross-product order; bps over `after`; ex-adjusted denominator sign; tolerance ×100; Coinbase 65% → 70%; yield domain guard removed; card match count on the ex-adjusted residual. Tree restored; mutants ran in a scratch copy.
+
+## Round-4 gaps
+
+| Gap | Status |
+| --- | --- |
+| Documentation: conflicting STATE next actions, round-four record | Closed |
+| Code: timing-rule mutants | Closed |
+| Answer: no single answer sentence | Partly (timing only) |
+| Post kit: Draft 4 over-precise | Partly (plain, but needs the source-close footnote) |
+| December events | Open (time) |
+| Design approval and posting | Open (Rahil) |
+
+## Remaining gaps
+
+Agent: (1) reconcile "exactly 70% to 8 dp" with RESULTS (source-close 8-dp column, aligned wording, an equality test); (2) add the magnitude clause to the answer line; (3) HANDOFF clean-test count, ROADMAP current state, STATE round-five record. Time: December capture. Rahil: figure and card approval, posting, capture timing. Details in `QUALITY.json`.
+
+---
+
 # Quality review, round 4
 
 - Rubric version: 1
