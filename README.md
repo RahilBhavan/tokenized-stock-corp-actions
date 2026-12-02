@@ -2,7 +2,7 @@
 
 This independent audit asks when sampled 2026 stock splits and dividends changed token multipliers on xStocks, Ondo Global Markets, Coinbase B20 and Robinhood Jersey, and how closely those changes matched the underlying actions.
 
-**Answer.** In the sampled 2026 events, every split landed on its ex-date at its declared ratio, and dividends landed the evening before ex-date on xStocks, Ondo and Robinhood Jersey and on pay day for Coinbase. Four of six xStocks dividend updates equalled 70% of prior-close gross yield at eight decimals, and Ondo's four Apple updates and November Microsoft sat within 0.13 bps of the 30%-withheld scenario. Detail and exceptions follow.
+**Answer.** In the sampled 2026 events, every split landed on its ex-date at its declared ratio, and the sampled November dividends landed the evening before ex-date on xStocks, Ondo and Robinhood Jersey and on pay day for Coinbase. The three Q1 xStocks equity updates landed on or after pay day. Four of six core xStocks dividend updates equalled 70% of prior-close gross yield at eight decimals, and Ondo's four Apple updates and November Microsoft sat within 0.13 bps of the 30%-withheld scenario. Detail and exceptions follow.
 
 **Splits.** Two underlying splits (SOXX 3:1 and SNDK 8:1) reached seven token deployments. All seven deployments adjusted on their New York ex-dates at the declared ratios to economic precision. SOXXon was 125 wei below exactly 3×, a relative shortfall of about 4.16 × 10⁻¹⁷. [Split results](docs/RESULTS.md#splits)
 

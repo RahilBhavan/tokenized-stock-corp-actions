@@ -345,3 +345,24 @@ class AuditTests(unittest.TestCase):
             archive.writestr("xl/worksheets/sheet1.xml", f'<worksheet xmlns="{ns}">{row}</worksheet>')
         self.assertEqual(audit.spy_distribution(workbook.getvalue(), "2026-12-18")["cells"]["G"], "1.9")
         self.assertIsNone(audit.spy_distribution(workbook.getvalue(), "2026-12-19"))
+
+
+class EarlierReplayTests(unittest.TestCase):
+    def test_earlier_replay_requires_a_matching_snapshot(self):
+        with patch.object(sys, "argv", ["audit", "replay", "--group", "earlier_2026"]), \
+                contextlib.redirect_stderr(StringIO()) as errors:
+            with self.assertRaises(SystemExit) as result:
+                audit.main()
+        self.assertEqual(result.exception.code, 2)
+        self.assertIn("earlier_2026 replay requires --snapshot", errors.getvalue())
+
+    def test_earlier_replay_rejects_a_historical_snapshot(self):
+        with TemporaryDirectory() as directory:
+            snapshot = Path(directory) / "historical.json"
+            snapshot.write_text(json.dumps({"selection": ["AAPL-2026-11-09:on-ethereum"]}))
+            args = ["audit", "replay", "--group", "earlier_2026", "--snapshot", str(snapshot)]
+            with patch.object(sys, "argv", args), contextlib.redirect_stderr(StringIO()) as errors:
+                with self.assertRaises(SystemExit) as result:
+                    audit.main()
+            self.assertEqual(result.exception.code, 2)
+            self.assertIn("snapshot targets do not match", errors.getvalue())

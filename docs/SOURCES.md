@@ -340,3 +340,7 @@ python3 scripts/audit.py replay --snapshot data/evidence/repair/december-cutoff.
 ```
 
 Use Bash with `set -o pipefail` for the piped checks. With an original cache, the replay uses the original event manifest and full comparator inputs. The public report fields are a reduced export and have different file hashes. December discovery works with the public plan and writes a new snapshot. See [Run it](../README.md#run-it).
+
+### Expanded xStocks replay
+
+Check the committed earlier-2026 measurements with `python3 scripts/verify_results.py` and rebuild the 13-event yield comparison with `python3 scripts/dividend_scenarios.py --expanded`. To replay the raw capture, run `python3 scripts/audit.py replay --group earlier_2026 --snapshot PATH` with an earlier-2026 capture bundle. The raw bundle is local.

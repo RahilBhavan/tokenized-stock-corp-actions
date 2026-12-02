@@ -116,7 +116,7 @@ class ReportTests(unittest.TestCase):
         answer = next(line for line in (audit.ROOT / "README.md").read_text().splitlines()
                       if line.startswith("**Answer.**"))
         for phrase in ("every split landed on its ex-date at its declared ratio", "evening before ex-date",
-                       "pay day for Coinbase", "Four of six xStocks", "70%"):
+                       "pay day for Coinbase", "Four of six core xStocks", "70%"):
             self.assertIn(phrase, answer)
 
     def test_all_six_xstocks_equity_scenarios(self):

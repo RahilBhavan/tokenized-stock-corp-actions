@@ -830,6 +830,13 @@ def main():
         parser.error("--scan-utc requires capture")
     elif args.snapshot:
         bundle = load(args.snapshot)
+        if args.group == "earlier_2026":
+            targets = {key for event in config["events"] if args.group in event["groups"]
+                       for key in event["targets"]}
+            if not bundle.get("selection") or not set(bundle["selection"]) <= targets:
+                parser.error("snapshot targets do not match the earlier_2026 group")
+    elif args.group == "earlier_2026":
+        parser.error("earlier_2026 replay requires --snapshot; use scripts/verify_results.py for committed results")
     elif args.group == "december":
         selection = [key for event in config["events"] if "december" in event["groups"] for key in event["targets"]]
         bundle = {"selection": selection, "targets": {}}
