@@ -785,6 +785,258 @@
       "record_date": "2026-12-18",
       "schedule_only": true,
       "asset_class": "etf"
+    },
+    {
+      "id": "MSFT-2026-02-19",
+      "symbol": "MSFT",
+      "kind": "dividend",
+      "ex_date": "2026-02-19",
+      "pay_date": "2026-03-12",
+      "record_date": "2026-02-19",
+      "issuer": "https://www.microsoft.com/en-us/investor/dividends-and-stock-history",
+      "exchange": "https://api.nasdaq.com/api/quote/MSFT/dividends?assetclass=stocks",
+      "gross_usd": "0.91",
+      "ratio": null,
+      "groups": [
+        "earlier_2026"
+      ],
+      "targets": {
+        "MSFT-2026-02-19-xstocks-eth": {
+          "product": "xstocks",
+          "chain": 1,
+          "address": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
+          "promise": {
+            "utc": "2026-03-12T23:55:00Z",
+            "kind": "retrospective issuer-recorded activation",
+            "source": "https://api.xstocks.fi/api/v2/public/assets/MSFTx/multiplier/history?page=0&pageSize=20&network=Ethereum"
+          },
+          "scan_utc": [
+            [
+              "2026-03-12T20:00:00Z",
+              "2026-03-13T04:00:00Z"
+            ]
+          ],
+          "attribution": "xStocks issuer Dividend history 77ae83fb-35eb-4e45-8b31-2a4347a8132c; matching underlying dividend window",
+          "issuer_activation": "2026-03-12T23:55:00Z",
+          "derived_gross_yield_bps": "22.77277277"
+        }
+      }
+    },
+    {
+      "id": "MSFT-2026-05-21",
+      "symbol": "MSFT",
+      "kind": "dividend",
+      "ex_date": "2026-05-21",
+      "pay_date": "2026-06-11",
+      "record_date": "2026-05-21",
+      "issuer": "https://www.microsoft.com/en-us/investor/dividends-and-stock-history",
+      "exchange": "https://api.nasdaq.com/api/quote/MSFT/dividends?assetclass=stocks",
+      "gross_usd": "0.91",
+      "ratio": null,
+      "groups": [
+        "earlier_2026"
+      ],
+      "targets": {
+        "MSFT-2026-05-21-xstocks-eth": {
+          "product": "xstocks",
+          "chain": 1,
+          "address": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
+          "promise": {
+            "utc": "2026-05-21T00:30:00Z",
+            "kind": "retrospective issuer-recorded activation",
+            "source": "https://api.xstocks.fi/api/v2/public/assets/MSFTx/multiplier/history?page=0&pageSize=20&network=Ethereum"
+          },
+          "scan_utc": [
+            [
+              "2026-05-20T22:00:00Z",
+              "2026-05-21T04:00:00Z"
+            ]
+          ],
+          "attribution": "xStocks issuer Dividend history 3dea7f98-84ed-49e0-8c5e-6cffdd704ff8; matching underlying dividend window",
+          "issuer_activation": "2026-05-21T00:30:00Z",
+          "derived_gross_yield_bps": "21.61212179"
+        }
+      }
+    },
+    {
+      "id": "MSFT-2026-08-20",
+      "symbol": "MSFT",
+      "kind": "dividend",
+      "ex_date": "2026-08-20",
+      "pay_date": "2026-09-10",
+      "record_date": "2026-08-20",
+      "issuer": "https://www.microsoft.com/en-us/investor/dividends-and-stock-history",
+      "exchange": "https://api.nasdaq.com/api/quote/MSFT/dividends?assetclass=stocks",
+      "gross_usd": "0.91",
+      "ratio": null,
+      "groups": [
+        "earlier_2026"
+      ],
+      "targets": {
+        "MSFT-2026-08-20-xstocks-eth": {
+          "product": "xstocks",
+          "chain": 1,
+          "address": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
+          "promise": {
+            "utc": "2026-08-20T00:30:00Z",
+            "kind": "retrospective issuer-recorded activation",
+            "source": "https://api.xstocks.fi/api/v2/public/assets/MSFTx/multiplier/history?page=0&pageSize=20&network=Ethereum"
+          },
+          "scan_utc": [
+            [
+              "2026-08-19T22:00:00Z",
+              "2026-08-20T04:00:00Z"
+            ]
+          ],
+          "attribution": "xStocks issuer Dividend history cf6ba128-86fa-4445-b03e-81b50daf9d56; matching underlying dividend window",
+          "issuer_activation": "2026-08-20T00:30:00Z",
+          "derived_gross_yield_bps": "18.78961822"
+        }
+      }
+    },
+    {
+      "id": "COST-2026-10-30",
+      "symbol": "COST",
+      "kind": "dividend",
+      "ex_date": "2026-10-30",
+      "pay_date": "2026-11-13",
+      "record_date": "2026-10-30",
+      "issuer": "https://investor.costco.com/stock-info/dividend-history/default.aspx",
+      "exchange": "https://api.nasdaq.com/api/quote/COST/dividends?assetclass=stocks",
+      "gross_usd": "1.47",
+      "ratio": null,
+      "groups": [
+        "earlier_2026"
+      ],
+      "targets": {
+        "COST-2026-10-30-xstocks-eth": {
+          "product": "xstocks",
+          "chain": 1,
+          "address": "0x4720b5e6421e6879132aed52040d56bb6e5cfeef",
+          "promise": {
+            "utc": "2026-10-30T00:30:00Z",
+            "kind": "retrospective issuer-recorded activation",
+            "source": "https://api.xstocks.fi/api/v2/public/assets/COSTx/multiplier/history?page=0&pageSize=20&network=Ethereum"
+          },
+          "scan_utc": [
+            [
+              "2026-10-29T22:00:00Z",
+              "2026-10-30T04:00:00Z"
+            ]
+          ],
+          "attribution": "xStocks issuer Dividend history 1c7c05be-2c4c-4f63-ad9a-9c62f13ba678; matching underlying dividend window",
+          "issuer_activation": "2026-10-30T00:30:00Z",
+          "derived_gross_yield_bps": "14.75785078"
+        }
+      }
+    },
+    {
+      "id": "NVDA-2026-03-11",
+      "symbol": "NVDA",
+      "kind": "dividend",
+      "ex_date": "2026-03-11",
+      "pay_date": "2026-04-01",
+      "record_date": "2026-03-11",
+      "issuer": "https://investor.nvidia.com/stock-info/dividend-history/default.aspx",
+      "exchange": "https://api.nasdaq.com/api/quote/NVDA/dividends?assetclass=stocks",
+      "gross_usd": "0.01",
+      "ratio": null,
+      "groups": [
+        "earlier_2026"
+      ],
+      "targets": {
+        "NVDA-2026-03-11-xstocks-eth": {
+          "product": "xstocks",
+          "chain": 1,
+          "address": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+          "promise": {
+            "utc": "2026-04-02T11:20:00Z",
+            "kind": "retrospective issuer-recorded activation",
+            "source": "https://api.xstocks.fi/api/v2/public/assets/NVDAx/multiplier/history?page=0&pageSize=20&network=Ethereum"
+          },
+          "scan_utc": [
+            [
+              "2026-04-02T08:00:00Z",
+              "2026-04-02T15:00:00Z"
+            ]
+          ],
+          "attribution": "xStocks issuer Dividend history 6d27c93d-0ff1-4b1a-b482-de318d2df515; matching underlying dividend window",
+          "issuer_activation": "2026-04-02T11:20:00Z",
+          "derived_gross_yield_bps": "0.54121340"
+        }
+      }
+    },
+    {
+      "id": "NVDA-2026-06-04",
+      "symbol": "NVDA",
+      "kind": "dividend",
+      "ex_date": "2026-06-04",
+      "pay_date": "2026-06-26",
+      "record_date": "2026-06-04",
+      "issuer": "https://investor.nvidia.com/stock-info/dividend-history/default.aspx",
+      "exchange": "https://api.nasdaq.com/api/quote/NVDA/dividends?assetclass=stocks",
+      "gross_usd": "0.25",
+      "ratio": null,
+      "groups": [
+        "earlier_2026"
+      ],
+      "targets": {
+        "NVDA-2026-06-04-xstocks-eth": {
+          "product": "xstocks",
+          "chain": 1,
+          "address": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+          "promise": {
+            "utc": "2026-06-04T00:30:00Z",
+            "kind": "retrospective issuer-recorded activation",
+            "source": "https://api.xstocks.fi/api/v2/public/assets/NVDAx/multiplier/history?page=0&pageSize=20&network=Ethereum"
+          },
+          "scan_utc": [
+            [
+              "2026-06-03T22:00:00Z",
+              "2026-06-04T04:00:00Z"
+            ]
+          ],
+          "attribution": "xStocks issuer Dividend history 660b3448-50e7-42f3-8c38-3d2b9d5beca3; matching underlying dividend window",
+          "issuer_activation": "2026-06-04T00:30:00Z",
+          "derived_gross_yield_bps": "11.64144354"
+        }
+      }
+    },
+    {
+      "id": "NVDA-2026-09-10",
+      "symbol": "NVDA",
+      "kind": "dividend",
+      "ex_date": "2026-09-10",
+      "pay_date": "2026-10-01",
+      "record_date": "2026-09-10",
+      "issuer": "https://investor.nvidia.com/stock-info/dividend-history/default.aspx",
+      "exchange": "https://api.nasdaq.com/api/quote/NVDA/dividends?assetclass=stocks",
+      "gross_usd": "0.25",
+      "ratio": null,
+      "groups": [
+        "earlier_2026"
+      ],
+      "targets": {
+        "NVDA-2026-09-10-xstocks-eth": {
+          "product": "xstocks",
+          "chain": 1,
+          "address": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+          "promise": {
+            "utc": "2026-09-10T00:30:00Z",
+            "kind": "retrospective issuer-recorded activation",
+            "source": "https://api.xstocks.fi/api/v2/public/assets/NVDAx/multiplier/history?page=0&pageSize=20&network=Ethereum"
+          },
+          "scan_utc": [
+            [
+              "2026-09-09T22:00:00Z",
+              "2026-09-10T04:00:00Z"
+            ]
+          ],
+          "attribution": "xStocks issuer Dividend history f7caea45-ba29-48dd-b27b-32924fef3fa3; matching underlying dividend window",
+          "issuer_activation": "2026-09-10T00:30:00Z",
+          "derived_gross_yield_bps": "11.17718067"
+        }
+      }
     }
   ]
 }

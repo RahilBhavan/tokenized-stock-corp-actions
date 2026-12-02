@@ -1,0 +1,13 @@
+# Quality round 8 fixes
+
+Addressed all 3 agent-owned gaps from the round-6 `QUALITY.json` review (`reviewed_head`: `18f2629571c370a5e2b7ec50b52230425a79203e`). Core published figures (the 6-row core xStocks table, 4-of-6 figure, `docs/summary.png`, and all four `posts/cards/*.png` assets) and `QUALITY.json` scores were not changed.
+
+| Gap | Dimension | Owner | Commit | Summary |
+| --- | --- | --- | --- | --- |
+| 1 | usefulness | agent | `ddbb09f` | Added all 7 earlier-2026 pre-December xStocks equity dividends on already-sampled Ethereum tokens (`MSFTx` Feb/May/Aug, `NVDAx` Mar/Jun/Sep, `COSTx` Oct) to `evidence/slice2/events.json` (`earlier_2026` group), added an Ethereum archive RPC fallback (`https://1.rpc.thirdweb.com`) in `scripts/audit.py` when `eth.drpc.org` returns HTTP 429, captured and byte-for-byte replayed `evidence/earlier-2026/results.ndjson`, pinned all 7 observations in `evidence/rpc-requests.json` (all 7 verified live via `scripts/verify_results.py --live`), added `scripts/dividend_scenarios.py --expanded`, and reported the 13-event result in `README.md` and `docs/RESULTS.md` (**9 of 13** matched 70% of prior-close gross yield to eight decimals from unrounded closes: **0 of 3** in Q1 when all three applied on or after pay day, versus **9 of 10** from May onward when all 10 applied on the prior trading-day evening, with November Apple as the sole post-April exception). |
+| 2 | documentation | agent | `ddbb09f` | Updated `docs/SOURCES.md#dividend-reference-prices` to name `SOURCE_CLOSES` (and `EARLIER_2026_CLOSES`), distinguish the three EDGAR Form 424B2-corroborated Apple closes (`278.12`, `293.32`, `313.33`) from the dated Nasdaq historical rows (`355.63`, `508.29`, `1097.91`, plus the 7 earlier-2026 closes), describe the third source-close column in `--xstocks` / `--expanded`, and point to `dividend_scenarios.py --live-close` and `--check-close` for re-checks. |
+| 3 | code | agent | `ddbb09f` | Added negative and boundary tests in `tests/test_report.py` for zero gross yield (`gross_yield_bps="0"` raising `outside the scenario domain`) and an exact ninth-decimal half-unit tie in `source_close_scenario` pinning `ROUND_HALF_UP` (`0.000000025` -> `0.00000003` vs `0.00000002`), plus expanded 13-event and RPC-fallback tests. Verified both round-6 surviving mutants are killed (2/2). |
+
+Non-agent gaps skipped:
+- `completeness` (owner: `time`): December milestones (`COST` pay Dec 4, `MSFT` pay Dec 10, `NVDA` ex Dec 2 / pay Dec 23, `SPY` ex Dec 18 / pay Jan 29 and unpublished December SPY amount) await post-event manual capture.
+- `post_kit` (owner: `rahil`): design approval of `docs/summary.png` and `posts/cards/*.png` and posting authorization belong to Rahil.

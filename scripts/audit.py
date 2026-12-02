@@ -33,6 +33,7 @@ RPC = {
     8453: ("https://base-rpc.publicnode.com", "https://base-rpc.publicnode.com"),
     4663: ("https://rpc.mainnet.chain.robinhood.com", "https://rpc.mainnet.chain.robinhood.com"),
 }
+ETH_ARCHIVE_FALLBACK = "https://1.rpc.thirdweb.com"
 HINT_SECONDS = {1: 12, 56: .45, 8453: 2, 4663: .1}
 # Keep log requests below public provider span limits.
 CHUNK = {1: 5000, 56: 1000, 8453: 30000, 4663: 3000000}
@@ -194,17 +195,25 @@ class Reader:
         self.headers = {}
 
     def get(self, method, params, label=None, logs=False, url=None):
-        url = url or RPC[self.chain][int(logs)]
+        primary = url or RPC[self.chain][int(logs)]
+        candidates = [primary]
+        if url is None and self.chain == 1 and not logs and ETH_ARCHIVE_FALLBACK not in candidates:
+            candidates.append(ETH_ARCHIVE_FALLBACK)
         request = {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}
-        entry = {"url": url, "request": request}
-        try:
-            if url == RHJ_ARCHIVE:
-                with RHJ_ARCHIVE_LOCK:
+        last_error = None
+        for candidate in candidates:
+            entry = {"url": candidate, "request": request}
+            try:
+                if candidate == RHJ_ARCHIVE:
+                    with RHJ_ARCHIVE_LOCK:
+                        payload = read_with_retry(entry)
+                else:
                     payload = read_with_retry(entry)
-            else:
-                payload = read_with_retry(entry)
-        except OSError as error:
-            raise ValueError(f"{method} via {url}: {error}") from error
+                break
+            except OSError as error:
+                last_error = ValueError(f"{method} via {candidate}: {error}")
+        else:
+            raise last_error
         if "error" in payload or payload.get("result") is None:
             raise ValueError(f"{method} {params}: {payload.get('error', 'null result')}")
         result = replay.project(entry, payload)
@@ -742,7 +751,7 @@ def report(config, captures):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=["replay", "capture"])
-    parser.add_argument("--group", choices=["historical", "december"], default="historical")
+    parser.add_argument("--group", choices=["historical", "december", "earlier_2026"], default="historical")
     parser.add_argument("--target", action="append", help="limit capture to explicit target key (repeatable)")
     parser.add_argument("--as-of", help="ISO instant with timezone; defaults to current UTC")
     parser.add_argument("--snapshot", type=Path)
@@ -752,12 +761,17 @@ def main():
     original_config = EVIDENCE / "events.json"
     config = load(PUBLIC_CONFIG)
     if original_config.is_file():
-        # Keep the original replay inputs, including comparators, while exposing later public targets.
-        public_targets = {event["id"]: event["targets"] for event in config["events"]}
+        # Keep the original replay inputs, including comparators, while exposing later public targets and events.
+        public_events = config["events"]
+        public_targets = {event["id"]: event["targets"] for event in public_events}
         config = load(original_config)
+        existing_ids = {event["id"] for event in config["events"]}
         for event in config["events"]:
             for key, target in public_targets.get(event["id"], {}).items():
                 event["targets"].setdefault(key, target)
+        for event in public_events:
+            if event["id"] not in existing_ids:
+                config["events"].append(event)
     if args.mode == "capture":
         if not args.snapshot:
             parser.error("capture requires --snapshot")
@@ -816,6 +830,13 @@ def main():
         parser.error("--scan-utc requires capture")
     elif args.snapshot:
         bundle = load(args.snapshot)
+        if args.group == "earlier_2026":
+            targets = {key for event in config["events"] if args.group in event["groups"]
+                       for key in event["targets"]}
+            if not bundle.get("selection") or not set(bundle["selection"]) <= targets:
+                parser.error("snapshot targets do not match the earlier_2026 group")
+    elif args.group == "earlier_2026":
+        parser.error("earlier_2026 replay requires --snapshot; use scripts/verify_results.py for committed results")
     elif args.group == "december":
         selection = [key for event in config["events"] if "december" in event["groups"] for key in event["targets"]]
         bundle = {"selection": selection, "targets": {}}

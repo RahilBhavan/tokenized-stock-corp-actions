@@ -246,6 +246,23 @@ class AuditTests(unittest.TestCase):
                 audit.read_with_retry({})
             self.assertEqual(read.call_count, 4)
 
+    def test_eth_reader_falls_back_to_archive_rpc_on_http_error(self):
+        reader = audit.Reader(1)
+        limited = HTTPError("https://eth.drpc.org", 429, "rate limit", {}, BytesIO())
+        self.addCleanup(limited.close)
+        seen = []
+
+        def fake_read(entry):
+            seen.append(entry["url"])
+            if entry["url"] == audit.RPC[1][0]:
+                raise limited
+            return {"jsonrpc": "2.0", "id": 1, "result": "0x1"}
+
+        with patch.object(audit, "read_with_retry", side_effect=fake_read):
+            self.assertEqual(reader.get("eth_chainId", [], "chain-id"), "0x1")
+        self.assertEqual(seen, [audit.RPC[1][0], audit.ETH_ARCHIVE_FALLBACK])
+        self.assertEqual(reader.entries["chain-id"]["url"], audit.ETH_ARCHIVE_FALLBACK)
+
     def test_log_range_limit_bisects_without_gaps(self):
         reader = audit.Reader(4663)
         def get(method, params, label, *, logs):
@@ -328,3 +345,24 @@ class AuditTests(unittest.TestCase):
             archive.writestr("xl/worksheets/sheet1.xml", f'<worksheet xmlns="{ns}">{row}</worksheet>')
         self.assertEqual(audit.spy_distribution(workbook.getvalue(), "2026-12-18")["cells"]["G"], "1.9")
         self.assertIsNone(audit.spy_distribution(workbook.getvalue(), "2026-12-19"))
+
+
+class EarlierReplayTests(unittest.TestCase):
+    def test_earlier_replay_requires_a_matching_snapshot(self):
+        with patch.object(sys, "argv", ["audit", "replay", "--group", "earlier_2026"]), \
+                contextlib.redirect_stderr(StringIO()) as errors:
+            with self.assertRaises(SystemExit) as result:
+                audit.main()
+        self.assertEqual(result.exception.code, 2)
+        self.assertIn("earlier_2026 replay requires --snapshot", errors.getvalue())
+
+    def test_earlier_replay_rejects_a_historical_snapshot(self):
+        with TemporaryDirectory() as directory:
+            snapshot = Path(directory) / "historical.json"
+            snapshot.write_text(json.dumps({"selection": ["AAPL-2026-11-09:on-ethereum"]}))
+            args = ["audit", "replay", "--group", "earlier_2026", "--snapshot", str(snapshot)]
+            with patch.object(sys, "argv", args), contextlib.redirect_stderr(StringIO()) as errors:
+                with self.assertRaises(SystemExit) as result:
+                    audit.main()
+            self.assertEqual(result.exception.code, 2)
+            self.assertIn("snapshot targets do not match", errors.getvalue())

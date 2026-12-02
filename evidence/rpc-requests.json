@@ -2309,5 +2309,439 @@
         }
       }
     }
+  },
+  "MSFT-2026-02-19-xstocks-eth": {
+    "issuer": {
+      "issuer_activation": "2026-03-12T23:55:00Z",
+      "address": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35"
+    },
+    "requests": {
+      "issuer.before": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
+              "data": "0x2b63c300"
+            },
+            "0x1780cbb"
+          ]
+        }
+      },
+      "issuer.after": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
+              "data": "0x2b63c300"
+            },
+            "0x1780cbc"
+          ]
+        }
+      },
+      "issuer.previous-block": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x1780cbb",
+            false
+          ]
+        }
+      },
+      "issuer.effective-block": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x1780cbc",
+            false
+          ]
+        }
+      }
+    }
+  },
+  "MSFT-2026-05-21-xstocks-eth": {
+    "issuer": {
+      "issuer_activation": "2026-05-21T00:30:00Z",
+      "address": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35"
+    },
+    "requests": {
+      "issuer.before": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
+              "data": "0x2b63c300"
+            },
+            "0x17f9b4a"
+          ]
+        }
+      },
+      "issuer.after": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
+              "data": "0x2b63c300"
+            },
+            "0x17f9b4b"
+          ]
+        }
+      },
+      "issuer.previous-block": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x17f9b4a",
+            false
+          ]
+        }
+      },
+      "issuer.effective-block": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x17f9b4b",
+            false
+          ]
+        }
+      }
+    }
+  },
+  "MSFT-2026-08-20-xstocks-eth": {
+    "issuer": {
+      "issuer_activation": "2026-08-20T00:30:00Z",
+      "address": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35"
+    },
+    "requests": {
+      "issuer.before": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
+              "data": "0x2b63c300"
+            },
+            "0x18990ef"
+          ]
+        }
+      },
+      "issuer.after": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
+              "data": "0x2b63c300"
+            },
+            "0x18990f0"
+          ]
+        }
+      },
+      "issuer.previous-block": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x18990ef",
+            false
+          ]
+        }
+      },
+      "issuer.effective-block": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x18990f0",
+            false
+          ]
+        }
+      }
+    }
+  },
+  "COST-2026-10-30-xstocks-eth": {
+    "issuer": {
+      "issuer_activation": "2026-10-30T00:30:00Z",
+      "address": "0x4720b5e6421e6879132aed52040d56bb6e5cfeef"
+    },
+    "requests": {
+      "issuer.before": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x4720b5e6421e6879132aed52040d56bb6e5cfeef",
+              "data": "0x2b63c300"
+            },
+            "0x1915627"
+          ]
+        }
+      },
+      "issuer.after": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x4720b5e6421e6879132aed52040d56bb6e5cfeef",
+              "data": "0x2b63c300"
+            },
+            "0x1915628"
+          ]
+        }
+      },
+      "issuer.previous-block": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x1915627",
+            false
+          ]
+        }
+      },
+      "issuer.effective-block": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x1915628",
+            false
+          ]
+        }
+      }
+    }
+  },
+  "NVDA-2026-03-11-xstocks-eth": {
+    "issuer": {
+      "issuer_activation": "2026-04-02T11:20:00Z",
+      "address": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d"
+    },
+    "requests": {
+      "issuer.before": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+              "data": "0x2b63c300"
+            },
+            "0x17a4a20"
+          ]
+        }
+      },
+      "issuer.after": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+              "data": "0x2b63c300"
+            },
+            "0x17a4a21"
+          ]
+        }
+      },
+      "issuer.previous-block": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x17a4a20",
+            false
+          ]
+        }
+      },
+      "issuer.effective-block": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x17a4a21",
+            false
+          ]
+        }
+      }
+    }
+  },
+  "NVDA-2026-06-04-xstocks-eth": {
+    "issuer": {
+      "issuer_activation": "2026-06-04T00:30:00Z",
+      "address": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d"
+    },
+    "requests": {
+      "issuer.before": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+              "data": "0x2b63c300"
+            },
+            "0x1812384"
+          ]
+        }
+      },
+      "issuer.after": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+              "data": "0x2b63c300"
+            },
+            "0x1812385"
+          ]
+        }
+      },
+      "issuer.previous-block": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x1812384",
+            false
+          ]
+        }
+      },
+      "issuer.effective-block": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x1812385",
+            false
+          ]
+        }
+      }
+    }
+  },
+  "NVDA-2026-09-10-xstocks-eth": {
+    "issuer": {
+      "issuer_activation": "2026-09-10T00:30:00Z",
+      "address": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d"
+    },
+    "requests": {
+      "issuer.before": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+              "data": "0x2b63c300"
+            },
+            "0x18bdd72"
+          ]
+        }
+      },
+      "issuer.after": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+              "data": "0x2b63c300"
+            },
+            "0x18bdd73"
+          ]
+        }
+      },
+      "issuer.previous-block": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x18bdd72",
+            false
+          ]
+        }
+      },
+      "issuer.effective-block": {
+        "url": "https://1.rpc.thirdweb.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x18bdd73",
+            false
+          ]
+        }
+      }
+    }
   }
 }
