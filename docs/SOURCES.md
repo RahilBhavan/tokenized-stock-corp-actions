@@ -71,16 +71,17 @@ The RHJ Base Prospectus and November 9 supplement SHA-256 values were respective
 
 ## Dividend reference prices
 
-For all cash amounts and ex-dates use the [dated issuer and exchange references](#slice-2-sources). Use the following exact **regular-session** close dates for the reported benchmark. The source files remain in authorized local storage.
+For all cash amounts and ex-dates use the [dated issuer and exchange references](#slice-2-sources). Use the following exact **regular-session** close dates for the reported benchmark. Full downloaded provider response files remain in authorized local storage, while the six unrounded closes for the core xStocks equity table are committed directly in `scripts/dividend_scenarios.py` as `SOURCE_CLOSES`: `278.12`, `293.32` and `313.33` for February, May and August Apple (each independently corroborated by the SEC EDGAR Form 424B2 filings below), and `355.63`, `508.29` and `1097.91` for November Apple, Microsoft and Costco (from the dated Nasdaq historical price rows below). Seven additional earlier-2026 Nasdaq prior-day closes for MSFT, COST and NVDA (`EARLIER_2026_CLOSES`) support the expanded 13-event xStocks check.
 
 | Underlying | Price date(s) | Source |
 | --- | --- | --- |
-| AAPL | February 6, May 8, August 7 and November 11, 2026 (cum-close). November 16 (pay close). | [Nasdaq historical prices](https://api.nasdaq.com/api/quote/AAPL/historical?assetclass=stocks&fromdate=2026-02-01&todate=2026-11-16&limit=250) |
-| MSFT | November 18, 2026 (cum-close) | [Nasdaq historical prices](https://api.nasdaq.com/api/quote/MSFT/historical?assetclass=stocks&fromdate=2026-11-12&todate=2026-11-18&limit=10) |
-| COST | November 23, 2026 (cum-close) | [Nasdaq historical prices](https://api.nasdaq.com/api/quote/COST/historical?assetclass=stocks&fromdate=2026-11-17&todate=2026-11-23&limit=10) |
+| AAPL | February 6, May 8, August 7 and November 11, 2026 (cum-close). November 16 (pay close). | [Nasdaq historical prices](https://api.nasdaq.com/api/quote/AAPL/historical?assetclass=stocks&fromdate=2026-02-01&todate=2026-11-16&limit=250) (Feb/May/Aug also corroborated via [EDGAR 424B2](#apple-close-corroboration)) |
+| MSFT | February 18, May 20, August 19 and November 18, 2026 (cum-close) | [Nasdaq historical prices](https://api.nasdaq.com/api/quote/MSFT/historical?assetclass=stocks&fromdate=2026-02-01&todate=2026-11-18&limit=250) |
+| COST | October 29 and November 23, 2026 (cum-close) | [Nasdaq historical prices](https://api.nasdaq.com/api/quote/COST/historical?assetclass=stocks&fromdate=2026-10-20&todate=2026-11-23&limit=30) |
+| NVDA | March 10, June 3 and September 9, 2026 (cum-close) | [Nasdaq historical prices](https://api.nasdaq.com/api/quote/NVDA/historical?assetclass=stocks&fromdate=2026-03-01&todate=2026-09-15&limit=250) |
 | SPY | September 2026 prior close unavailable. | [Nasdaq ETF close probe](https://api.nasdaq.com/api/quote/SPY/historical?assetclass=etf&fromdate=2026-09-11&todate=2026-09-17&limit=10) and separate [pinned stale quote example](RESULTS.md#ondo-total-return-price-path) |
 
-The ex-adjusted denominator subtracts the full cash distribution from the cum-close. This is a mechanical sensitivity calculation. Conditional cash numerators follow the [product terms](#dividend-terms-and-timing). The public scenario script uses the published gross yields to recompute both columns.
+The ex-adjusted denominator subtracts the full cash distribution from the cum-close. This is a mechanical sensitivity calculation. Conditional cash numerators follow the [product terms](#dividend-terms-and-timing). In `scripts/dividend_scenarios.py`, the main scenario table uses the published eight-decimal gross yields to recompute the cum-close and ex-adjusted columns, while `--xstocks` (and `--expanded`) also adds the third, source-close column from `SOURCE_CLOSES` (and `EARLIER_2026_CLOSES`). Re-check a recent close live against Nasdaq with `python3 scripts/dividend_scenarios.py --live-close <KEY>` (Nasdaq's narrow-window endpoint returns empty for older dates) or supply an independently sourced close for any key with `python3 scripts/dividend_scenarios.py --check-close <KEY> <USD>`.
 
 ### Apple close corroboration
 

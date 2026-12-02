@@ -12,6 +12,7 @@ EVIDENCE = audit.ROOT / "evidence"
 HISTORICAL = EVIDENCE / "slice2/historical-results.ndjson"
 APPLE_HISTORY = EVIDENCE / "apple-followup/results.ndjson"
 CUTOFF = EVIDENCE / "repair/december-cutoff.ndjson"
+EARLIER_2026 = EVIDENCE / "earlier-2026/results.ndjson"
 SPY = "SPY-2026-09-18"
 APPLE_PAY = "AAPL-2026-11-12-pay"
 CLOSE_DATES = {
@@ -21,6 +22,13 @@ CLOSE_DATES = {
     "AAPL-2026-11-12": "2026-11-11",
     "MSFT-2026-11-19": "2026-11-18",
     "COST-2026-11-24": "2026-11-23",
+    "MSFT-2026-02-19": "2026-02-18",
+    "MSFT-2026-05-21": "2026-05-20",
+    "MSFT-2026-08-20": "2026-08-19",
+    "COST-2026-10-30": "2026-10-29",
+    "NVDA-2026-03-11": "2026-03-10",
+    "NVDA-2026-06-04": "2026-06-03",
+    "NVDA-2026-09-10": "2026-09-09",
     APPLE_PAY: "2026-11-16",
 }
 BP = Decimal(10000)
@@ -33,6 +41,15 @@ SOURCE_CLOSES = {
     "MSFT-2026-11-19": Decimal("508.29"),
     "COST-2026-11-24": Decimal("1097.91"),
 }
+EARLIER_2026_CLOSES = {
+    "MSFT-2026-02-19": Decimal("399.60"),
+    "MSFT-2026-05-21": Decimal("421.06"),
+    "MSFT-2026-08-20": Decimal("484.31"),
+    "COST-2026-10-30": Decimal("996.08"),
+    "NVDA-2026-03-11": Decimal("184.77"),
+    "NVDA-2026-06-04": Decimal("214.75"),
+    "NVDA-2026-09-10": Decimal("223.67"),
+}
 XSTOCKS_RETAINED = Decimal("0.70")
 XSTOCKS_GROSS_YIELD_ROUNDING_BPS = XSTOCKS_RETAINED * Decimal("0.000000005")
 XSTOCKS_MATCH_TOLERANCE_BPS = Decimal("0.000000012")
@@ -42,9 +59,10 @@ def report_rows(path):
     return [json.loads(line) for line in path.read_text().splitlines()]
 
 
-def observed_dividends():
+def observed_dividends(*, include_earlier_2026=False):
+    paths = (HISTORICAL, APPLE_HISTORY, CUTOFF, EARLIER_2026) if include_earlier_2026 else (HISTORICAL, APPLE_HISTORY, CUTOFF)
     return [
-        row for path in (HISTORICAL, APPLE_HISTORY, CUTOFF) for row in report_rows(path)
+        row for path in paths for row in report_rows(path)
         if row["kind"] == "dividend" and row["status"] == "measured"
     ]
 
@@ -145,9 +163,10 @@ def xstocks_table(rows):
 def source_close_scenario(key):
     """70% of gross yield from the unrounded source close, rounded half-up to 8 dp (bps)."""
     gross = Decimal(public_event(key)["gross_usd"])
+    close = SOURCE_CLOSES[key] if key in SOURCE_CLOSES else EARLIER_2026_CLOSES[key]
     with localcontext() as ctx:
         ctx.prec = 45
-        value = XSTOCKS_RETAINED * BP * gross / SOURCE_CLOSES[key]
+        value = XSTOCKS_RETAINED * BP * gross / close
     return value.quantize(Decimal("1e-8"), rounding=ROUND_HALF_UP)
 
 
@@ -193,8 +212,10 @@ def main():
     mode.add_argument("--check-close", nargs=2, metavar=("KEY", "USD"),
                       help="check a cited close supplied by the reader")
     mode.add_argument("--xstocks", action="store_true", help="show the xStocks equity scenarios at full report precision")
+    mode.add_argument("--expanded", action="store_true",
+                      help="show the expanded 13-event 2026 xStocks equity scenarios (core 6 + 7 earlier 2026)")
     args = parser.parse_args()
-    rows = observed_dividends()
+    rows = observed_dividends(include_earlier_2026=bool(args.expanded or args.check_close or args.live_close))
     if args.check_close:
         key, usd = args.check_close
         if key not in CLOSE_DATES:
@@ -210,8 +231,8 @@ def main():
         except ValueError as error:
             parser.exit(1, f"{error}\n")
         print(f"Matched {args.live_close} gross yield from {source}")
-    elif args.xstocks:
-        print(xstocks_table(rows))
+    elif args.xstocks or args.expanded:
+        print(xstocks_table(sorted(rows, key=lambda r: (r["ex_date_et"], r["symbol"])) if args.expanded else rows))
     else:
         print(scenario_table(rows))
 

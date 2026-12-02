@@ -246,6 +246,23 @@ class AuditTests(unittest.TestCase):
                 audit.read_with_retry({})
             self.assertEqual(read.call_count, 4)
 
+    def test_eth_reader_falls_back_to_archive_rpc_on_http_error(self):
+        reader = audit.Reader(1)
+        limited = HTTPError("https://eth.drpc.org", 429, "rate limit", {}, BytesIO())
+        self.addCleanup(limited.close)
+        seen = []
+
+        def fake_read(entry):
+            seen.append(entry["url"])
+            if entry["url"] == audit.RPC[1][0]:
+                raise limited
+            return {"jsonrpc": "2.0", "id": 1, "result": "0x1"}
+
+        with patch.object(audit, "read_with_retry", side_effect=fake_read):
+            self.assertEqual(reader.get("eth_chainId", [], "chain-id"), "0x1")
+        self.assertEqual(seen, [audit.RPC[1][0], audit.ETH_ARCHIVE_FALLBACK])
+        self.assertEqual(reader.entries["chain-id"]["url"], audit.ETH_ARCHIVE_FALLBACK)
+
     def test_log_range_limit_bisects_without_gaps(self):
         reader = audit.Reader(4663)
         def get(method, params, label, *, logs):

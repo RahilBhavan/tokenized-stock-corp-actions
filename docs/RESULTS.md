@@ -189,6 +189,41 @@ Each observed step is a whole number of 10⁻⁸ bps. The public gross yields ar
 
 The last column solves `P = 10,000 × 0.70 × D / observed_bps`. Holding the net fraction fixed makes the price identifiable in the scenario only. February Apple applied on its February 12 pay date. Its implied $291.57 reference exceeds both the prior close and the pay-date close. The pay-date close yields 6.95373 bps under the same assumption, 0.71170 bps above the observed change. November Apple’s implied reference is slightly below its prior close. Using its November 16 pay-date close increases the scenario to 5.35745 bps, 0.04192 bps above the observed change. [Dated close sources and recomputation](SOURCES.md#apple-close-corroboration)
 
+#### Expanded 2026 xStocks equity check (13 events)
+
+To test whether the 70% rule and prior-evening timing hold beyond the six core xStocks equity rows, we captured all seven additional pre-December 2026 xStocks equity dividends on the already-sampled Ethereum tokens (`MSFTx` Feb/May/Aug, `NVDAx` Mar/Jun/Sep, and `COSTx` Oct; `COSTx` had no earlier 2026 multiplier updates before October 30). Recompute this table with `python3 scripts/dividend_scenarios.py --expanded`. [Earlier 2026 rows](../evidence/earlier-2026/results.ndjson) · [Request pins](../evidence/rpc-requests.json)
+
+Across all **13** 2026 xStocks equity dividends, **9 of 13** equalled 70% of prior-close gross yield to all eight decimal places from the unrounded Nasdaq closes. A clean regime split explains the four exceptions:
+
+- **Q1 2026 (0 of 3 at 70%; all 3 on or after pay day):** February Apple (applied Feb 12 pay day, `−0.30191` bps), February Microsoft (applied Mar 12 pay day, `−6.88471` bps), and March Nvidia (applied Apr 2, one day after pay day, `−0.00618` bps).
+- **May–November 2026 (9 of 10 at 70%; 10 of 10 on the prior trading-day evening):** all eight Tue–Fri ex-dates applied at 20:30:11 ET on the evening before ex-date (`ex_delta = −1`) and both Monday Apple ex-dates applied on the prior Friday evening (`ex_delta = −3`), every one arriving 11 seconds after scheduled UTC activation. Nine of ten matched 70% of prior-close gross yield to eight decimal places; November Apple (`+0.00102` bps) was the sole post-April exception.
+
+| Ex-date | Observed (bps) | Prior-close scenario (bps) | Source-close scenario, 8 dp (bps) | Residual vs prior close (bps) | Residual vs ex-adjusted (bps) | Price implied by 70% cash |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2026-02-09 AAPL | 6.24202685 | 6.543937869 | 6.54393787 | −0.301911015 | −0.308034328 | $291.57 |
+| 2026-02-19 MSFT | 9.05623455 | 15.940940939 | 15.94094094 | −6.884706389 | −6.921091190 | $703.38 |
+| 2026-03-11 NVDA | 0.37266506 | 0.378849380 | 0.37884938 | −0.006184321 | −0.006204826 | $187.84 |
+| 2026-05-11 AAPL | 6.44347470 | 6.443474702 | 6.44347470 | −0.000000002 | −0.005936662 | $293.32 |
+| 2026-05-21 MSFT | 15.12848525 | 15.128485253 | 15.12848525 | −0.000000003 | −0.032766685 | $421.06 |
+| 2026-06-04 NVDA | 8.14901048 | 8.149010478 | 8.14901048 | +0.000000002 | −0.009497679 | $214.75 |
+| 2026-08-10 AAPL | 6.03197906 | 6.031979065 | 6.03197906 | −0.000000005 | −0.005202312 | $313.33 |
+| 2026-08-20 MSFT | 13.15273275 | 13.152732754 | 13.15273275 | −0.000000004 | −0.024760010 | $484.31 |
+| 2026-09-10 NVDA | 7.82402647 | 7.824026469 | 7.82402647 | +0.000000001 | −0.008754840 | $223.67 |
+| 2026-10-30 COST | 10.33049554 | 10.330495546 | 10.33049554 | −0.000000006 | −0.015268130 | $996.08 |
+| 2026-11-12 AAPL | 5.31552866 | 5.314512273 | 5.31451227 | +0.001016387 | −0.003021542 | $355.56 |
+| 2026-11-19 MSFT | 13.49623247 | 13.496232463 | 13.49623247 | +0.000000007 | −0.026071444 | $508.29 |
+| 2026-11-24 COST | 191.27250868 | 191.272508679 | 191.27250868 | +0.000000001 | −5.373276081 | $1097.91 |
+
+| Earlier-2026 event | First changed block ET | Ex / pay days | Adjacent blocks | Observed bps |
+| --- | --- | ---: | --- | ---: |
+| MSFT Feb 19 (`MSFTx`) | Mar 12 19:55:11 EDT | +21 / 0 | 24,644,795 → 24,644,796 | 9.05623 |
+| NVDA Mar 11 (`NVDAx`) | Apr 2 07:20:11 EDT | +22 / +1 | 24,791,584 → 24,791,585 | 0.37267 |
+| MSFT May 21 (`MSFTx`) | May 20 20:30:11 EDT | −1 / −22 | 25,140,042 → 25,140,043 | 15.12849 |
+| NVDA Jun 4 (`NVDAx`) | Jun 3 20:30:11 EDT | −1 / −23 | 25,240,452 → 25,240,453 | 8.14901 |
+| MSFT Aug 20 (`MSFTx`) | Aug 19 20:30:11 EDT | −1 / −22 | 25,792,751 → 25,792,752 | 13.15273 |
+| NVDA Sep 10 (`NVDAx`) | Sep 9 20:30:11 EDT | −1 / −22 | 25,943,410 → 25,943,411 | 7.82403 |
+| COST Oct 30 (`COSTx`) | Oct 29 20:30:11 EDT | −1 / −15 | 26,301,991 → 26,301,992 | 10.33050 |
+
 ### November Apple close sensitivity
 
 As a separate timing sensitivity for Ondo and Coinbase, use the November 16 pay-date close against their stated-rate scenarios. That close became available after Coinbase’s update.

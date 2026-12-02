@@ -42,6 +42,15 @@ class ReportTests(unittest.TestCase):
         self.assertIsNone(dividends.scenario(rows["SPY-2026-09-18-ondo-eth"], self.yields))
         with self.assertRaisesRegex(ValueError, "outside the scenario domain"):
             dividends.reference_yields([dict(rows["COST-2026-11-24-ondo-bnb"], gross_yield_bps="10000")])
+        with self.assertRaisesRegex(ValueError, "outside the scenario domain"):
+            dividends.reference_yields([dict(rows["COST-2026-11-24-ondo-bnb"], gross_yield_bps="0")])
+
+    def test_source_close_scenario_rounds_exact_ninth_decimal_half_up(self):
+        # 0.70 * 10000 * 0.25 / 70_000_000_000 = 0.000000025 exactly (even 8th digit, half-unit 9th digit).
+        # ROUND_HALF_UP produces 0.00000003 whereas default ROUND_HALF_EVEN produces 0.00000002.
+        with patch.object(dividends, "public_event", return_value={"gross_usd": "0.25"}), \
+                patch.dict(dividends.SOURCE_CLOSES, {"SYNTH-TIE": Decimal("70000000000")}):
+            self.assertEqual(dividends.source_close_scenario("SYNTH-TIE"), Decimal("0.00000003"))
 
     def test_source_close_scenario_equals_observed_at_eight_decimals(self):
         rows = {row["event"]: row for row in dividends.xstocks_equity_dividends(self.dividends)}
@@ -67,6 +76,41 @@ class ReportTests(unittest.TestCase):
         report = (audit.ROOT / "docs/RESULTS.md").read_text()
         self.assertIn("holds only from these unrounded closes", report)
         self.assertIn("unrounded source closes", (audit.ROOT / "README.md").read_text())
+
+    def test_expanded_2026_xstocks_equity_check(self):
+        expanded = dividends.observed_dividends(include_earlier_2026=True)
+        xstocks = sorted(dividends.xstocks_equity_dividends(expanded),
+                         key=lambda r: (r["ex_date_et"], r["symbol"]))
+        self.assertEqual(len(xstocks), 13)
+        report = (audit.ROOT / "docs/RESULTS.md").read_text()
+        self.assertIn(dividends.xstocks_table(xstocks), report)
+        yields = dividends.reference_yields(xstocks)
+        expected_matches = {
+            "AAPL-2026-05-11", "MSFT-2026-05-21", "NVDA-2026-06-04",
+            "AAPL-2026-08-10", "MSFT-2026-08-20", "NVDA-2026-09-10",
+            "COST-2026-10-30", "MSFT-2026-11-19", "COST-2026-11-24",
+        }
+        expected_exceptions = {"AAPL-2026-02-09", "MSFT-2026-02-19", "NVDA-2026-03-11", "AAPL-2026-11-12"}
+        self.assertEqual({row["event"] for row in xstocks}, expected_matches | expected_exceptions)
+        q1_rows = [row for row in xstocks if row["ex_date_et"] < "2026-04-01"]
+        post_april_rows = [row for row in xstocks if row["ex_date_et"] >= "2026-05-01"]
+        self.assertEqual(len(q1_rows), 3)
+        self.assertEqual(len(post_april_rows), 10)
+        for row in q1_rows:
+            self.assertGreaterEqual(row["timing"]["pay_calendar_day_delta_et"], 0)
+        for row in post_april_rows:
+            self.assertLess(row["timing"]["ex_calendar_day_delta_et"], 0)
+        for row in xstocks:
+            key = row["event"]
+            with self.subTest(event=key):
+                scenario = dividends.source_close_scenario(key)
+                observed = Decimal(f"{dividends.observed_bps(row):.8f}")
+                if key in expected_matches:
+                    self.assertEqual(scenario, observed)
+                else:
+                    self.assertNotEqual(scenario, observed)
+                close = dividends.SOURCE_CLOSES.get(key) or dividends.EARLIER_2026_CLOSES[key]
+                dividends.check_close(key, dividends.public_event(key), str(close), yields)
 
     def test_readme_answer_line_covers_splits_and_dividends(self):
         answer = next(line for line in (audit.ROOT / "README.md").read_text().splitlines()

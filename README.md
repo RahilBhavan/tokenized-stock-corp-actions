@@ -6,7 +6,7 @@ This independent audit asks when sampled 2026 stock splits and dividends changed
 
 **Splits.** Two underlying splits (SOXX 3:1 and SNDK 8:1) reached seven token deployments. All seven deployments adjusted on their New York ex-dates at the declared ratios to economic precision. SOXXon was 125 wei below exactly 3×, a relative shortfall of about 4.16 × 10⁻¹⁷. [Split results](docs/RESULTS.md#splits)
 
-**Dividends.** The sampled November xStocks, Ondo and Robinhood Jersey updates landed between 20:05:52 and 21:13:20 ET on the evening before ex-date, at the start of the overnight session that trades as the ex-date. Coinbase Apple updated on pay day, four days after ex-date. SPYx’s likely September update arrived 43 days after ex-date and one day after SPY paid. Four of six xStocks equity dividend updates were exactly 70% of prior-close gross yield, to eight decimal places in bps, computed from the unrounded source closes. February Apple (−0.30191 bps) and November Apple (+0.00102 bps) were the exceptions. Actual withholding remains unknown. [Dates and timing rules](docs/RESULTS.md#dividends) · [Denominator sensitivity](docs/RESULTS.md#dividend-denominator-sensitivity)
+**Dividends.** The sampled November xStocks, Ondo and Robinhood Jersey updates landed between 20:05:52 and 21:13:20 ET on the evening before ex-date, at the start of the overnight session that trades as the ex-date. Coinbase Apple updated on pay day, four days after ex-date. SPYx’s likely September update arrived 43 days after ex-date and one day after SPY paid. Four of six core xStocks equity dividend updates were exactly 70% of prior-close gross yield, to eight decimal places in bps, computed from the unrounded source closes; February Apple (−0.30191 bps) and November Apple (+0.00102 bps) were the exceptions. Extending the xStocks check across all 13 pre-December 2026 dividends on the sampled Ethereum tokens (`AAPLx`, `MSFTx`, `COSTx`, `NVDAx`) confirms the pattern: **9 of 13** matched 70% to eight decimal places (**0 of 3** in Q1, when all three applied on or after pay day, versus **9 of 10** from May onward, when all 10 applied on the prior trading-day evening, with November Apple the sole post-April exception). Actual withholding remains unknown. [Dates and timing rules](docs/RESULTS.md#dividends) · [Denominator sensitivity](docs/RESULTS.md#dividend-denominator-sensitivity) · [Expanded 13-event xStocks check](docs/RESULTS.md#expanded-2026-xstocks-equity-check-13-events)
 
 ![Report figure showing the timing of two stock splits across seven deployments relative to the regular open and Costco’s observed Ondo adjustment between the two denominator scenarios.](docs/summary.png)
 
@@ -34,6 +34,7 @@ python3 -m unittest discover -s tests -v
 python3 scripts/verify_results.py
 python3 scripts/dividend_scenarios.py
 python3 scripts/dividend_scenarios.py --xstocks
+python3 scripts/dividend_scenarios.py --expanded
 mkdir -p data
 python3 scripts/render_summary.py --svg --output data/summary.svg
 ```

@@ -17,6 +17,7 @@ REPORTS = (
     "slice2/december-queue.ndjson",
     "slice3/november-rhj-results.ndjson",
     "repair/december-cutoff.ndjson",
+    "earlier-2026/results.ndjson",
 )
 
 
