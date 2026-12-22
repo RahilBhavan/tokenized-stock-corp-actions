@@ -268,7 +268,7 @@ Measured on December 22, 2026 between 13:08 and 13:29 UTC, before NVIDIA's Decem
 
 - **One new measured row.** NVDA RHJ applied on the evening before the December 2 ex-date and 22 calendar days before the December 23 process date. RHJ's action record lists the $0.25 rate and that date.
 - **Candidates stay unattributed.** The timing of the NVDA xStocks and SPY changes fits the November pattern. The configuration holds no issuer or notice attribution for them, so they are not counted as measurements.
-- **NVDA Coinbase, ex-date window only.** A separate PublicNode read returned the same multiplier (1.0005379395763696) at both ends of November 30 23:00 to December 4 09:00 UTC and no multiplier logs between them. The full capture did not complete, so the row stays unresolved. [Read](../evidence/december-interim/nvda-coinbase-ex-window.json)
+- **NVDA Coinbase, ex-date window only.** A separate PublicNode read returned the same multiplier (1.000537939576369481) at November 29 13:01:24 and December 4 09:00:00 UTC and no multiplier logs between those blocks. The full capture did not complete, so the row stays unresolved. [Read](../evidence/december-interim/nvda-coinbase-ex-window.json)
 - **SPY amount.** The [State Street workbook](https://www.ssga.com/library-content/products/fund-data/etfs/us/spdr-etf-historical-distributions.xlsx) read on December 22 lists $2.336525 per unit, ex-date December 18, payable January 29, 2027.
 - **No yield comparison.** Nasdaq price requests timed out, so these rows carry no gross-yield or withholding comparison.
 
