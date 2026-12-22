@@ -2743,5 +2743,99 @@
         }
       }
     }
+  },
+  "NVDA-2026-12-02-rhj-rh": {
+    "sample": {
+      "shape": "single",
+      "event_topic": "0x2205df4534432b2f60654a3fdb48737ffdaf3e9edb1a498bd985bc026b15b055",
+      "event_words": [
+        0,
+        1,
+        2
+      ],
+      "word_count": 3,
+      "id": "change0",
+      "event": "change0.receipt",
+      "receipt_log": 0
+    },
+    "requests": {
+      "change0.before": {
+        "url": "https://robinhood.rpc.pinax.network",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+              "data": "0xa60bf13d"
+            },
+            "0x79dcec4"
+          ]
+        }
+      },
+      "change0.after": {
+        "url": "https://robinhood.rpc.pinax.network",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+              "data": "0xa60bf13d"
+            },
+            "0x79dcec5"
+          ]
+        }
+      },
+      "change0.previous-block": {
+        "url": "https://rpc.mainnet.chain.robinhood.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x79dcec4",
+            false
+          ]
+        }
+      },
+      "change0.effective-block": {
+        "url": "https://rpc.mainnet.chain.robinhood.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x79dcec5",
+            false
+          ]
+        }
+      },
+      "change0.receipt": {
+        "url": "https://rpc.mainnet.chain.robinhood.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getTransactionReceipt",
+          "params": [
+            "0x46a6fc87eb8cf66eee7cd2bb44010b59c7156c3b79597036a10aa49aaea4df7e"
+          ]
+        }
+      },
+      "change0.log-block": {
+        "url": "https://rpc.mainnet.chain.robinhood.com",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x79db8e5",
+            false
+          ]
+        }
+      }
+    }
   }
 }

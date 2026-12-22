@@ -8,7 +8,7 @@ Rahil approved GitHub publication and MIT licensing for code. He retains the dec
 
 ## Reproduction
 
-Run the [public commands](README.md#run-it) in a clean export. The public verifier checks 50 rows, including 26 unique measured action-by-deployment observations across nine events. Both scenario tables recompute from derived yields and exact onchain values. The reader-supplied close check reproduces the older Apple yields from [dated filings](docs/SOURCES.md#apple-close-corroboration). The optional Nasdaq refetch checks the exact dated source close. The optional RPC verifier checks the pinned calls, headers and receipt of a measured deployment. Public endpoints may decline a request.
+Run the [public commands](README.md#run-it) in a clean export. The public verifier checks 64 rows (50 through the November cutoff and 14 from the December interim capture), including 26 unique measured action-by-deployment observations across nine events. Both scenario tables recompute from derived yields and exact onchain values. The reader-supplied close check reproduces the older Apple yields from [dated filings](docs/SOURCES.md#apple-close-corroboration). The optional Nasdaq refetch checks the exact dated source close. The optional RPC verifier checks the pinned calls, headers and receipt of a measured deployment. Public endpoints may decline a request.
 
 The [earlier Apple capture command](docs/SOURCES.md#earlier-apple-source-checks) reruns the four new discoveries and replays the saved snapshot. The [original input commands](docs/SOURCES.md#fetch-and-replay) verify original captures against their hashes and reproduce the four predecessor exports. Source captures stay outside the public tree. Export the public ref if your clone retains local historical objects. The [MIT License](LICENSE) covers code, and the fonts carry [OFL notices](assets/fonts/README.md).
 
@@ -18,7 +18,7 @@ The [earlier Apple capture command](docs/SOURCES.md#earlier-apple-source-checks)
 | --- | --- |
 | Answer | README and Results distinguish two underlying splits and seven deployments. The November evening range is tested at both endpoints. |
 | Evidence | The four earlier Apple discoveries reproduced with keyless RPC, and all public fields agree with the captured rows. Receipts and adjacent state establish the steps. Attribution for these four uses timing, size and continuity. |
-| Reproducibility | After the round-five repair, `python3 -m unittest discover -s tests -v` reports **33 tests with 9 original-capture skips** in a clean export of tracked files, and **39 tests with no skips** with authorized originals (two new tests: source-close equality, README answer line). `python3 scripts/verify_results.py` checked 50 rows and `python3 scripts/replay.py` reproduced the five observability rows. The tracked PNGs re-rendered byte-for-byte. |
+| Reproducibility | After the round-five repair, `python3 -m unittest discover -s tests -v` reports **33 tests with 9 original-capture skips** in a clean export of tracked files, and **39 tests with no skips** with authorized originals (two new tests: source-close equality, README answer line). At the December interim capture a clean checkout reports 39 tests with 9 skips. `python3 scripts/verify_results.py` checked 50 rows and `python3 scripts/replay.py` reproduced the five observability rows. The tracked PNGs re-rendered byte-for-byte. |
 | Usefulness | The October 8 JSON file's three xStocks 0.7× rows, August Apple activation and rounded multipliers were checked directly. The later Solana AAPLon level corroborates the BNB post-August level. |
 | Completeness | The earlier Apple capture and replay matched byte for byte. The clean December command with `--as-of 2026-11-01T00:00:00Z` yielded 14 pending rows and byte-identical replay. A second clean capture with `--as-of 2026-11-26T19:59:00Z --target COST-2026-11-24-rhj-rh --target MSFT-2026-11-19-ondo-bnb` matched both published cutoff rows on all public fields. |
 | Documentation | `git diff --check` passed. The working documentation uses the independent scores only for the reviewed commits. The original scorecards and code license agree byte for byte with the public baseline. |
@@ -81,6 +81,8 @@ The November 26, 2026 19:59 UTC cutoff leaves seven future rows and the MSFTc pa
 | MSFT quarterly cash dividend | 2026-11-19 | 2026-12-10 | Three measured November rows, MSFTc payment window open |
 | NVDA quarterly cash dividend | 2026-12-02 | 2026-12-23 | Four pending deployments |
 | SPY quarterly distribution | 2026-12-18 | 2027-01-29 | Three pending deployments and amount pending |
+
+A December 22 interim capture is saved in [the results](docs/RESULTS.md#december-interim-capture). Next milestones are the NVDA payment window after December 26 at 00:00 ET, then the full queue.
 
 Run the full queue after February 1, 2027 at 00:00 ET plus the 32-block confirmation buffer. Use a clean checkout for the public capture plan. The command creates a fresh output directory for each run. For an interim check after a milestone, add repeatable `--target` flags to the capture command. [Published target keys](evidence/slice2/december-queue.ndjson)
 

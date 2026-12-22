@@ -4,6 +4,8 @@ Round five scored 9/10 on `5a93b09` ([findings](docs/QUALITY.md)). Its agent-own
 
 **Next action:** a round-six independent review of the repair commit by a model from a different family than the builder.
 
+A December 22 interim capture adds one measured row (NVDA RHJ) and records which windows remain open ([interim capture](docs/RESULTS.md#december-interim-capture)).
+
 Open and not agent-owned. Time: the December capture after COST pay Dec 4, MSFT pay Dec 10, NVDA ex Dec 2 / pay Dec 23 and SPY ex Dec 18 / pay Jan 29, then the SPY amount check ([manual December rerun](HANDOFF.md#december-manual-rerun)). Rahil: figure and card design approval, whether and when to post, and whether to capture December milestones one at a time.
 
 The audit measures two underlying splits across seven deployments and 20 historical deployment observations across seven events. Four earlier Apple observations extend the baseline, with three Ondo BNB rows and one RHJ row supported by likely attribution. The November cutoff adds six measured observations. [Results](docs/RESULTS.md) · [Verification](HANDOFF.md)

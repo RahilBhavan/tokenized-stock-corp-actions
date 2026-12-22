@@ -87,7 +87,7 @@ Issuer releases, filed offering terms, exchange notices, reference prices and pu
 - This independent research has no affiliation with the named issuers, venues or providers.
 - The sample covers selected observable deployments. Robinhood Classic cash credits and unverified deployments are outside scope.
 - Actual reinvestment prices, event-level deductions, trading availability and fills remain unknown. The analysis is for research and does not provide investment, legal or tax advice.
-- December measurements remain pending beyond the November cutoff. Provider access and historical availability can change.
+- December measurements are partial. A December 22 capture adds one measured NVIDIA row, and several payment windows remain open. [Interim capture](docs/RESULTS.md#december-interim-capture) Provider access and historical availability can change.
 
 ## License
 

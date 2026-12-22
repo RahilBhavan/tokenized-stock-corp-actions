@@ -245,6 +245,33 @@ The current Chainlink directory lists a **24-hour heartbeat** and **0.5% deviati
 
 See the [MSFT and COST denominator scenarios](#dividend-denominator-sensitivity) for the cross-product comparisons. Mainnet RPC returned the RHJ filtered logs, receipts and headers. Pinax returned exact-height multiplier calls. RHJ and underlying notices support attribution without dividend IDs in the logs. Ondo attribution uses the underlying notices, the timing and the magnitudes of asset-indexed oracle updates. COSTon’s successful receipt is `0x90ca11d0bbb3d46cb85b0e89d741e72cbc2a94b1a64a6261780b0768ab95004c` in block 135,371,960. COSTx block 26,481,731 and SPYx block 26,313,127 use issuer history and adjacent state. [Cutoff results and pins](../evidence/repair/december-cutoff.ndjson) · [Original evidence inventory](SOURCES.md#original-evidence-inventory)
 
+## December interim capture
+
+Measured on December 22, 2026 between 13:08 and 13:29 UTC, before NVIDIA's December 23 payment date. Each saved snapshot replays to the same rows. The headline findings above keep their November 26 cutoff. [Interim rows](../evidence/december-interim/results.ndjson)
+
+| Row | Status | Applied (ET) | Observed bps | Windows still open or unread |
+| --- | --- | --- | ---: | --- |
+| NVDA RHJ | Measured | Dec 1 20:15:54 | 11.05915 | Payment window, through Dec 26 00:00 ET |
+| NVDA xStocks | Unattributed candidate | Dec 1 20:30:11 | 11.16998 | Payment window, through Dec 26 00:00 ET |
+| NVDA Ondo BNB | Unresolved | — | — | Ex-date window unread, thirdweb HTTP 429 |
+| NVDA Coinbase | Unresolved | — | — | Ex-date read separately (below). Payment window open |
+| SPY Ondo Ethereum | Unattributed candidate | Dec 17 20:05:59 | 22.90281 | None |
+| SPY RHJ | Unattributed candidate | Dec 17 20:15:44 | 22.62978 | Payment window, Jan 28 to Feb 1, 2027 |
+| SPY xStocks | Window open | — | — | No change in the ex-date window. Payment window, Jan 28 to Feb 1, 2027 |
+| COST RHJ | Measured, unchanged | Nov 23 20:15:50 | 192.88667 | None. No further change in the Dec 3 to Dec 7 payment window |
+| COST Ondo BNB | Measured, unchanged | Nov 23 20:06:02 | 195.21044 | None |
+| COST xStocks | Measured, unchanged | Nov 23 20:30:11 | 191.27251 | Payment window unread, HTTP 429 |
+| MSFT RHJ | Measured, unchanged | Nov 18 20:15:47 | 13.23655 | None. No further change in the Dec 9 to Dec 13 payment window |
+| MSFT Ondo BNB | Measured, unchanged | Nov 18 20:05:52 | 13.37369 | None |
+| MSFT xStocks | Measured, unchanged | Nov 18 20:30:11 | 13.49623 | Payment window unread, HTTP 429 |
+| MSFT Coinbase | Unresolved | — | — | Payment window unread. PublicNode returned HTTP 403 and thirdweb HTTP 429 |
+
+- **One new measured row.** NVDA RHJ applied on the evening before the December 2 ex-date and 22 calendar days before the December 23 process date. RHJ's action record lists the $0.25 rate and that date.
+- **Candidates stay unattributed.** The timing of the NVDA xStocks and SPY changes fits the November pattern. The configuration holds no issuer or notice attribution for them, so they are not counted as measurements.
+- **NVDA Coinbase, ex-date window only.** A separate PublicNode read returned the same multiplier (1.0005379395763696) at both ends of November 30 23:00 to December 4 09:00 UTC and no multiplier logs between them. The full capture did not complete, so the row stays unresolved. [Read](../evidence/december-interim/nvda-coinbase-ex-window.json)
+- **SPY amount.** The [State Street workbook](https://www.ssga.com/library-content/products/fund-data/etfs/us/spdr-etf-historical-distributions.xlsx) read on December 22 lists $2.336525 per unit, ex-date December 18, payable January 29, 2027.
+- **No yield comparison.** Nasdaq price requests timed out, so these rows carry no gross-yield or withholding comparison.
+
 ## Manual December queue
 
-The 14 queued deployment rows yielded six measured November transitions, one open row (MSFTc, elapsed ex-date search empty and payment window pending) and seven future rows at the cutoff. The sponsor’s December SPY amount and all December applications are pending. Recheck each search window as time passes. A measured ex-date row can coexist with a future payment window. [All target keys](../evidence/slice2/december-queue.ndjson) · [Manual capture command](../HANDOFF.md#december-manual-rerun)
+The 14 queued deployment rows yielded six measured November transitions, one open row (MSFTc, elapsed ex-date search empty and payment window pending) and seven future rows at the cutoff. The December 22 state of the queue is in the [interim capture](#december-interim-capture). Recheck each search window as time passes. A measured ex-date row can coexist with a future payment window. [All target keys](../evidence/slice2/december-queue.ndjson) · [Manual capture command](../HANDOFF.md#december-manual-rerun)
