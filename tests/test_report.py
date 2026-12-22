@@ -152,6 +152,22 @@ class ReportTests(unittest.TestCase):
                 matches += abs(prior) <= tolerance
         self.assertEqual(matches, 4)
 
+    def test_december_interim_rows_match_the_report(self):
+        path = verify.EVIDENCE / "december-interim" / "results.ndjson"
+        rows = {row["target"]: row for row in dividends.report_rows(path)}
+        self.assertEqual(len(rows), 14)
+        measured = {key for key, row in rows.items() if row["status"] == "measured"}
+        cutoff = {row["target"]: row for row in dividends.report_rows(verify.EVIDENCE / "repair" / "december-cutoff.ndjson")}
+        earlier = {key for key, row in cutoff.items() if row["status"] == "measured"}
+        self.assertEqual(measured - earlier, {"NVDA-2026-12-02-rhj-rh"})
+        for key in earlier:
+            self.assertEqual(rows[key]["selected_observation"], cutoff[key]["selected_observation"])
+        report = (audit.ROOT / "docs" / "RESULTS.md").read_text().split("## December interim capture")[1].split("\n## ")[0]
+        for row in rows.values():
+            for observation in row["candidates"]:
+                value = Decimal(observation["change_bps"]).quantize(Decimal("0.00001"))
+                self.assertIn(f"| {value} |", report)
+
     def test_reader_supplied_close_must_reproduce_yield(self):
         event = {"gross_usd": "0.25"}
         yields = {"test": Decimal("25")}
